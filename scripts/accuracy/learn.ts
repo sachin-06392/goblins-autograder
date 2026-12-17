@@ -39,7 +39,7 @@ function arg(name: string, fallback?: string): string | undefined {
 const split = arg("split", "dev") as "dev" | "test";
 const perStyle = Number(arg("per-style", "2"));
 const styleNames = (arg("styles", "copy,answer_only,slip") as string).split(",");
-const cap = Number(arg("cap", "5"));
+const cap = Number(arg("cap", "13"));
 const concurrency = Number(arg("concurrency", "6"));
 const dryRun = process.argv.includes("--dry-run");
 // Grade only these kinds (spot checks / cheap A-B on the dev split).

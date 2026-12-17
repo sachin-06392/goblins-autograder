@@ -45,7 +45,11 @@ export async function GET(req: NextRequest) {
          max(grade_ms)                                                         AS grade_max,
          percentile_disc(0.50) WITHIN GROUP (ORDER BY queue_wait_ms + grade_ms) AS total_p50,
          percentile_disc(0.95) WITHIN GROUP (ORDER BY queue_wait_ms + grade_ms) AS total_p95,
-         percentile_disc(0.99) WITHIN GROUP (ORDER BY queue_wait_ms + grade_ms) AS total_p99
+         percentile_disc(0.99) WITHIN GROUP (ORDER BY queue_wait_ms + grade_ms) AS total_p99,
+         -- What the grades cost, as the gateway reported it per call. Only real
+         -- grades carry a cost; the mock and teacher marks are free.
+         sum((feedback ->> 'costUsd')::numeric)                                AS cost_usd,
+         count(*) FILTER (WHERE (feedback ->> 'costUsd') IS NOT NULL)          AS costed
        FROM submissions
        WHERE status = 'graded' AND finished_at > now() - ($1 || ' seconds')::interval
          AND ${scoped(2)}`,
@@ -121,6 +125,13 @@ export async function GET(req: NextRequest) {
           p95: n(latency?.total_p95),
           p99: n(latency?.total_p99),
         },
+      },
+      // Spend over the window, from the per-grade cost the gateway reports.
+      cost: {
+        totalUsd: latency?.cost_usd ? Number(latency.cost_usd) : 0,
+        costedGrades: Number(latency?.costed ?? 0),
+        perGradeUsd:
+          Number(latency?.costed ?? 0) > 0 ? Number(latency!.cost_usd) / Number(latency!.costed) : null,
       },
       config: {
         workerConcurrency: Number(process.env.WORKER_CONCURRENCY ?? 16),

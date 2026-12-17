@@ -3,6 +3,7 @@ import { query, tx } from "@/lib/db";
 import { fallbackRubric, rubricMax } from "@/lib/assignments";
 import { joinCode, secretToken } from "@/lib/ids";
 import { secretOk } from "@/lib/auth";
+import type { RubricCriterion } from "@/lib/grader";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,6 +33,23 @@ export async function POST(req: NextRequest) {
   const studentCount = Math.max(1, Math.min(500, Number(body?.students ?? 30)));
   const problemCount = Math.max(1, Math.min(20, Number(body?.problems ?? 5)));
   const label = String(body?.label ?? `loadtest-${new Date().toISOString().slice(0, 19)}`);
+  const problemSet: Array<{ prompt: string; answerKey: string | null; rubric: RubricCriterion[] | null }> | null =
+    Array.isArray(body?.problemSet)
+      ? body.problemSet.slice(0, 20).map((p: any) => ({
+          prompt: String(p?.prompt ?? "").slice(0, 2000),
+          answerKey: p?.answerKey ? String(p.answerKey).slice(0, 500) : null,
+          rubric: Array.isArray(p?.rubric)
+            ? p.rubric.slice(0, 6).map((c: any, i: number) => ({
+                id: `c${i + 1}`,
+                criterion: String(c?.criterion ?? "").slice(0, 200),
+                points: Math.max(0, Math.min(50, Number(c?.points) || 0)),
+                full: c?.full ? String(c.full).slice(0, 400) : undefined,
+                partial: c?.partial ? String(c.partial).slice(0, 400) : undefined,
+                none: c?.none ? String(c.none).slice(0, 400) : undefined,
+              }))
+            : null,
+        }))
+      : null;
 
   const result = await tx(async (c) => {
     const { rows: aRows } = await c.query(
@@ -41,17 +59,21 @@ export async function POST(req: NextRequest) {
     );
     const assignment = aRows[0];
 
-    const rubric = fallbackRubric();
     const problemIds: string[] = [];
     for (let i = 1; i <= problemCount; i++) {
+      // A real-mode load test sends real problems (and real student work for
+      // them), so the model grades meaningful pairs and accuracy under load can
+      // be read back. Otherwise: a placeholder problem and the default rubric.
+      const given = problemSet?.[i - 1];
+      const rubric = given?.rubric ?? fallbackRubric();
       const { rows } = await c.query(
         `INSERT INTO problems (assignment_id, position, prompt, answer_key, rubric, max_points)
          VALUES ($1,$2,$3,$4,$5::jsonb,$6) RETURNING id`,
         [
           assignment.id,
           i,
-          `Load-test problem ${i}: a two-step word problem requiring written work.`,
-          `answer-${i}`,
+          given?.prompt ?? `Load-test problem ${i}: a two-step word problem requiring written work.`,
+          given?.answerKey ?? `answer-${i}`,
           JSON.stringify(rubric),
           rubricMax(rubric),
         ],

@@ -44,6 +44,10 @@ function parseArgs(argv) {
     label: null,
     keepFixture: false,
     quiet: false,
+    // Real-model runs: off unless asked for, and then only under a spend ceiling.
+    real: false,
+    maxSpend: null,
+    images: null,
   };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
@@ -59,6 +63,9 @@ function parseArgs(argv) {
       case "--label": out.label = next(); break;
       case "--keep-fixture": out.keepFixture = true; break;
       case "--quiet": out.quiet = true; break;
+      case "--real": out.real = true; break;
+      case "--max-spend": out.maxSpend = Number(next()); break;
+      case "--images": out.images = next(); break;
       case "--help":
         console.log(fs.readFileSync(path.join(HERE, "README.md"), "utf8"));
         process.exit(0);
@@ -207,22 +214,77 @@ async function main() {
   }
   const mode = health.body?.mode ?? "unknown";
   log(`  grader mode: ${mode}`);
-  if (mode === "real") {
+  // A real-model run must be asked for by name, with a spend ceiling, and is
+  // refused if the estimate exceeds it. The estimate is deliberately pessimistic:
+  // the measured cost of a grade, plus margin, times every submission graded
+  // once and a retry for 1 in 10.
+  const COST_PER_GRADE_ESTIMATE = 0.0016; // measured $0.0012 (docs/ACCURACY.md) + margin
+  if (mode === "real" && args.real) {
+    const estimate = args.students * args.problems * 1.1 * COST_PER_GRADE_ESTIMATE;
+    if (!(args.maxSpend > 0) || estimate > args.maxSpend) {
+      console.error(
+        `\n  REFUSING TO RUN: a real-model run needs --max-spend, at least the estimate ($${estimate.toFixed(2)}` +
+          ` for ${args.students * args.problems} grades). Got ${args.maxSpend ?? "none"}.\n`,
+      );
+      process.exit(3);
+    }
+    log(`  REAL MODEL: ~${args.students * args.problems} live grades, estimated $${estimate.toFixed(2)} (ceiling $${args.maxSpend})`);
+  } else if (mode === "real") {
     const calls = args.students * args.problems;
     console.error(
       `\n  REFUSING TO RUN: the target is in GRADER_MODE=real.\n` +
         `  This test would make ~${calls} live model calls and bill them to the gateway.\n` +
-        `  Set GRADER_MODE=mock on the deployment under test, or pass --i-know (not implemented\n` +
-        `  on purpose). Use scripts/calibrate.ts for a small, metered real-model sample.\n`,
+        `  Set GRADER_MODE=mock on the deployment under test, or pass --real --max-spend <usd>\n` +
+        `  to measure the real model under load on purpose.\n`,
     );
     process.exit(3);
+  }
+
+  // --- real work, for real-model runs
+  //
+  // A real model cannot grade a padded 8x8 PNG, and grading real whiteboards
+  // against placeholder problems would measure nothing useful. So a --real run
+  // uses the accuracy set (scripts/accuracy): real problems with their rubrics,
+  // and for each submission a rendered student answer to *that* problem, of a
+  // kind chosen by student. Every grade can then be checked against its label,
+  // which turns the load test into "does accuracy hold during a spike?" too.
+  let accuracy = null;
+  if (args.real || args.images) {
+    const ds = await import(pathToFileURL(path.join(HERE, "..", "scripts", "accuracy", "dataset.mjs")).href);
+    if (args.problems > ds.PROBLEMS.length) {
+      console.error(`  --problems is at most ${ds.PROBLEMS.length} with real work`);
+      process.exit(2);
+    }
+    const dir = args.images ?? path.join(HERE, "..", "scripts", "accuracy", "images");
+    const items = new Map(ds.items().map((i) => [i.id, i]));
+    const KINDS = Object.keys(ds.MARKING);
+    accuracy = {
+      dir,
+      items,
+      problemSet: ds.PROBLEMS.slice(0, args.problems).map((p) => ({ prompt: p.prompt, answerKey: p.key, rubric: ds.rubricFor(p) })),
+      itemFor: (studentIdx, problemIdx) =>
+        `p${String(problemIdx + 1).padStart(2, "0")}-${KINDS[(studentIdx + problemIdx) % KINDS.length]}`,
+      cache: new Map(),
+      image(id) {
+        if (!this.cache.has(id)) {
+          this.cache.set(id, `data:image/png;base64,${fs.readFileSync(path.join(dir, `${id}.png`)).toString("base64")}`);
+        }
+        return this.cache.get(id);
+      },
+      graded: [], // { id, score }
+    };
   }
 
   // --- provision a class
   const fixture = await jsonFetch(`${args.url}/api/admin/fixture`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-worker-secret": args.secret },
-    body: JSON.stringify({ students: args.students, problems: args.problems, label: args.label }),
+    body: JSON.stringify({
+      students: args.students,
+      problems: args.problems,
+      label: args.label,
+      problemSet: accuracy?.problemSet,
+    }),
   }, 60_000);
 
   if (!fixture.ok) {
@@ -261,7 +323,7 @@ async function main() {
   let hardDeadline = Infinity; // set once the last submission is sent
   let polls = 0;
 
-  async function pollUntilDone(id, sentAt, acceptMs) {
+  async function pollUntilDone(id, sentAt, acceptMs, itemId) {
     let delay = 1000;
     for (;;) {
       await sleep(delay);
@@ -273,6 +335,7 @@ async function main() {
       } catch { /* a dropped poll is not a failure; the student's tab just retries */ }
       if (row?.status === "graded" || row?.status === "failed") {
         outcomes[row.status]++;
+        if (itemId && row.status === "graded") accuracy.graded.push({ id: itemId, score: Number(row.score) });
         const created = row.created_at ? new Date(row.created_at).getTime() : null;
         const finished = row.finished_at ? new Date(row.finished_at).getTime() : null;
         settled.push({
@@ -297,9 +360,12 @@ async function main() {
 
     const student = students[a.studentIdx];
     const problemId = problemIds[a.problemIdx];
+    const itemId = accuracy ? accuracy.itemFor(a.studentIdx, a.problemIdx) : null;
     const body = JSON.stringify({
       problemId,
-      imageDataUrl: syntheticImage(140_000), // ~140KB, a realistic whiteboard
+      // Real rendered work when grading for real; otherwise ~140KB of padding,
+      // the size of a typical whiteboard, which the mock never looks inside.
+      imageDataUrl: accuracy ? accuracy.image(itemId) : syntheticImage(140_000),
       workText: null,
     });
 
@@ -312,7 +378,7 @@ async function main() {
       if (res.ok && res.body?.submissionId) {
         const acceptMs = Date.now() - sentAt;
         accepted.push(acceptMs);
-        pollers.push(pollUntilDone(res.body.submissionId, sentAt, acceptMs));
+        pollers.push(pollUntilDone(res.body.submissionId, sentAt, acceptMs, itemId));
       } else {
         rejected.push({ status: res.status, body: res.body });
       }
@@ -361,6 +427,22 @@ async function main() {
   const serverStats = stats(serverSide);
   const finishedCount = outcomes.graded + outcomes.failed;
   const failureRate = finishedCount > 0 ? outcomes.failed / finishedCount : 0;
+
+  // Accuracy under load (real runs): each grade against its label's range.
+  // Informational, not a ship check: the accuracy budget lives in the accuracy
+  // harness, and a load test grades too few of each kind to judge it alone.
+  let accuracyUnderLoad = null;
+  if (accuracy?.graded.length && mode === "real") {
+    const rows = accuracy.graded.map((g) => {
+      const it = accuracy.items.get(g.id);
+      return { ...g, kind: it.kind, inRange: g.score >= it.range[0] && g.score <= it.range[1] };
+    });
+    accuracyUnderLoad = {
+      graded: rows.length,
+      inRange: +(rows.filter((r) => r.inRange).length / rows.length).toFixed(3),
+      misses: rows.filter((r) => !r.inRange).map((r) => ({ id: r.id, score: r.score, range: accuracy.items.get(r.id).range })),
+    };
+  }
 
   const checks = [
     {
@@ -444,6 +526,8 @@ async function main() {
       statusPolls: polls,
       serverLatencyMs: server?.latencyMs ?? null,
       serverWindow: server?.window ?? null,
+      cost: server?.cost ?? null,
+      accuracyUnderLoad,
     },
     checks,
   };
@@ -469,6 +553,12 @@ async function main() {
   log(`  └ server-side    p50 ${serverStats.p50}ms   p95 ${serverStats.p95}ms   (accept + queue + grade, before the poll notices)`);
   if (server?.latencyMs) {
     log(`  server queue wait p95 ${server.latencyMs.queueWait.p95}ms · grade p95 ${server.latencyMs.grade.p95}ms`);
+  }
+  if (server?.cost?.costedGrades) {
+    log(`  model spend      $${server.cost.totalUsd.toFixed(4)} over ${server.cost.costedGrades} grades ($${server.cost.perGradeUsd.toFixed(5)}/grade, as the gateway reported)`);
+  }
+  if (accuracyUnderLoad) {
+    log(`  accuracy         ${Math.round(accuracyUnderLoad.inRange * 100)}% of ${accuracyUnderLoad.graded} grades inside their label's range (informational)`);
   }
   log(`  outcomes         graded ${outcomes.graded} · failed ${outcomes.failed} · stuck ${outcomes.stuck}`);
   log(`\n  VERDICT: ${verdict}`);
