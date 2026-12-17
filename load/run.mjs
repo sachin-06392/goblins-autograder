@@ -135,6 +135,17 @@ function syntheticImage(padBytes) {
   return `data:image/png;base64,${TINY_PNG}${pad}`;
 }
 
+function parseServerTiming(header) {
+  const out = {};
+  for (const part of (header ?? "").split(",")) {
+    const [name, ...params] = part.trim().split(";");
+    if (!name) continue;
+    const dur = params.map((x) => x.trim()).find((x) => x.startsWith("dur="));
+    out[name] = dur ? Number(dur.slice(4)) : true;
+  }
+  return out;
+}
+
 async function jsonFetch(url, init = {}, timeoutMs = 30_000) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -143,7 +154,7 @@ async function jsonFetch(url, init = {}, timeoutMs = 30_000) {
     const text = await res.text();
     let body = null;
     try { body = text ? JSON.parse(text) : null; } catch { body = { raw: text.slice(0, 400) }; }
-    return { ok: res.ok, status: res.status, body };
+    return { ok: res.ok, status: res.status, body, timing: res.headers.get("server-timing") };
   } finally {
     clearTimeout(t);
   }
@@ -317,6 +328,7 @@ async function main() {
   // did the student wait" -- measured entirely on one clock, ours.
   const t0 = Date.now();
   const accepted = [];   // accept latency, ms
+  const acceptServer = []; // { app, db, cold, client } from Server-Timing
   const rejected = [];   // { status, body }
   const settled = [];    // { status, observedMs, serverMs }
   const outcomes = { graded: 0, failed: 0, stuck: 0 };
@@ -378,6 +390,12 @@ async function main() {
       if (res.ok && res.body?.submissionId) {
         const acceptMs = Date.now() - sentAt;
         accepted.push(acceptMs);
+        // The server's own account of the request (app/api/submissions): time
+        // in the handler, time in the database, and whether it was the first
+        // request this server instance served. Accept latency minus handler
+        // time is network, upload and platform routing.
+        const st = parseServerTiming(res.timing);
+        if (st.app !== undefined) acceptServer.push({ app: st.app, db: st.db, cold: st.cold, client: acceptMs });
         pollers.push(pollUntilDone(res.body.submissionId, sentAt, acceptMs, itemId));
       } else {
         rejected.push({ status: res.status, body: res.body });
@@ -423,6 +441,16 @@ async function main() {
     fs.readFileSync(path.join(HERE, "thresholds.json"), "utf8"),
   );
   const acceptStats = stats(accepted);
+  const acceptBreakdown = acceptServer.length
+    ? {
+        handlerMs: stats(acceptServer.map((x) => x.app)),
+        dbMs: stats(acceptServer.map((x) => x.db)),
+        coldStarts: acceptServer.filter((x) => x.cold).length,
+        // client-measured accept on requests that hit a warm vs a fresh instance
+        warmClientMs: stats(acceptServer.filter((x) => !x.cold).map((x) => x.client)),
+        coldClientMs: stats(acceptServer.filter((x) => x.cold).map((x) => x.client)),
+      }
+    : null;
   const e2eStats = stats(endToEnd);
   const serverStats = stats(serverSide);
   const finishedCount = outcomes.graded + outcomes.failed;
@@ -521,6 +549,7 @@ async function main() {
       outcomes,
       drained,
       acceptLatencyMs: acceptStats,
+      acceptBreakdown,
       endToEndMs: e2eStats,
       endToEndServerSideMs: serverStats,
       statusPolls: polls,
@@ -549,6 +578,10 @@ async function main() {
     );
   }
   log(`\n  accept latency   p50 ${acceptStats.p50}ms   p95 ${acceptStats.p95}ms   max ${acceptStats.max}ms`);
+  if (acceptBreakdown) {
+    const b = acceptBreakdown;
+    log(`  └ on the server  handler p95 ${b.handlerMs.p95}ms (database p95 ${b.dbMs.p95}ms) · ${b.coldStarts} cold start(s): warm p95 ${b.warmClientMs.p95}ms, cold p95 ${b.coldClientMs.p95 ?? "n/a"}ms`);
+  }
   log(`  end-to-end       p50 ${e2eStats.p50}ms   p95 ${e2eStats.p95}ms   p99 ${e2eStats.p99}ms   max ${e2eStats.max}ms   (as the student sees it)`);
   log(`  └ server-side    p50 ${serverStats.p50}ms   p95 ${serverStats.p95}ms   (accept + queue + grade, before the poll notices)`);
   if (server?.latencyMs) {
