@@ -13,7 +13,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { RealGrader } from "../lib/grader/real";
+import { RealGrader, gradeModel } from "../lib/grader/real";
 import { fallbackRubric } from "../lib/assignments";
 import { DEFAULT_PROFILE, type LatencyProfile } from "../lib/grader/mock";
 
@@ -50,7 +50,7 @@ async function main() {
   const maxScore = rubric.reduce((s, c) => s + c.points, 0);
 
   console.log(`calibrating: ${samples} real calls, ${Math.round(png.length / 1024)}KB whiteboard image each`);
-  console.log(`model: ${process.env.GRADE_MODEL ?? "openai/gpt-4o-mini"}\n`);
+  console.log(`model: ${gradeModel()}\n`);
 
   const latencies: number[] = [];
   const scores: number[] = [];
@@ -102,7 +102,7 @@ async function main() {
   // retry path unexercised (DECISIONS.md §4). The raw counts are kept alongside.
   const floored = (n: number, floor: number) => +Math.max(n / total, floor).toFixed(4);
   const profile: LatencyProfile = {
-    label: `${process.env.GRADE_MODEL ?? "openai/gpt-4o-mini"}@whiteboard-sample`,
+    label: `${gradeModel()}@whiteboard-sample`,
     measuredAt: new Date().toISOString(),
     samples: total,
     percentiles,

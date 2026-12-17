@@ -86,6 +86,13 @@ test("sends the request shape the gateway documents", async () => {
   assert.equal(body.response_format.json_schema.strict, true);
   assert.equal(body.response_format.json_schema.schema.additionalProperties, false);
 
+  // Read before judging: "transcription" is the first, required field, so the
+  // model writes down what it sees before awarding anything. Without it, models
+  // were measured awarding full marks to blank boards (docs/ACCURACY.md).
+  const schema = body.response_format.json_schema.schema;
+  assert.equal(Object.keys(schema.properties)[0], "transcription");
+  assert.ok(schema.required.includes("transcription"));
+
   // The image travels as an image_url part carrying the data URL.
   const user = body.messages.find((m: any) => m.role === "user");
   const image = user.content.find((p: any) => p.type === "image_url");
@@ -193,4 +200,16 @@ test("rubric generation normalises whatever the model returns", async () => {
 test("an empty rubric from the model is an error, not an empty assignment", async () => {
   next = { content: JSON.stringify({ criteria: [] }) };
   await assert.rejects(grader.generateRubric({ prompt: "x", subject: "math", gradeLevel: "6" }), RetryableGraderError);
+});
+
+test("returns what the grader read, so a teacher can see it", async () => {
+  next = {
+    content: JSON.stringify({
+      transcription: "3 x 12 = 36\n36 - 19 = 17",
+      criteria: [{ id: "c1", awarded: 4, note: "good" }],
+      summary: "ok",
+    }),
+  };
+  const r = await grader.grade(req);
+  assert.equal(r.transcription, "3 x 12 = 36\n36 - 19 = 17");
 });

@@ -28,6 +28,10 @@ export type GradeResult = {
   criteria: CriterionAward[];
   model: string;
   mode: GraderMode;
+  /** What the call cost, as reported by the gateway. Real grader only. */
+  costUsd?: number;
+  /** What the grader read in the image, before judging it. Real grader only. */
+  transcription?: string;
 };
 
 export type GraderMode = "real" | "mock" | "replay";

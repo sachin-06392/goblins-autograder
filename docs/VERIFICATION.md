@@ -30,6 +30,9 @@ the section below this one records each step as it happened. As of now:
 | 2026-12-16 | `npm run build` after calibration | `db/latency-profile.json` is traced into the `/api/worker` and `/api/submissions` bundles, so a deployment replays it |
 | 2026-12-16 | `vercel deploy --prod` | built and deployed on Vercel (Hobby) first time with no code changes, including the daily cron in `vercel.json`. Production URL is public (not behind Vercel's login); `/api/metrics` reports `mode: mock` and reads Neon; `/api/worker` answers 401 without the secret |
 | 2026-12-16 | `node load/run.mjs` against production | run V1 in `LOAD-RESULTS.md`: 150/150 graded, 0 dropped, accept p95 244 ms, end-to-end p95 4.6s, **SHIP** |
+| 2026-12-17 | accuracy harness | 240 synthetic answers, 2,163 real grading calls across 6 models and 3 versions of the instructions, $3.78. Found two models awarding marks to blank boards, and the production model to be the most expensive and too harsh on human error. Production moved to `google/gemini-3.5-flash-lite` with read-first instructions: 84% → 95–97% within range on held-out answers. Full results in [`ACCURACY.md`](ACCURACY.md) |
+| 2026-12-17 | `npm run calibrate` with the new model | 20/20 ok, p50 1.31s, p90 1.63s, max 1.76s; the sample answer scored 10/10 every time. `db/latency-profile.json` replaced |
+| 2026-12-17 | `npm test`, `npm run build` after the grader change | 38/38 passing against Neon (one test added), build clean |
 
 Everything below was run for real, but on a *harness*: the app's actual route
 handlers, queue, graders, and React components, executed under a plain Node HTTP
@@ -43,13 +46,13 @@ scaffolding, not product. What it means in practice:
 | every route handler's logic, against real Postgres | Next.js's routing at runtime (the build itself now passes) |
 | the queue's locking behaviour (since also on pooled Neon, real `pg`) | — |
 | the UI's behaviour in a real browser | Vercel's runtime beyond one class of load: bursts, faults, real-model grading |
-| the load harness, end to end | a real model's accuracy and cost, and its latency from inside Vercel (latency from a laptop is now measured) |
+| the load harness, end to end | accuracy on real children's work (synthetic accuracy is measured: [`ACCURACY.md`](ACCURACY.md)); model latency from inside Vercel |
 
 `npm install && npm run build` now passes, and `npm run calibrate` has made real
 model calls (above). What remains unverified is everything that only happens on
 Vercel.
 
-## Tests (37, all passing)
+## Tests (38, all passing)
 
 **Queue, against real Postgres — `lib/queue.test.ts` (8).** These depend on row
 locking, so the database is not mocked.
@@ -64,13 +67,15 @@ locking, so the database is not mocked.
 - a worker that dies holding jobs: its live lease is respected, and once it
   expires the jobs are re-graded on a second attempt
 
-**Real grader, against a stand-in gateway — `lib/grader/real.test.ts` (11).**
+**Real grader, against a stand-in gateway — `lib/grader/real.test.ts` (12).**
 These prove our side of the wire, not the gateway's: the request matches the
 documented shape (bearer auth, `json_schema` structured output, image as an
 `image_url` data URL); a model that awards 99/4, a negative score, or an invented
 criterion is clamped, zeroed, and dropped; 408/429/5xx are retryable while
 400/401/402/403/404 are not; malformed, empty, and HTML replies are retryable
-rather than crashes; a hung upstream times out.
+rather than crashes; a hung upstream times out; every grading request asks for a
+read-first `transcription` before any score, and the transcription is returned
+with the grade (added 2026-12-17, see `ACCURACY.md`).
 
 **Mock grader — `lib/grader/mock.test.ts` (8).** Sampled latency reproduces its
 profile; scores never exceed the rubric; identical input gives identical scores;
@@ -143,4 +148,5 @@ be checked against stand-in React types.
    in function logs.
 4. ~~A pooled, remote Postgres~~ — the queue tests pass against Neon through its
    connection pooler (2026-12-16). Not yet observed under production load on Vercel.
-5. Accuracy — entirely unmeasured. See `DECISIONS.md` §6.
+5. Accuracy — measured on 240 synthetic whiteboard answers, not yet on real
+   children's work scored by teachers. See [`ACCURACY.md`](ACCURACY.md).

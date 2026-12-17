@@ -12,10 +12,12 @@ import {
 // for the gateway and change the timeout per case.
 const cfg = () => ({
   url: process.env.AI_GATEWAY_URL ?? "https://ai-gateway.vercel.sh/v1/chat/completions",
-  // Default to a cheap vision-capable model. The whole premise of the feature is
-  // that grading has to be affordable at class scale, so the *default* is the
-  // cheap model and the expensive one is opt-in, not the other way round.
-  gradeModel: process.env.GRADE_MODEL ?? "openai/gpt-4o-mini",
+  // Chosen by measurement, not by price list: on the 240-item accuracy set
+  // (scripts/accuracy, docs/ACCURACY.md) it graded 95-97% of held-out answers
+  // within the range a teacher would accept, against 84% for gpt-4o-mini, at a
+  // fifth of the cost per grade (gpt-4o-mini bills a whiteboard image as ~37k
+  // tokens). Re-run the harness before changing it.
+  gradeModel: process.env.GRADE_MODEL ?? "google/gemini-3.5-flash-lite",
   rubricModel: process.env.RUBRIC_MODEL ?? "openai/gpt-4o-mini",
   // Deliberately well inside the end-to-end budget (p99 45s). A timeout equal to
   // the budget means one hung call *is* a budget breach; at 20s a hung call can
@@ -24,6 +26,9 @@ const cfg = () => ({
   timeoutMs: Number(process.env.GRADE_TIMEOUT_MS ?? 20_000),
 });
 
+/** The model real grades go to: GRADE_MODEL, or the measured default. */
+export const gradeModel = () => cfg().gradeModel;
+
 type ChatMessage = {
   role: "system" | "user";
   content: string | Array<Record<string, unknown>>;
@@ -31,12 +36,14 @@ type ChatMessage = {
 
 type JsonSchema = { name: string; schema: Record<string, unknown> };
 
+type GatewayReply = { content: string; costUsd?: number };
+
 async function callGateway(
   model: string,
   messages: ChatMessage[],
   schema: JsonSchema,
   maxTokens = 900,
-): Promise<string> {
+): Promise<GatewayReply> {
   const key = process.env.AI_GATEWAY_API_KEY;
   if (!key) throw new PermanentGraderError("AI_GATEWAY_API_KEY is not set");
 
@@ -93,7 +100,10 @@ async function callGateway(
   if (typeof content !== "string" || !content.trim()) {
     throw new RetryableGraderError("gateway returned an empty completion");
   }
-  return content;
+  // The gateway reports what each call cost; kept so spend can be measured
+  // per grade rather than estimated from a price list.
+  const cost = Number(json?.usage?.cost);
+  return { content, costUsd: Number.isFinite(cost) ? cost : undefined };
 }
 
 function parseJson(raw: string): any {
@@ -110,7 +120,12 @@ const GRADE_SCHEMA: JsonSchema = {
   name: "grade",
   schema: {
     type: "object",
+    // "transcription" comes first on purpose: models generate fields in schema
+    // order, so the work is read before it is judged. Without it, a model can
+    // "see" the expected working in a blank image (it did, in testing:
+    // scripts/accuracy, see docs/ACCURACY.md).
     properties: {
+      transcription: { type: "string" },
       criteria: {
         type: "array",
         items: {
@@ -126,8 +141,20 @@ const GRADE_SCHEMA: JsonSchema = {
       },
       summary: { type: "string" },
     },
-    required: ["criteria", "summary"],
+    required: ["transcription", "criteria", "summary"],
     additionalProperties: false,
+  },
+};
+
+// The pre-v1 schema, kept so the accuracy harness can reproduce the baseline.
+const GRADE_SCHEMA_V0: JsonSchema = {
+  name: "grade",
+  schema: {
+    ...GRADE_SCHEMA.schema,
+    properties: Object.fromEntries(
+      Object.entries(GRADE_SCHEMA.schema.properties as Record<string, unknown>).filter(([k]) => k !== "transcription"),
+    ),
+    required: ["criteria", "summary"],
   },
 };
 
@@ -157,26 +184,56 @@ const RUBRIC_SCHEMA: JsonSchema = {
   },
 };
 
-const GRADE_SYSTEM = `You grade a single piece of handwritten student work against a rubric.
+export const GRADE_SYSTEM = `You grade one piece of a child's handwritten maths work against a rubric.
 
-You are grading children. Be accurate but generous in tone: name what they did
-right before what they got wrong, and never be sarcastic or discouraging.
+STEP 1 - READ. Before judging anything, write in "transcription" exactly what is
+written in the image, line by line, as the child wrote it, mistakes included.
+Mark crossed-out lines as [crossed out]. If there is no writing, or only marks
+that are not an attempt (a doodle, "idk", "?"), write "NO ATTEMPT".
+Transcribe what is there, not what should be there: never fill in steps or
+numbers from the problem, the answer key or the rubric.
 
-Rules:
-- Award points per rubric criterion. Never exceed a criterion's "points".
-- Partial credit is expected. Correct method with an arithmetic slip should
-  score most of the method criteria.
-- If the image is blank, unreadable, or clearly not an attempt at the problem,
-  award 0 and say plainly that you could not read any work.
-- Judge the work shown, not handwriting neatness, unless a criterion says so.
+STEP 2 - GRADE ONLY THE TRANSCRIPTION. Award each criterion from what you
+transcribed. If the transcription is NO ATTEMPT, every criterion gets 0.
+
+How teachers mark children's work, and how you must too:
+- Any valid method earns full method credit, even if it is not the one in the
+  rubric or answer key (repeated addition, working backwards, guess-and-check
+  that is verified, reasoning in words).
+- Error carried forward: one arithmetic slip costs the accuracy marks for that
+  slip. Later steps that correctly use the wrong number still earn method
+  credit, and a final answer that follows correctly from the slip earns the
+  partial credit the rubric allows.
+- Copying slip: compare the final answer line with the result the working
+  actually reached. If the working is correct but the final answer is copied
+  down differently (17 written as 71, 4 written as 6), that is ONE slip in the
+  last line only: keep FULL method and FULL accuracy credit, and give the final
+  answer half its points. Do not take marks off twice for it.
+  Read the final line digit by digit: do not "correct" what the child wrote.
+- Ignore crossed-out work entirely, good or bad.
+- A correct final answer with no working earns the final-answer marks only.
+- A wrong final answer with no working earns 0: there is no method to credit.
+- Stopping partway: credit the correct steps that are shown, for method and
+  accuracy; no final-answer marks unless a final answer is given.
+- A wrong operation (e.g. adding where the problem needs multiplying) earns no
+  method credit for that step; correct arithmetic inside a wrong method earns
+  at most 1 accuracy mark.
+- Never deduct for handwriting, neatness, spelling, missing units, or a missing
+  "$", unless a criterion explicitly requires it.
+- Never exceed a criterion's "points". Half points are allowed.
+
+Tone: you are writing to a child. Name what they did right before what went
+wrong, be specific, and never be sarcastic or discouraging. If there was no
+attempt, say kindly that you could not see any working.
 
 Reply with JSON only, in exactly this shape:
 {
+  "transcription": "<what is written, line by line, or NO ATTEMPT>",
   "criteria": [{ "id": "<rubric id>", "awarded": <number>, "note": "<one sentence, addressed to the student>" }],
   "summary": "<two sentences for the student: what went well, what to try next>"
 }`;
 
-function buildGradeMessages(req: GradeRequest): ChatMessage[] {
+function buildGradeMessages(req: GradeRequest, system: string): ChatMessage[] {
   const rubricText = req.rubric
     .map(
       (c) =>
@@ -200,7 +257,7 @@ function buildGradeMessages(req: GradeRequest): ChatMessage[] {
   }
 
   return [
-    { role: "system", content: GRADE_SYSTEM },
+    { role: "system", content: system },
     { role: "user", content },
   ];
 }
@@ -214,15 +271,30 @@ small whole numbers summing to 10 or less.
 Reply with JSON only:
 { "criteria": [{ "criterion": "<short name>", "points": <int>, "full": "<what earns full credit>", "partial": "<what earns partial>", "none": "<what earns none>" }] }`;
 
+export type RealGraderOptions = {
+  /** Overrides GRADE_MODEL. Used by the accuracy harness to compare models. */
+  gradeModel?: string;
+  /** Overrides the grading instructions. Used by the accuracy harness. */
+  gradeSystem?: string;
+  maxTokens?: number;
+  /**
+   * false = the original schema, without the read-first "transcription" field.
+   * Only for reproducing the pre-v1 baseline in the accuracy harness.
+   */
+  transcribe?: boolean;
+};
+
 export class RealGrader implements Grader {
   readonly mode = "real" as const;
+
+  constructor(private readonly opts: RealGraderOptions = {}) {}
 
   async generateRubric(input: {
     prompt: string;
     subject: string;
     gradeLevel: string;
   }): Promise<RubricCriterion[]> {
-    const raw = await callGateway(
+    const { content: raw } = await callGateway(
       cfg().rubricModel,
       [
         { role: "system", content: RUBRIC_SYSTEM },
@@ -248,8 +320,15 @@ export class RealGrader implements Grader {
   }
 
   async grade(req: GradeRequest): Promise<GradeResult> {
-    const model = cfg().gradeModel;
-    const raw = await callGateway(model, buildGradeMessages(req), GRADE_SCHEMA);
+    const model = this.opts.gradeModel ?? cfg().gradeModel;
+    const { content: raw, costUsd } = await callGateway(
+      model,
+      buildGradeMessages(req, this.opts.gradeSystem ?? GRADE_SYSTEM),
+      this.opts.transcribe === false ? GRADE_SCHEMA_V0 : GRADE_SCHEMA,
+      // Room for the transcription and for models that reason before replying;
+      // only tokens actually generated are billed.
+      this.opts.maxTokens ?? 2500,
+    );
     const parsed = parseJson(raw);
 
     const byId = new Map(req.rubric.map((c) => [c.id, c]));
@@ -278,9 +357,11 @@ export class RealGrader implements Grader {
       score,
       maxScore,
       summary: String(parsed?.summary ?? "").slice(0, 1000),
+      transcription: parsed?.transcription ? String(parsed.transcription).slice(0, 2000) : undefined,
       criteria,
       model,
       mode: "real",
+      costUsd,
     };
   }
 }
