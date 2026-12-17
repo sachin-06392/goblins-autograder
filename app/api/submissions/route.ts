@@ -33,6 +33,25 @@ export async function POST(req: NextRequest) {
   const t0 = performance.now();
   const cold = coldInstance;
   coldInstance = false;
+  const timing: { dbMs?: number } = {};
+  const res = await accept(req, timing);
+  // Server-Timing: where the time went, from the server's side, on every
+  // answer (refusals too). The load test reads it to separate network, upload
+  // and cold starts from database time.
+  res.headers.set(
+    "server-timing",
+    [
+      timing.dbMs !== undefined ? `db;dur=${timing.dbMs.toFixed(1)}` : null,
+      `app;dur=${(performance.now() - t0).toFixed(1)}`,
+      cold ? "cold" : null,
+    ]
+      .filter(Boolean)
+      .join(", "),
+  );
+  return res;
+}
+
+async function accept(req: NextRequest, timing: { dbMs?: number }): Promise<NextResponse> {
   let body: any;
   try {
     body = await req.json();
@@ -98,7 +117,7 @@ export async function POST(req: NextRequest) {
      RETURNING id, status`,
     [problemId, tokens, imageDataUrl, workText],
   );
-  const dbMs = performance.now() - tDb;
+  timing.dbMs = performance.now() - tDb;
 
   if (rows.length === 0) {
     // Nothing queued: say which check failed (this path costs a second query,
@@ -116,13 +135,7 @@ export async function POST(req: NextRequest) {
   const origin = req.nextUrl.origin;
   after(() => kickWorker(origin, "submit"));
 
-  // Server-Timing: where the time went, from the server's side. The load test
-  // reads it to separate network/upload and cold starts from database time.
-  const timing = `db;dur=${dbMs.toFixed(1)}, app;dur=${(performance.now() - t0).toFixed(1)}${cold ? ", cold" : ""}`;
-  return NextResponse.json(
-    { submissionId: rows[0].id, status: rows[0].status },
-    { status: 202, headers: { "server-timing": timing } },
-  );
+  return NextResponse.json({ submissionId: rows[0].id, status: rows[0].status }, { status: 202 });
 }
 
 /** Poll one submission. GET /api/submissions?id=... */
