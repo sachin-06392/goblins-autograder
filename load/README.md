@@ -21,7 +21,8 @@ node load/run.mjs --url https://your-app.vercel.app --secret "$WORKER_SECRET"
 node load/run.mjs --shape burst --students 150 --problems 4
 ```
 
-Flags: `--url --secret --students --problems --shape --window --settle --label --keep-fixture --quiet`
+Flags: `--url --secret --students --problems --shape --window --settle --label --keep-fixture --quiet`,
+and for real-model runs `--real --max-spend <usd>` (see below).
 
 `npm run load` is the same thing against `http://localhost:3000`.
 
@@ -58,6 +59,21 @@ the model, prompt, or image size changes; load-test freely in between.
 ```bash
 GRADER_MODE=real npx tsx scripts/calibrate.ts --samples 20
 ```
+
+### Measuring the real model under load, on purpose
+
+```bash
+node load/run.mjs --url https://<app> --secret $WORKER_SECRET --real --max-spend 0.30
+```
+
+`--real` runs against a deployment in `real` mode only with `--max-spend`, and
+refuses if a pessimistic estimate (every submission graded, one in ten twice,
+at $0.0016 a grade) is over it. A real run submits real work: the first
+`--problems` problems of the accuracy set with their rubrics, and for each
+submission a rendered student answer to that problem
+(`scripts/accuracy/images`). So the report also says how many grades landed in
+the range a teacher would accept (`accuracyUnderLoad`) and what the run cost
+(`cost`, from `/api/metrics`). Results: [`docs/LOAD-RESULTS.md`](../docs/LOAD-RESULTS.md).
 
 ## What gets measured, and why these two numbers are separate
 

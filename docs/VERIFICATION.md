@@ -40,6 +40,10 @@ the section below this one records each step as it happened. As of now:
 | 2026-12-17 | `npm test` | 56/56 passing against Neon (load model 10, unit 35, queue 11; 18 added for learning and CSV export) |
 | 2026-12-17 | `npm run test:e2e` | passed (mock mode, Neon), now including: a score change with a reason teaches the grader, the class is re-marked, and grades download as CSV (gradebook and every answer). No console errors, no failed requests |
 | 2026-12-17 | local burst, 60 submissions, mock | 60/60 graded, 0 failed, end-to-end p95 5.8s. Accept p95 1.36s failed its 800 ms budget **on a laptop dev server talking to Neon over the internet**; the same test against the previous commit in the same setup measured 2.0s median accepts, so this is the setup, not the change (production measured 244 ms). Not re-run on Vercel: that needs the deployment switched to mock mode |
+| 2026-12-17 | **real-model load tests on production** | five runs, 660 real grades, $0.78 by the gateway's own per-call cost (`docs/LOAD-RESULTS.md`). One class passes every budget: testing day (accept p95 253 ms, graded p95 2.9s) and 60 submissions at once (461 ms, 4.9s). 150 at once grades everything (p95 7.0s) but fails accept p95 (1.1s vs 0.8s); a first run at 3.3s found the function region (Virginia, database in Ohio) and a three-query accept, both fixed. 97–99% of grades in the teacher-accepted range in every run; 0 failed |
+| 2026-12-17 | zero-cost platform probe | 150 refused submissions (made-up student token: one query, nothing graded) against production, four ways: from idle, warm, tiny body, with 150 students polling. Accept p95 124–769 ms, 0–15 cold starts. Shows the remaining cold starts under real load come from grading running alongside, not from accepting |
+| 2026-12-17 | `npm test` / `npm run test:e2e` after the load fixes | 57/57 (one new queue test: a drain blocked by the ceiling yields); e2e passed, now starting with `e2e/accept.mjs`: 13 checks on who may submit (own class by header and cookie; another class's token, cookie or token-under-this-cookie-name, no token, made-up token: 401; unknown or malformed problem: 404; re-submit replaces; Server-Timing present) |
+| 2026-12-17 | tried and reverted: worker answers before draining | in development it started 311 drains for 150 submissions and end-to-end p95 rose from 9.6s to 30.9s; not shipped |
 
 Everything below was run for real, but on a *harness*: the app's actual route
 handlers, queue, graders, and React components, executed under a plain Node HTTP
@@ -59,14 +63,16 @@ scaffolding, not product. What it means in practice:
 model calls (above). What remains unverified is everything that only happens on
 Vercel.
 
-## Tests (56, all passing)
+## Tests (57, all passing; plus 13 request checks in `npm run test:e2e`)
 
-**Queue, against real Postgres — `lib/queue.test.ts` (11).** These depend on row
+**Queue, against real Postgres — `lib/queue.test.ts` (12).** These depend on row
 locking, so the database is not mocked.
 
 - every queued submission is graded exactly once
 - five concurrent drains over 40 jobs never grade one twice
 - eight drains allowed 10 each, with the global ceiling at 6, peak at ≤ 6 in flight
+- a drain that finds the global ceiling full leaves within 2s, reports that it
+  yielded (so no successor is chained), and nothing is stranded or graded twice
 - a drain that runs out of time reports the work it left
 - a transient failure is retried — after its backoff, not before — and succeeds
 - a job that keeps failing stops at `MAX_ATTEMPTS` and lands in `failed`
