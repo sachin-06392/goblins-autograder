@@ -1,6 +1,5 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import { query, one } from "@/lib/db";
-import { getStudentByToken } from "@/lib/assignments";
 import { kickWorker, STALE_AFTER_MS } from "@/lib/kick";
 import { feedbackForStudent } from "@/lib/learning";
 
@@ -15,6 +14,12 @@ export const maxDuration = 60;
 // whiteboard of line art is typically 50-300KB.
 const MAX_IMAGE_BYTES = Number(process.env.MAX_IMAGE_BYTES ?? 4 * 1024 * 1024);
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// True until this server instance has answered its first submission: lets the
+// load test tell a cold start from a slow request (see Server-Timing below).
+let coldInstance = true;
+
 /**
  * Accept a submission.
  *
@@ -25,6 +30,9 @@ const MAX_IMAGE_BYTES = Number(process.env.MAX_IMAGE_BYTES ?? 4 * 1024 * 1024);
  * (accept latency and time-to-graded) rather than one.
  */
 export async function POST(req: NextRequest) {
+  const t0 = performance.now();
+  const cold = coldInstance;
+  coldInstance = false;
   let body: any;
   try {
     body = await req.json();
@@ -37,6 +45,7 @@ export async function POST(req: NextRequest) {
   const workText: string | null = body?.workText ? String(body.workText).slice(0, 2000) : null;
 
   if (!problemId) return NextResponse.json({ error: "problemId is required" }, { status: 400 });
+  if (!UUID.test(problemId)) return NextResponse.json({ error: "unknown problem" }, { status: 404 });
   if (!imageDataUrl && !workText) {
     return NextResponse.json({ error: "nothing submitted" }, { status: 400 });
   }
@@ -50,30 +59,33 @@ export async function POST(req: NextRequest) {
   }
 
   // Identify the student. Load tooling passes an explicit token so it can drive
-  // many students from one process; the browser uses the cookie.
+  // many students from one process; the browser sends its class cookies (one per
+  // class joined, goblins_s_<join code>). A token only ever matches its own
+  // student, and the statement below also requires that student to be in this
+  // problem's class -- so offering every class cookie grants nothing extra.
   const headerToken = req.headers.get("x-student-token");
-  const problem = await one<{ id: string; assignment_id: string; join_code: string }>(
-    `SELECT p.id, p.assignment_id, a.join_code
-       FROM problems p JOIN assignments a ON a.id = p.assignment_id
-      WHERE p.id = $1`,
-    [problemId],
-  );
-  if (!problem) return NextResponse.json({ error: "unknown problem" }, { status: 404 });
+  const tokens = headerToken
+    ? [headerToken]
+    : req.cookies
+        .getAll()
+        .filter((c) => c.name.startsWith("goblins_s_"))
+        .map((c) => c.value);
+  if (tokens.length === 0) return NextResponse.json({ error: "not joined to this class" }, { status: 401 });
 
-  const cookieToken = req.cookies.get(`goblins_s_${problem.join_code}`)?.value;
-  const token = headerToken ?? cookieToken;
-  if (!token) return NextResponse.json({ error: "not joined to this class" }, { status: 401 });
-
-  const student = await getStudentByToken(token);
-  if (!student || student.assignment_id !== problem.assignment_id) {
-    return NextResponse.json({ error: "not joined to this class" }, { status: 401 });
-  }
-
+  // Check the problem, check the student, and queue the work in ONE round trip.
+  // This is the request every student makes at once when the bell goes, and it
+  // used to be three sequential queries; under a burst each extra trip is time
+  // spent holding a pooled connection that the next student is waiting for.
   // ON CONFLICT makes re-submitting the same problem idempotent-ish: the student
   // replaces their work and it is re-queued, rather than erroring or duplicating.
+  const tDb = performance.now();
   const rows = await query<{ id: string; status: string }>(
     `INSERT INTO submissions (problem_id, student_id, image_data_url, work_text, status)
-     VALUES ($1,$2,$3,$4,'queued')
+     SELECT p.id, s.id, $3, $4, 'queued'
+       FROM problems p
+       JOIN students s ON s.assignment_id = p.assignment_id
+      WHERE p.id = $1 AND s.session_token = ANY($2::text[])
+      LIMIT 1
      ON CONFLICT (problem_id, student_id) DO UPDATE
        SET image_data_url = EXCLUDED.image_data_url,
            work_text      = EXCLUDED.work_text,
@@ -84,8 +96,17 @@ export async function POST(req: NextRequest) {
            queued_at = NULL, prev_score = NULL,
            created_at = now()
      RETURNING id, status`,
-    [problemId, student.id, imageDataUrl, workText],
+    [problemId, tokens, imageDataUrl, workText],
   );
+  const dbMs = performance.now() - tDb;
+
+  if (rows.length === 0) {
+    // Nothing queued: say which check failed (this path costs a second query,
+    // but only for requests that were going to be refused anyway).
+    const known = await one(`SELECT 1 FROM problems WHERE id = $1`, [problemId]);
+    if (!known) return NextResponse.json({ error: "unknown problem" }, { status: 404 });
+    return NextResponse.json({ error: "not joined to this class" }, { status: 401 });
+  }
 
   // Nudge a worker *after* the response has been sent. `after()` matters on
   // serverless: a bare un-awaited fetch can be frozen with the function the
@@ -95,7 +116,13 @@ export async function POST(req: NextRequest) {
   const origin = req.nextUrl.origin;
   after(() => kickWorker(origin, "submit"));
 
-  return NextResponse.json({ submissionId: rows[0].id, status: rows[0].status }, { status: 202 });
+  // Server-Timing: where the time went, from the server's side. The load test
+  // reads it to separate network/upload and cold starts from database time.
+  const timing = `db;dur=${dbMs.toFixed(1)}, app;dur=${(performance.now() - t0).toFixed(1)}${cold ? ", cold" : ""}`;
+  return NextResponse.json(
+    { submissionId: rows[0].id, status: rows[0].status },
+    { status: 202, headers: { "server-timing": timing } },
+  );
 }
 
 /** Poll one submission. GET /api/submissions?id=... */
