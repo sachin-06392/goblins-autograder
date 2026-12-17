@@ -237,9 +237,9 @@ the current labels. "signed" is mean (grade − expected): positive is lenient.
 (Rows with fewer grades than items had calls fail three times; they are left out
 rather than counted as zero. The Haiku test row is two runs of the same 120.)
 
-**Total spent on all of this:** $4.90 of gateway credit across 2,869 calls
+**Total spent on all of this:** $4.91 of gateway credit across 2,876 calls
 (accuracy runs $3.78; teacher-style learning $1.09; smoke tests outside the
-harness, estimated, $0.03),
+harness, estimated, $0.04),
 tallied per call from the gateway's own cost report in
 [`results/ledger.json`](../scripts/accuracy/results/ledger.json).
 
