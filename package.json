@@ -1,0 +1,39 @@
+{
+  "name": "goblins-autograder",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "migrate": "node --env-file-if-exists=.env.local --import tsx db/migrate.ts",
+    "worker": "node --env-file-if-exists=.env.local --import tsx worker/standalone.ts",
+    "load": "node load/run.mjs",
+    "load:burst": "node load/run.mjs --shape burst --students 120 --problems 4",
+    "calibrate": "node --env-file-if-exists=.env.local --import tsx scripts/calibrate.ts",
+    "test": "npm run test:load && npm run test:unit && npm run test:db",
+    "test:load": "node --test load/model.test.mjs",
+    "test:unit": "node --import tsx --test lib/grader/mock.test.ts lib/grader/real.test.ts",
+    "test:db": "node --env-file-if-exists=.env.local --import tsx --test --test-concurrency=1 lib/queue.test.ts",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node --env-file-if-exists=.env.local e2e/flow.mjs"
+  },
+  "dependencies": {
+    "next": "^15.5.26",
+    "pg": "^8.13.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "playwright": "^1.50.0"
+  },
+  "engines": {
+    "node": ">=22.9"
+  }
+}

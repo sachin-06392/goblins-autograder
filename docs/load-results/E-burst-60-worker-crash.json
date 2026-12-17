@@ -1,0 +1,142 @@
+{
+  "label": "E-burst-60-worker-crash",
+  "verdict": "NO-SHIP",
+  "ranAt": "2026-12-17T02:08:28.391Z",
+  "target": "http://localhost:3000",
+  "graderMode": "mock",
+  "config": {
+    "shape": "burst",
+    "students": 20,
+    "problems": 3,
+    "windowSec": 300,
+    "submissions": 60,
+    "peak": {
+      "peakPerBucket": 60,
+      "bucketMs": 10000,
+      "peakPerSec": 6
+    },
+    "serverConfig": {
+      "workerConcurrency": 16,
+      "maxGlobalInFlight": 32,
+      "maxAttempts": 3,
+      "poolMax": 8
+    }
+  },
+  "results": {
+    "submitElapsedMs": 285,
+    "accepted": 60,
+    "rejected": 0,
+    "rejectedSample": [],
+    "outcomes": {
+      "graded": 60,
+      "failed": 0,
+      "stuck": 0
+    },
+    "drained": true,
+    "acceptLatencyMs": {
+      "n": 60,
+      "min": 52,
+      "p50": 234,
+      "p95": 253,
+      "p99": 264,
+      "max": 279,
+      "mean": 227
+    },
+    "endToEndMs": {
+      "n": 60,
+      "min": 2533,
+      "p50": 16452,
+      "p95": 40449,
+      "p99": 42093,
+      "max": 44452,
+      "mean": 16943
+    },
+    "endToEndServerSideMs": {
+      "n": 60,
+      "min": 1439,
+      "p50": 15179,
+      "p95": 38135,
+      "p99": 40363,
+      "max": 41647,
+      "mean": 15515
+    },
+    "statusPolls": 512,
+    "serverLatencyMs": {
+      "queueWait": {
+        "p50": 10979,
+        "p95": 36837,
+        "p99": 36842,
+        "max": 36842
+      },
+      "grade": {
+        "p50": 2392,
+        "p95": 11955,
+        "p99": 19748,
+        "max": 19748
+      },
+      "endToEnd": {
+        "p50": 14893,
+        "p95": 37883,
+        "p99": 41421
+      }
+    },
+    "serverWindow": {
+      "graded": 60,
+      "failed": 0,
+      "retried": 18,
+      "exhausted": 0,
+      "avgAttempts": 1.3,
+      "failureRate": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "accept p95 under budget",
+      "detail": "a student pressing Submit must get an immediate ack",
+      "actual": 253,
+      "budget": 800,
+      "pass": true,
+      "unit": "ms"
+    },
+    {
+      "name": "end-to-end p95 under budget",
+      "detail": "submit -> the student's own poll sees a score; what they actually feel",
+      "actual": 40449,
+      "budget": 20000,
+      "pass": false,
+      "unit": "ms"
+    },
+    {
+      "name": "end-to-end p99 under budget",
+      "detail": "the unluckiest student in the class",
+      "actual": 42093,
+      "budget": 45000,
+      "pass": true,
+      "unit": "ms"
+    },
+    {
+      "name": "no submissions dropped",
+      "detail": "every accepted submission must reach a terminal state",
+      "actual": 0,
+      "budget": 0,
+      "pass": true,
+      "unit": "stuck"
+    },
+    {
+      "name": "submission accept errors under budget",
+      "detail": "HTTP-level rejections during the spike",
+      "actual": 0,
+      "budget": 1,
+      "pass": true,
+      "unit": "requests"
+    },
+    {
+      "name": "grading failure rate under budget",
+      "detail": "submissions that exhausted retries and need manual review",
+      "actual": 0,
+      "budget": 2,
+      "pass": true,
+      "unit": "%"
+    }
+  ]
+}

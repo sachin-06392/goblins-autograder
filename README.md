@@ -1,0 +1,200 @@
+# Goblins Auto-Grader
+
+A teacher writes a few problems, hands out a six-character code, and gets back every
+student's score with a note on what they actually did. Students show their working
+on a whiteboard and see how they were marked, criterion by criterion. When the
+teacher disagrees with a mark — or the grader gives up on one — they open the
+student's work and set the score themselves.
+
+Two parts, matching the brief:
+
+- **Part 1** — the working app (`app/`, `components/`, `lib/`)
+- **Part 2** — load-testing infrastructure for the grading pipeline (`load/`, `scripts/calibrate.ts`)
+
+| Read this | For |
+| --- | --- |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md) | what was built, what was cut, and why |
+| [`docs/LOAD-RESULTS.md`](docs/LOAD-RESULTS.md) | ten development load-test runs plus one on Vercel: where it holds, where it breaks, what the dial does |
+| [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | exactly what has been tested, how — and what has not |
+| [`load/README.md`](load/README.md) | running the load test and reading a NO-SHIP |
+
+| | |
+| --- | --- |
+| ![Student whiteboard](docs/screenshots/3-student-whiteboard.png) | ![Score breakdown](docs/screenshots/4-student-score.png) |
+| ![Teacher report](docs/screenshots/5-teacher-report.png) | ![Teacher reviewing a student's work](docs/screenshots/6-teacher-review.png) |
+
+*(Screens captured in mock-grader mode — hence the banner and the placeholder feedback text.)*
+
+---
+
+## Running it locally
+
+Needs Node 22.9+ and a Postgres 13+ you can write to.
+
+```bash
+npm install
+cp .env.example .env.local        # set DATABASE_URL
+npm run migrate
+npm run dev                       # http://localhost:3000
+```
+
+By default `GRADER_MODE=mock`: nothing calls a model, nothing costs money, and a
+banner in the UI says so. To grade for real, set in `.env.local`:
+
+```bash
+GRADER_MODE=real
+AI_GATEWAY_API_KEY=...            # Vercel AI Gateway
+```
+
+then run `npm run calibrate` once — ~20 real calls, a few cents. It is the smallest
+thing that exercises the live model path, and it records the latency profile the
+mock replays from then on.
+
+## Tests
+
+```bash
+npm test              # everything below except e2e
+npm run test:load     # arrival model + statistics                      (10 tests)
+npm run test:unit     # mock grader; real grader against a stand-in gateway  (19 tests)
+npm run test:db       # the queue, against a real Postgres              (8 tests)
+npm run test:e2e      # the whole product loop in a real browser (needs `npm run dev`)
+```
+
+`test:db` is the one that matters most: it proves, against real row locks, that
+concurrent workers never grade a submission twice, that a dead worker loses
+nothing, that retries are bounded, and that the global concurrency ceiling holds.
+
+## Deploying to Vercel
+
+1. Create a Postgres (Neon's free tier is enough) and copy its **pooled**
+   connection string.
+2. In the Vercel project's **Environment Variables**, set:
+
+   | Variable | Value |
+   | --- | --- |
+   | `DATABASE_URL` | the pooled connection string |
+   | `WORKER_SECRET` | any long random string — **required**, see below |
+   | `CRON_SECRET` | any long random string (letters and digits) |
+   | `GRADER_MODE` | `mock` to load-test, `real` to grade |
+   | `AI_GATEWAY_API_KEY` | when `GRADER_MODE=real` |
+
+3. `vercel deploy --prod`
+4. Once: `DATABASE_URL="<same string>" npm run migrate`
+
+Three things that will bite if skipped:
+
+- **`WORKER_SECRET` is mandatory.** The worker and admin endpoints fail *closed*
+  in production without it — which means nothing gets graded. The server logs a
+  loud error if that happens.
+- **Use the production URL, not a preview URL.** Vercel puts preview deployments
+  behind its own login by default. That blocks students, and it blocks the app's
+  nudge to its own worker, so nothing would be graded. (The server logs this too.)
+- **The cron in `vercel.json` is daily on purpose.** Vercel's Hobby plan rejects
+  any schedule more frequent than that *at deploy time*. The app does not depend
+  on it (see "How a submission gets graded"). On Pro, change it to `* * * * *`
+  for a tighter safety net.
+
+## Load testing
+
+```bash
+# a class working through an assignment on testing day
+node load/run.mjs --url https://your-app.vercel.app --secret "$WORKER_SECRET"
+
+# four classes at once
+node load/run.mjs --url ... --secret ... --students 120
+
+# everything at the same instant: the breaking-point probe
+node load/run.mjs --url ... --secret ... --shape burst --students 150
+```
+
+Exits `0` on SHIP, `1` on NO-SHIP, `3` if the target is in `real` mode — it
+refuses, on purpose. Each run writes a JSON report to `load/results/`.
+
+**Deploy with `GRADER_MODE=mock` to load-test; flip to `real` to use it.** The
+pipeline is the same code either way. That is the point of the switch.
+
+---
+
+## How a submission gets graded
+
+```
+student submits
+      │
+      ▼
+POST /api/submissions ──► validate, INSERT one row (status=queued), return 202
+      │                          never calls the model: a spike is N fast inserts
+      ▼
+  student polls            something must now start a drain. Four layers, each
+  for their score          covering the one before:
+      │
+      │                    1 submit   the submission route nudges /api/worker
+      │                    2 chain    a drain that runs out of time with work
+      │                               left nudges its own successor
+      └──────────────────► 3 recover  a poll that finds its job stale re-nudges
+                                      — the student waiting is the watchdog
+                           4 cron     scheduled sweep, for when nobody is looking
+                                              │
+                                              ▼
+                              claimJobs()  FOR UPDATE SKIP LOCKED, under a
+                                           global in-flight ceiling
+                                              │
+                                        grader.grade()
+                                   real: AI Gateway vision call
+                                   mock: replays measured latency + failures
+                                              │
+                            ┌─────────────────┴─────────────────┐
+                       completeJob()                        failJob()
+                     status = graded                 retry after backoff, or
+                     score, feedback, timings        status = failed → the teacher
+                                                     sees "needs review" and marks it
+```
+
+Timings are written onto the submission row. `/api/metrics` computes percentiles
+from them, and the load test reads its verdict from the same place the UI reads
+its scores.
+
+## Layout
+
+```
+app/
+  api/assignments/              create; teacher view; rubric edits
+  api/assignments/[token]/submissions/[id]/
+                                one student's work; teacher score override
+  api/join, api/student/        student join, resume, own progress
+  api/submissions/              the hot path: accept (202) and poll
+  api/worker/                   drain the queue
+  api/metrics/                  percentiles, queue depth, failure rates
+  api/admin/fixture/            provision a synthetic class for load tests
+  teacher/, s/                  teacher pages, student pages
+components/                     whiteboard, dashboard, student flow
+lib/
+  grader/                       real (AI Gateway) | mock (replays measurements)
+  queue.ts                      claim / complete / fail / drain
+  kick.ts                       the four nudge layers
+  db.ts, ids.ts, auth.ts
+load/
+  run.mjs                       the load test
+  thresholds.json               ship/no-ship budgets, with reasons
+  k6-accept.js                  optional: accept-path throughput only
+scripts/calibrate.ts            measure the real grader, teach the mock to imitate it
+e2e/flow.mjs                    browser test of the whole loop
+db/schema.sql                   one file, commented
+```
+
+## Environment
+
+| Variable | Default | Notes |
+| --- | --- | --- |
+| `DATABASE_URL` | — | required; use the pooled string on serverless |
+| `GRADER_MODE` | `mock` | `real` spends money |
+| `AI_GATEWAY_API_KEY` | — | required when `real` |
+| `GRADE_MODEL` | `openai/gpt-4o-mini` | cheap by default, on purpose |
+| `WORKER_SECRET` | — | required in production |
+| `CRON_SECRET` | — | Vercel sends it on cron invocations |
+| `WORKER_CONCURRENCY` | `16` | grades in flight per drain |
+| `MAX_GLOBAL_IN_FLIGHT` | `32` | grades in flight across the whole deployment — the real dial |
+| `GRADE_TIMEOUT_MS` | `20000` | per call; keep well inside the end-to-end budget |
+| `MAX_ATTEMPTS` | `3` | then "needs review" |
+| `LEASE_SECONDS` | `60` | must exceed `GRADE_TIMEOUT_MS` |
+| `STALE_NUDGE_MS` | `5000` | how long a job waits before a poll re-nudges it |
+| `POOL_MAX` | `8` | per instance — multiply by instance count |

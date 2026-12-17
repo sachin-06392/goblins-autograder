@@ -1,0 +1,18 @@
+{
+  "_comment": "Ship/no-ship budgets for the grading pipeline. These are the numbers the load test gates on; changing one is a product decision, so it lives in version control and shows up in review rather than being a flag someone passes on the command line.",
+
+  "acceptP95Ms": 800,
+  "_acceptP95Ms_why": "A student pressing Submit should get an acknowledgement that feels instant. The handler only validates and inserts one row, so anything above this means the database or the platform is struggling, not the model.",
+
+  "endToEndP95Ms": 20000,
+  "_endToEndP95Ms_why": "Submit to score on screen. 20s is tolerable with a 'marking your work' state on screen; beyond that students start reloading, which doubles the load exactly when it is already high.",
+
+  "endToEndP99Ms": 45000,
+  "_endToEndP99Ms_why": "The unluckiest student in the class. One child waiting 45s while their classmates move on is the real failure mode here, which is why p99 is gated separately and not folded into p95.",
+
+  "maxAcceptErrorRate": 0.001,
+  "_maxAcceptErrorRate_why": "Dropping a submission at the HTTP layer loses a child's work. Near-zero tolerance; 0.1% of a 150-submission run rounds to allowing a single blip.",
+
+  "maxFailureRate": 0.02,
+  "_maxFailureRate_why": "Submissions that exhausted retries and land in 'needs review'. Some upstream failure is unavoidable, but above 2% the teacher is hand-marking enough of the class that the feature stops saving them time."
+}
