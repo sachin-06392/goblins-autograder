@@ -1,5 +1,6 @@
 import { query, tx } from "./db";
-import { getGrader, Grader, GradeRequest, PermanentGraderError, RubricCriterion } from "./grader";
+import { getGrader, Grader, GradeRequest, PermanentGraderError, RubricCriterion, TeacherCorrection } from "./grader";
+import { loadCorrections } from "./learning";
 
 /**
  * A Postgres-backed work queue.
@@ -43,6 +44,9 @@ export type ClaimedJob = {
   work_text: string | null;
   attempts: number;
   created_at: string;
+  /** Set when this is a re-mark; queue wait is measured from it. */
+  queued_at: string | null;
+  assignment_id: string;
   prompt: string;
   answer_key: string | null;
   rubric: RubricCriterion[];
@@ -85,7 +89,9 @@ export async function claimJobs(limit: number): Promise<ClaimedJob[]> {
                 OR (s.status = 'grading' AND s.lease_until < now())
               )
           AND s.attempts < $2
-        ORDER BY s.created_at
+        -- Live work first: a re-mark (queued_at set) never jumps ahead of a
+        -- student waiting on their first grade.
+        ORDER BY (s.queued_at IS NOT NULL), COALESCE(s.queued_at, s.created_at)
         LIMIT $1
         FOR UPDATE SKIP LOCKED
       )
@@ -98,8 +104,8 @@ export async function claimJobs(limit: number): Promise<ClaimedJob[]> {
        WHERE s.id = cl.id
          AND p.id = s.problem_id
       RETURNING s.id, s.problem_id, s.student_id, s.image_data_url, s.work_text,
-                s.attempts, s.created_at,
-                p.prompt, p.answer_key, p.rubric
+                s.attempts, s.created_at, s.queued_at,
+                p.assignment_id, p.prompt, p.answer_key, p.rubric
       `,
       [limit, MAX_ATTEMPTS, LEASE_SECONDS],
     );
@@ -118,17 +124,25 @@ export async function completeJob(
     mode: string;
     transcription?: string;
     costUsd?: number;
+    appliedCorrection?: number;
+    correctionCheck?: string;
   },
   timing: { queueWaitMs: number; gradeMs: number },
+  corrections: TeacherCorrection[] = [],
 ) {
+  const applied = result.appliedCorrection !== undefined ? corrections[result.appliedCorrection] : undefined;
   await query(
     `UPDATE submissions
         SET status = 'graded',
             score = $2, max_score = $3,
-            feedback = $4::jsonb,
+            -- A re-mark records the score it replaced, for the teacher's report.
+            feedback = $4::jsonb || CASE WHEN prev_score IS NULL THEN '{}'::jsonb
+                         ELSE jsonb_build_object('remark', jsonb_build_object('previousScore', prev_score, 'at', now()))
+                       END,
             model = $5, grader_mode = $6,
             queue_wait_ms = $7, grade_ms = $8,
-            finished_at = now(), lease_until = NULL, error = NULL
+            finished_at = now(), lease_until = NULL, error = NULL,
+            queued_at = NULL, prev_score = NULL
       WHERE id = $1`,
     [
       id,
@@ -141,6 +155,16 @@ export async function completeJob(
         criteria: result.criteria,
         transcription: result.transcription ?? null,
         costUsd: result.costUsd ?? null,
+        // Which of the teacher's corrections this grade saw and followed.
+        learning: corrections.length
+          ? {
+              used: corrections.length,
+              applied: applied
+                ? { id: applied.id ?? null, studentName: applied.studentName ?? null, position: applied.position ?? null }
+                : null,
+              check: result.correctionCheck ?? null,
+            }
+          : null,
       }),
       result.model,
       result.mode,
@@ -168,14 +192,19 @@ export async function failJob(id: string, err: unknown, attempts: number) {
   // provider that is rate-limiting everything sees every retry spread out.
   const retryInMs = terminal ? 0 : backoffMs(attempts);
 
+  // A re-mark that cannot be completed puts the previous grade back: the
+  // student keeps the score they already had, rather than a marked answer
+  // turning into "needs review" because a re-mark failed.
   await query(
     `UPDATE submissions
-        SET status = $2,
+        SET status = CASE WHEN $2 = 'failed' AND prev_score IS NOT NULL THEN 'graded' ELSE $2 END,
             error = $3,
             lease_until = CASE WHEN $2 = 'queued'
                                THEN now() + ($4 || ' milliseconds')::interval
                                ELSE NULL END,
-            finished_at = CASE WHEN $2 = 'failed' THEN now() ELSE NULL END
+            finished_at = CASE WHEN $2 = 'failed' AND prev_score IS NULL THEN now() ELSE finished_at END,
+            queued_at   = CASE WHEN $2 = 'failed' THEN NULL ELSE queued_at END,
+            prev_score  = CASE WHEN $2 = 'failed' THEN NULL ELSE prev_score END
       WHERE id = $1`,
     [id, terminal ? "failed" : "queued", message.slice(0, 1000), retryInMs],
   );
@@ -227,19 +256,38 @@ export async function drain(opts: DrainOptions = {}): Promise<DrainReport> {
 
   const timeLeft = () => budgetMs - (Date.now() - started);
 
+  // One lookup per problem per drain, not per job: a spike of thirty
+  // submissions to one problem shares a single query. A correction made while
+  // this drain runs is picked up by the next one.
+  const correctionsCache = new Map<string, Promise<TeacherCorrection[]>>();
+  const correctionsFor = (job: ClaimedJob) => {
+    const key = job.problem_id;
+    if (!correctionsCache.has(key)) {
+      correctionsCache.set(
+        key,
+        // Learning is an improvement, never a dependency: if the lookup fails,
+        // grade without it rather than fail the student's submission.
+        loadCorrections(job.assignment_id, job.problem_id).catch(() => []),
+      );
+    }
+    return correctionsCache.get(key)!;
+  };
+
   async function runJob(job: ClaimedJob) {
-    const queueWaitMs = Date.now() - new Date(job.created_at).getTime();
+    const queueWaitMs = Date.now() - new Date(job.queued_at ?? job.created_at).getTime();
     const t0 = Date.now();
+    const corrections = await correctionsFor(job);
     const req: GradeRequest = {
       prompt: job.prompt,
       answerKey: job.answer_key,
       rubric: Array.isArray(job.rubric) ? job.rubric : [],
       imageDataUrl: job.image_data_url,
       workText: job.work_text,
+      corrections,
     };
     try {
       const result = await grader.grade(req);
-      await completeJob(job.id, result, { queueWaitMs, gradeMs: Date.now() - t0 });
+      await completeJob(job.id, result, { queueWaitMs, gradeMs: Date.now() - t0 }, corrections);
       report.graded++;
     } catch (err) {
       const outcome = await failJob(job.id, err, job.attempts);

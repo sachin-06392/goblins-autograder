@@ -5,6 +5,7 @@ import {
   PermanentGraderError,
   RetryableGraderError,
   RubricCriterion,
+  TeacherCorrection,
 } from "./types";
 
 // Configuration is read at call time, not import time. On Vercel that makes no
@@ -146,6 +147,27 @@ const GRADE_SCHEMA: JsonSchema = {
   },
 };
 
+// Used only when the teacher has made corrections. The grader must say which
+// correction (if any) matches before it awards anything: making the match an
+// explicit decision is what stops one rule from leaking into unrelated work
+// (measured: scripts/accuracy/learn.ts), and it tells the teacher which of
+// their corrections each grade followed.
+const GRADE_SCHEMA_LEARN: JsonSchema = {
+  name: "grade",
+  schema: {
+    type: "object",
+    properties: {
+      transcription: { type: "string" },
+      correction_check: { type: "string" },
+      applied_correction: { type: "integer" },
+      criteria: (GRADE_SCHEMA.schema.properties as any).criteria,
+      summary: { type: "string" },
+    },
+    required: ["transcription", "correction_check", "applied_correction", "criteria", "summary"],
+    additionalProperties: false,
+  },
+};
+
 // The pre-v1 schema, kept so the accuracy harness can reproduce the baseline.
 const GRADE_SCHEMA_V0: JsonSchema = {
   name: "grade",
@@ -233,6 +255,63 @@ Reply with JSON only, in exactly this shape:
   "summary": "<two sentences for the student: what went well, what to try next>"
 }`;
 
+const fmt = (n: number) => String(Math.round(n * 100) / 100);
+const oneLine = (s: string, max: number) => {
+  const t = s.replace(/\s*\n\s*/g, " | ").replace(/\s+/g, " ").trim();
+  return t.length > max ? t.slice(0, max - 1) + "…" : t;
+};
+
+/**
+ * The teacher's corrections, as a block of the grading message.
+ *
+ * Placed in the user message, not the system prompt, so a class with no
+ * corrections is graded by exactly the instructions the accuracy harness
+ * measured. The wording matters and was chosen on the dev split
+ * (scripts/accuracy/learn.ts): the teacher overrides the default conventions,
+ * but only for work that shares the corrected feature, so one correction about
+ * copying slips does not leak into how blank boards or full marks are graded.
+ */
+export function correctionsBlock(corrections: TeacherCorrection[] | undefined): string {
+  if (!corrections?.length) return "";
+  const lines = corrections.map((c, i) => {
+    const where = c.sameProblem ? "this problem" : `another problem: "${oneLine(c.problemPrompt, 160)}"`;
+    const crit = c.modelCriteria.length
+      ? ` (${c.modelCriteria.map((m) => `${oneLine(m.criterion, 40)} ${fmt(m.awarded)}/${fmt(m.points)}`).join(", ")})`
+      : "";
+    const direction =
+      c.teacherScore === c.modelScore
+        ? `The teacher confirmed ${fmt(c.teacherScore)}/${fmt(c.maxScore)}.`
+        : `The teacher changed it to ${fmt(c.teacherScore)}/${fmt(c.maxScore)}.`;
+    return (
+      `Correction ${i + 1} (${where}):\n` +
+      `  The student's work read: "${oneLine(c.transcription, 300)}"\n` +
+      `  You gave ${fmt(c.modelScore)}/${fmt(c.maxScore)}${crit}. ${direction}\n` +
+      `  Teacher's reason: ${c.reason?.trim() ? `"${oneLine(c.reason, 300)}"` : "(none given)"}`
+    );
+  });
+  return (
+    `THIS TEACHER'S CORRECTIONS:\n` +
+    `The teacher who wrote this rubric re-marked some answers you graded earlier in this class. The corrections\n` +
+    `show how they want their rubric applied, and they take priority over the rubric's wording and over your\n` +
+    `marking conventions -- but only for the same kind of answer.\n` +
+    `After "transcription", fill in two more fields before grading:\n` +
+    `- "correction_check": one or two sentences. First name the kind of answer in front of you (what is right,\n` +
+    `  what is wrong, what is missing). Then say which correction, if any, is about that same kind of answer.\n` +
+    `  The teacher's reason defines the kind: a correction applies when what its reason describes is true of\n` +
+    `  this work, however the details differ (another problem, other numbers, a different digit miscopied).\n` +
+    `  Without a reason, compare this work with the corrected work. Check the facts the reason depends on:\n` +
+    `  compare the final answer with the answer key before calling it right or wrong; is working shown or\n` +
+    `  not; is a slip in the calculation or in copying the result down.\n` +
+    `- "applied_correction": that correction's number, or 0 if none is the same kind.\n` +
+    `If you apply a correction, give the same total the teacher gave, as a share of the maximum (7/10 on a\n` +
+    `10-point rubric is 7; on a 5-point rubric, 3.5), split across the criteria in the way that fits best -- even\n` +
+    `where a criterion's wording would say otherwise -- and mention the teacher's rule in that criterion's note.\n` +
+    `If you apply none, mark exactly as you would with no corrections at all.\n\n` +
+    lines.join("\n\n") +
+    `\n\n`
+  );
+}
+
 function buildGradeMessages(req: GradeRequest, system: string): ChatMessage[] {
   const rubricText = req.rubric
     .map(
@@ -249,6 +328,7 @@ function buildGradeMessages(req: GradeRequest, system: string): ChatMessage[] {
     (req.answerKey ? `ANSWER KEY (not shown to the student):\n${req.answerKey}\n\n` : "") +
     `RUBRIC:\n${rubricText}\n\n` +
     (req.workText ? `STUDENT'S TYPED NOTE:\n${req.workText}\n\n` : "") +
+    correctionsBlock(req.corrections) +
     `The student's handwritten work is attached as an image.`;
 
   const content: Array<Record<string, unknown>> = [{ type: "text", text: textBlock }];
@@ -324,7 +404,7 @@ export class RealGrader implements Grader {
     const { content: raw, costUsd } = await callGateway(
       model,
       buildGradeMessages(req, this.opts.gradeSystem ?? GRADE_SYSTEM),
-      this.opts.transcribe === false ? GRADE_SCHEMA_V0 : GRADE_SCHEMA,
+      this.opts.transcribe === false ? GRADE_SCHEMA_V0 : req.corrections?.length ? GRADE_SCHEMA_LEARN : GRADE_SCHEMA,
       // Room for the transcription and for models that reason before replying;
       // only tokens actually generated are billed.
       this.opts.maxTokens ?? 2500,
@@ -353,17 +433,92 @@ export class RealGrader implements Grader {
     const maxScore = req.rubric.reduce((s, c) => s + c.points, 0);
     const score = criteria.reduce((s: number, c: CriterionAwardLike) => s + c.awarded, 0);
 
+    // Which correction the grader followed, as an index into req.corrections.
+    // Anything out of range (or no corrections at all) means none.
+    const n = Number(parsed?.applied_correction);
+    const appliedCorrection =
+      req.corrections?.length && Number.isInteger(n) && n >= 1 && n <= req.corrections.length ? n - 1 : undefined;
+
+    // The model decides *whether* a correction applies; the arithmetic of
+    // following it is ours. Measured: the model names the right correction and
+    // then lands on its own habitual total about a third of the time.
+    let finalCriteria: CriterionAwardLike[] = criteria;
+    if (appliedCorrection !== undefined) {
+      const c = req.corrections![appliedCorrection];
+      finalCriteria = followCorrection(criteria, req.rubric, targetScore(c.teacherScore, c.maxScore, maxScore));
+    }
+    const finalScore = finalCriteria.reduce((s: number, c: CriterionAwardLike) => s + c.awarded, 0);
+
     return {
-      score,
+      score: finalScore,
       maxScore,
+      appliedCorrection,
+      correctionCheck: req.corrections?.length && parsed?.correction_check ? String(parsed.correction_check).slice(0, 600) : undefined,
       summary: String(parsed?.summary ?? "").slice(0, 1000),
       transcription: parsed?.transcription ? String(parsed.transcription).slice(0, 2000) : undefined,
-      criteria,
+      criteria: finalCriteria,
       model,
       mode: "real",
       costUsd,
     };
   }
+}
+
+/** The teacher's total as a share of their maximum, on this rubric's scale, to the half point. */
+export function targetScore(teacherScore: number, teacherMax: number, max: number): number {
+  if (!(teacherMax > 0)) return 0;
+  const t = Math.round(((teacherScore / teacherMax) * max) * 2) / 2;
+  return Math.max(0, Math.min(max, t));
+}
+
+/**
+ * Move a grade's criteria to a target total, the way a teacher's rule moves it.
+ *
+ * Marks come off first where the grader had already taken some off -- that
+ * is where it saw the thing the teacher is stricter about -- and then from the
+ * last criteria (rubrics run method -> answer, and a stricter rule usually
+ * bites on the answer end). Marks go on to the first criteria first (a more
+ * generous rule usually credits method). Each criterion stays within its own points, and an
+ * adjusted note says so, so the student never sees a note that contradicts
+ * the number next to it.
+ */
+export function followCorrection(
+  criteria: CriterionAwardLike[],
+  rubric: RubricCriterion[],
+  target: number,
+  by: "learned" | "teacher" = "learned",
+): CriterionAwardLike[] {
+  const out = rubric.map((def) => ({ ...(criteria.find((c) => c.id === def.id) ?? { id: def.id, awarded: 0, note: "" }) }));
+  let diff = target - out.reduce((s, c) => s + c.awarded, 0);
+  const idx = [...out.keys()];
+  // Taking marks off: first where the grader already took some off (that is
+  // where it saw the problem the teacher is stricter about), then from the end.
+  // Adding marks: from the start.
+  const docked = idx.filter((i) => out[i].awarded < rubric[i].points).reverse();
+  const order = diff < 0 ? [...docked, ...idx.reverse().filter((i) => !docked.includes(i))] : idx;
+  for (const i of order) {
+    if (Math.abs(diff) < 1e-9) break;
+    const cap = rubric[i].points;
+    const before = out[i].awarded;
+    const after = diff < 0 ? Math.max(0, before + diff) : Math.min(cap, before + diff);
+    if (after !== before) {
+      diff -= after - before;
+      out[i].awarded = after;
+      // The model's note was written for its own number; a note that says
+      // "half points" beside 0/3 would contradict the mark, so it is replaced.
+      // Never the teacher's reason itself: it may be about another student.
+      out[i].note = noteFor(by, after < before, after, cap);
+    }
+  }
+  return out;
+}
+
+function noteFor(by: "learned" | "teacher", lower: boolean, awarded: number, points: number): string {
+  const of = `${Math.round(awarded * 100) / 100} of ${points}`;
+  if (by === "teacher") return `Your teacher marked this part: ${of}.`;
+  return lower
+    ? `Your teacher marks this kind of answer more strictly, so this part earns ${of}.`
+    : `Your teacher gives credit for this kind of answer, so this part earns ${of}.`;
 }
 
 type CriterionAwardLike = { id: string; awarded: number; note: string };

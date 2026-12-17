@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { feedbackForStudent } from "@/lib/learning";
 import { query } from "@/lib/db";
 import { getAssignmentByJoinCode, getProblems, getStudentByToken } from "@/lib/assignments";
 
@@ -43,7 +44,9 @@ export async function GET(req: NextRequest) {
       assignment: { title: assignment.title, joinCode: assignment.join_code },
       problems: safeProblems,
       student: joined ? { id: joined.id, name: joined.display_name } : null,
-      submissions,
+      // Feedback is filtered: it can carry the teacher's notes about other
+      // students' work (lib/learning.ts, feedbackForStudent).
+      submissions: submissions.map((s: any) => ({ ...s, feedback: feedbackForStudent(s.feedback) })),
     },
     { headers: { "cache-control": "no-store" } },
   );

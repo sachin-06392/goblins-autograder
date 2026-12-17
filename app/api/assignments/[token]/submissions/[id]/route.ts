@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { one, query } from "@/lib/db";
+import { canTeach, type TeacherOverride } from "@/lib/learning";
+import { followCorrection } from "@/lib/grader/real";
+import type { RubricCriterion } from "@/lib/grader";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -41,14 +44,17 @@ export async function GET(_req: NextRequest, ctx: Ctx) {
 }
 
 /**
- * Teacher override. Body: { score: number, note?: string }
+ * Teacher override. Body: { score: number, reason?: string, teach?: boolean }
+ *                   or    { teach: boolean }   -- turn learning on/off only
  *
  * An auto-grader that cannot be corrected asks a teacher to trust it
  * completely, and no teacher should. This is the release valve: any score can
  * be replaced, and it is the only way out of "needs review". The override is
- * recorded as grader_mode='teacher' so it is never mistaken for a model grade --
- * which also makes every override a free labelled example for measuring the
- * model's accuracy later.
+ * recorded as grader_mode='teacher' so it is never mistaken for a model grade.
+ *
+ * It is also how the grader learns this teacher's style (lib/learning.ts):
+ * the override keeps what the grader originally gave, so every later grade in
+ * the class can be shown "you gave 8.5, the teacher gave 7, because ...".
  */
 export async function PATCH(req: NextRequest, ctx: Ctx) {
   const { token, id } = await ctx.params;
@@ -61,31 +67,85 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
   } catch {
     return NextResponse.json({ error: "invalid JSON body" }, { status: 400 });
   }
+  if (row.status === "queued" || row.status === "grading") {
+    return NextResponse.json({ error: "still being graded — try again in a moment" }, { status: 409 });
+  }
+
+  const prior: TeacherOverride | undefined = row.feedback?.teacherOverride;
+
+  // Learning on/off for an existing override, without touching the score.
+  if (body?.score === undefined && typeof body?.teach === "boolean") {
+    if (!prior) return NextResponse.json({ error: "nothing to learn from: the score was not changed" }, { status: 400 });
+    const teach =
+      body.teach &&
+      canTeach({
+        modelScore: prior.modelScore,
+        transcription: row.feedback?.transcription,
+        teacherScore: Number(row.score),
+        reason: prior.reason,
+      });
+    await query(
+      `UPDATE submissions SET feedback = jsonb_set(feedback, '{teacherOverride,teach}', to_jsonb($2::boolean)) WHERE id = $1`,
+      [id, teach],
+    );
+    return NextResponse.json({ ok: true, teach });
+  }
 
   const max = Number(row.max_points);
   const score = Number(body?.score);
   if (!Number.isFinite(score) || score < 0 || score > max) {
     return NextResponse.json({ error: `score must be between 0 and ${max}` }, { status: 400 });
   }
-  if (row.status === "queued" || row.status === "grading") {
-    return NextResponse.json({ error: "still being graded — try again in a moment" }, { status: 409 });
-  }
 
-  const note = body?.note ? String(body.note).slice(0, 500) : "";
+  const reason = (body?.reason ?? body?.note) ? String(body.reason ?? body.note).trim().slice(0, 500) : "";
+  const rubric: RubricCriterion[] = Array.isArray(row.rubric) ? row.rubric : [];
+
+  // What the grader originally gave survives any number of re-overrides: it is
+  // the thing the teacher is correcting, so it is what the grader learns from.
+  const fromModel = row.grader_mode !== "teacher";
+  const modelScore = prior ? prior.modelScore : fromModel && row.score !== null ? Number(row.score) : null;
+  const modelCriteria = prior
+    ? prior.modelCriteria
+    : fromModel && Array.isArray(row.feedback?.criteria)
+      ? row.feedback.criteria.map((c: any) => ({ id: String(c.id), awarded: Number(c.awarded) || 0 }))
+      : null;
+
+  const teach =
+    body?.teach !== false &&
+    canTeach({ modelScore, transcription: row.feedback?.transcription, teacherScore: score, reason: reason || null });
+
+  const override: TeacherOverride = {
+    modelScore,
+    modelCriteria,
+    modelMode: prior ? prior.modelMode : fromModel ? row.grader_mode : null,
+    previousScore: row.score === null ? null : Number(row.score),
+    reason: reason || null,
+    teach,
+    at: new Date().toISOString(),
+  };
+
+  // Spread the teacher's total over the criteria, so the breakdown the student
+  // sees adds up to the score they see.
+  const base = Array.isArray(row.feedback?.criteria) ? row.feedback.criteria : [];
+  const criteria = followCorrection(base, rubric, score, "teacher");
+
   const feedback = {
     ...(row.feedback ?? {}),
-    summary: note || "Marked by your teacher.",
-    teacherOverride: { previousScore: row.score === null ? null : Number(row.score), previousMode: row.grader_mode },
+    summary: reason || "Marked by your teacher.",
+    criteria,
+    teacherOverride: override,
   };
+  delete (feedback as any).remark;
 
   await query(
     `UPDATE submissions
         SET status = 'graded', score = $2, max_score = $3, feedback = $4::jsonb,
             grader_mode = 'teacher', model = NULL, error = NULL,
+            queued_at = NULL, prev_score = NULL,
             finished_at = COALESCE(finished_at, now())
       WHERE id = $1`,
     [id, score, max, JSON.stringify(feedback)],
   );
 
-  return NextResponse.json({ ok: true, score, maxScore: max });
+  return NextResponse.json({ ok: true, score, maxScore: max, teach });
 }

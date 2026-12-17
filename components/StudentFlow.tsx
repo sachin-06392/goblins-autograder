@@ -17,7 +17,13 @@ type Submission = {
   status: "queued" | "grading" | "graded" | "failed";
   score: string | null;
   max_score: string | null;
-  feedback: { summary?: string; criteria?: Array<{ id: string; awarded: number; note: string }> } | null;
+  feedback: {
+    summary?: string;
+    criteria?: Array<{ id: string; awarded: number; note: string }>;
+    byTeacher?: boolean;
+    remarked?: boolean;
+    followedTeacher?: boolean;
+  } | null;
   error: string | null;
 };
 type Payload = {
@@ -532,6 +538,11 @@ function Result({
             ))}
           </div>
           <p className="mood">{t.title}</p>
+          {sub.feedback?.byTeacher ? (
+            <span className="pill brand" style={{ marginBottom: 8 }}>✏️ Checked by your teacher</span>
+          ) : sub.feedback?.followedTeacher ? (
+            <span className="pill brand" style={{ marginBottom: 8 }}>🍎 Marked the way your teacher marks</span>
+          ) : null}
           {sub.feedback?.summary && (
             <p style={{ margin: 0, color: "var(--ink-2)", maxWidth: "52ch" }}>{sub.feedback.summary}</p>
           )}

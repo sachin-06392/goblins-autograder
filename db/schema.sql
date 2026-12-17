@@ -97,3 +97,16 @@ CREATE INDEX IF NOT EXISTS submissions_claimable_idx
 CREATE INDEX IF NOT EXISTS submissions_student_idx ON submissions (student_id);
 CREATE INDEX IF NOT EXISTS submissions_problem_idx ON submissions (problem_id);
 CREATE INDEX IF NOT EXISTS submissions_finished_idx ON submissions (finished_at);
+
+-- Teacher-style learning (lib/learning.ts). Added after the first deployment,
+-- so as ALTERs: migrate stays safe to re-run on an existing database.
+--
+-- queued_at:  set when a graded submission is re-queued to be re-marked with
+--             the teacher's corrections. It is what queue wait is measured
+--             from for a re-mark, and it ranks re-marks behind live work: a
+--             student waiting on a first grade never waits behind a re-mark.
+-- prev_score: the score before the re-mark, so the teacher can see what
+--             changed -- and so a re-mark that fails can put the old grade
+--             back instead of turning a marked answer into "needs review".
+ALTER TABLE submissions ADD COLUMN IF NOT EXISTS queued_at  timestamptz;
+ALTER TABLE submissions ADD COLUMN IF NOT EXISTS prev_score numeric;

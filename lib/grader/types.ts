@@ -13,6 +13,38 @@ export type GradeRequest = {
   rubric: RubricCriterion[];
   imageDataUrl?: string | null;
   workText?: string | null;
+  /**
+   * Earlier grades in this class that the teacher re-marked, most relevant
+   * first. They teach the grader this teacher's marking style. See
+   * lib/learning.ts.
+   */
+  corrections?: TeacherCorrection[];
+};
+
+/**
+ * One teacher correction, as the grader sees it: text only (what the grader
+ * read in that student's work), so learning costs tokens, not extra images.
+ */
+export type TeacherCorrection = {
+  /** The corrected submission's id, so a grade can point back at it. */
+  id?: string;
+  /** Who it was, for the teacher's eyes only; never sent to the model. */
+  studentName?: string;
+  position?: number;
+  /** True when the correction is on the same problem as the work being graded. */
+  sameProblem: boolean;
+  /** The corrected problem's wording; only shown when it is a different problem. */
+  problemPrompt: string;
+  /** What the grader read in the corrected work (its transcription). */
+  transcription: string;
+  /** The grader's original total and per-criterion awards. */
+  modelScore: number;
+  modelCriteria: Array<{ criterion: string; awarded: number; points: number }>;
+  /** The teacher's total, out of maxScore. */
+  teacherScore: number;
+  maxScore: number;
+  /** The teacher's reason, in their words. Optional. */
+  reason?: string | null;
 };
 
 export type CriterionAward = {
@@ -32,6 +64,10 @@ export type GradeResult = {
   costUsd?: number;
   /** What the grader read in the image, before judging it. Real grader only. */
   transcription?: string;
+  /** Index into GradeRequest.corrections of the correction this grade followed. */
+  appliedCorrection?: number;
+  /** The grader's own account of whether any correction matched, and why. */
+  correctionCheck?: string;
 };
 
 export type GraderMode = "real" | "mock" | "replay";

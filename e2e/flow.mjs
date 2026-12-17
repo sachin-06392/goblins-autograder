@@ -194,10 +194,34 @@ try {
   await t2.waitForTimeout(500);
   await t2.screenshot({ path: `${SHOTS}/11-teacher-review.png`, fullPage: true });
   await t2.fill("#override", "9");
+  await t2.fill("#reason", "Full method marks when every step is shown, even if it is messy.");
   await t2.click("button:has-text('Save score')");
   await t2.waitForSelector("button:has-text('Saved')");
   await mayaRow.locator("button.pill-btn", { hasText: "9/10 ✓" }).first().waitFor({ timeout: 10000 });
   note("teacher sees the student's actual whiteboard and can override the score");
+
+  // ---------------- the override teaches the grader, and the class can be re-marked with it
+  await t2.waitForSelector("text=will be marked your way");
+  await t2.waitForSelector("text=learning from 1 correction");
+  await t2.waitForSelector("text=Full method marks when every step is shown");
+  await t2.click("button:has-text('my way')");
+  await t2.waitForSelector("text=/answers? re-marked/", { timeout: 60000 });
+  await t2.screenshot({ path: `${SHOTS}/11b-teacher-teaching.png`, fullPage: true });
+  note("a correction with a reason teaches the grader; re-marking the class completes");
+
+  // ---------------- grades export
+  const [dl] = await Promise.all([t2.waitForEvent("download"), t2.click("a:has-text('Grades (CSV)')")]);
+  if (!/\.csv$/.test(dl.suggestedFilename())) problems.push(`gradebook download named ${dl.suggestedFilename()}`);
+  const csv = await t2.request.get(teacherUrl.replace("/teacher/", "/api/assignments/") + "/export?format=gradebook");
+  const csvText = await csv.text();
+  if (!/text\/csv/.test(csv.headers()["content-type"] ?? "")) problems.push("gradebook export is not text/csv");
+  if (!csvText.includes("Maya R") || !csvText.includes("Jordan T") || !csvText.includes("Q1 (out of 10)")) {
+    problems.push("gradebook export is missing students or questions");
+  }
+  if (!/^\uFEFF?Student,/.test(csvText)) problems.push("gradebook export does not start with its header");
+  const detailed = await (await t2.request.get(teacherUrl.replace("/teacher/", "/api/assignments/") + "/export?format=detailed")).text();
+  if (!detailed.includes("Full method marks when every step is shown")) problems.push("detailed export lacks the teacher's reason");
+  note("grades download as CSV (gradebook and every answer)");
   // an out-of-range override is refused by the server, not silently clamped
   await t2.fill("#override", "99");
   await t2.click("button:has-text('Save score')");

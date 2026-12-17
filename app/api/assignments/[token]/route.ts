@@ -7,6 +7,7 @@ import {
 } from "@/lib/assignments";
 import { queueDepth } from "@/lib/queue";
 import { kickWorker, STALE_AFTER_MS } from "@/lib/kick";
+import { currentMode } from "@/lib/grader";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,7 +29,7 @@ export async function GET(_req: NextRequest, ctx: { params: Promise<{ token: str
   // from their own class that has been stuck in the queue.
   const now = Date.now();
   const stuck = report.submissions.some(
-    (s: any) => s.status === "queued" && now - new Date(s.created_at).getTime() > STALE_AFTER_MS,
+    (s: any) => s.status === "queued" && now - new Date(s.queued_at ?? s.created_at).getTime() > STALE_AFTER_MS,
   );
   if (stuck) {
     const origin = _req.nextUrl.origin;
@@ -47,6 +48,7 @@ export async function GET(_req: NextRequest, ctx: { params: Promise<{ token: str
       problems,
       report,
       queue: depth,
+      mode: currentMode(),
     },
     { headers: { "cache-control": "no-store" } },
   );

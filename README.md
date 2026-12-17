@@ -4,7 +4,9 @@ A teacher writes a few problems, hands out a six-character code, and gets back e
 student's score with a note on what they actually did. Students show their working
 on a whiteboard and see how they were marked, criterion by criterion. When the
 teacher disagrees with a mark — or the grader gives up on one — they open the
-student's work and set the score themselves.
+student's work and set the score themselves, and **the grader learns from it**:
+every later answer in that class is marked the teacher's way when it is the same
+kind of answer. Grades download as CSV for the school gradebook.
 
 Two parts, matching the brief:
 
@@ -27,6 +29,12 @@ Two parts, matching the brief:
 
 *(Screens captured in mock-grader mode — hence the banner and the placeholder feedback text.)*
 
+![The grader following a teacher's correction, graded live by the real model](docs/screenshots/9-teacher-learning.png)
+
+*Real grading: the teacher corrected Ava's copy slip on Q1 (8.5 → 7, "a wrong final answer is
+wrong"). Ben then made the same kind of slip on a different problem; the grader matched it to the
+correction, explained why, and marked it 7 (🍎). Cara's correct work stayed 10/10.*
+
 **Look and feel.** The UI is built for kids first: a goblin mascot that waves, thinks while it marks,
 and cheers; a score ring that counts up; stars, and confetti at 80%+; per-criterion meters; and a
 graph-paper whiteboard with big touch targets. It follows the device's light/dark setting and respects
@@ -37,6 +45,23 @@ others — the choice sticks in that browser; `?theme=default` resets it. All th
 
 When the real grader marks an answer, the teacher's detail view also shows **what the grader read**
 from the whiteboard, so a misread is easy to spot and override.
+
+**It learns the teacher's style.** Change a score and (optionally) say why — *"a wrong final
+answer is wrong, even when the working was right"* — and that correction is shown to every later
+grade in the class. The grader must say which correction, if any, is about the same kind of
+answer before it marks; if it names one, code applies the teacher's total. The teacher sees 🍎 on
+every grade that followed one of their corrections, with the grader's reasoning, can switch any
+correction off, and can **re-mark the class** their way (re-marks queue behind live students).
+Measured on held-out problems with a simulated teacher: graded the teacher's way **1% → 93%** of
+the time from six corrections, with other answers unaffected (97% → 96%). How, and the limits, in
+[`docs/ACCURACY.md`](docs/ACCURACY.md#learning-a-teachers-style-added-2026-12-17). Code:
+[`lib/learning.ts`](lib/learning.ts).
+
+**Grades export.** *⬇ Grades (CSV)* gives one row per student, one column per question, ready for
+Excel, Google Sheets or a gradebook import (unmarked answers are blank, not zero, and a Notes
+column says why). *⬇ Every answer* gives one row per answer with the criteria, the feedback, the
+teacher's reason and what the grader read. Student names are escaped so a name like
+`=HYPERLINK(…)` cannot run as a formula.
 
 ---
 
@@ -68,8 +93,8 @@ mock replays from then on.
 ```bash
 npm test              # everything below except e2e
 npm run test:load     # arrival model + statistics                      (10 tests)
-npm run test:unit     # mock grader; real grader against a stand-in gateway  (20 tests)
-npm run test:db       # the queue, against a real Postgres              (8 tests)
+npm run test:unit     # graders (stand-in gateway), learning, CSV export   (35 tests)
+npm run test:db       # the queue and re-marking, against a real Postgres  (11 tests)
 npm run test:e2e      # the whole product loop in a real browser (needs `npm run dev`)
 ```
 
@@ -165,6 +190,12 @@ POST /api/submissions ──► validate, INSERT one row (status=queued), return
                                                      sees "needs review" and marks it
 ```
 
+Each grade also sees this class's teacher corrections (`lib/learning.ts`), looked up
+once per problem per drain. A teacher's "re-mark the class" re-queues the grader's
+earlier grades with `queued_at` set; `claimJobs()` takes live submissions first, so a
+re-mark never delays a student waiting on a first grade, and a re-mark that fails
+puts the old grade back.
+
 Timings are written onto the submission row. `/api/metrics` computes percentiles
 from them, and the load test reads its verdict from the same place the UI reads
 its scores.
@@ -175,7 +206,9 @@ its scores.
 app/
   api/assignments/              create; teacher view; rubric edits
   api/assignments/[token]/submissions/[id]/
-                                one student's work; teacher score override
+                                one student's work; teacher score override (+ reason)
+  api/assignments/[token]/remark/   re-mark the class with the teacher's corrections
+  api/assignments/[token]/export/   grades as CSV (gradebook or every answer)
   api/join, api/student/        student join, resume, own progress
   api/submissions/              the hot path: accept (202) and poll
   api/worker/                   drain the queue
@@ -186,6 +219,8 @@ components/                     whiteboard, dashboard, student flow
 lib/
   grader/                       real (AI Gateway) | mock (replays measurements)
   queue.ts                      claim / complete / fail / drain
+  learning.ts                   teacher corrections: store, select, re-mark
+  csv.ts                        grade exports
   kick.ts                       the four nudge layers
   db.ts, ids.ts, auth.ts
 load/

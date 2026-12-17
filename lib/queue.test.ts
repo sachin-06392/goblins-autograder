@@ -14,6 +14,7 @@ import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { pool, query } from "./db";
 import { claimJobs, drain, MAX_ATTEMPTS } from "./queue";
+import { loadCorrections, remarkAssignment } from "./learning";
 import {
   Grader,
   GradeRequest,
@@ -252,4 +253,104 @@ test("a worker that dies mid-grade loses nothing", opts, async () => {
   // ... and the next drain picks all three up on a second attempt.
   const r = await drainUntilSettled(id, g);
   assert.ok(r.every((x) => x.status === "graded" && x.attempts === 2));
+});
+
+// ------------------------------------------------------- teacher-style learning
+
+/** Mark one graded row as a teacher's correction, the way the override route stores it. */
+async function overrideAsTeacher(subId: string, teacherScore: number, reason: string, teach = true) {
+  await query(
+    `UPDATE submissions
+        SET grader_mode = 'teacher', score = $2,
+            feedback = feedback || jsonb_build_object('teacherOverride', jsonb_build_object(
+              'modelScore', score, 'modelCriteria', feedback->'criteria', 'modelMode', grader_mode,
+              'previousScore', score, 'reason', $3::text, 'teach', $4::boolean, 'at', now()))
+      WHERE id = $1`,
+    [subId, teacherScore, reason, teach],
+  );
+}
+
+test("a teacher's correction reaches every later grade in the class", opts, async () => {
+  const id = await seed(3);
+  const withText = fakeGrader(() => ({ transcription: "3 x 12 = 36 | 71" }));
+  const [first, ...rest] = await drainUntilSettled(id, withText);
+  await overrideAsTeacher(first.id, 5, "a wrong final answer is wrong");
+
+  const [p] = await query<{ id: string }>(`SELECT id FROM problems WHERE assignment_id = $1`, [id]);
+  const corrections = await loadCorrections(id, p.id);
+  assert.equal(corrections.length, 1);
+  assert.equal(corrections[0].modelScore, 7);
+  assert.equal(corrections[0].teacherScore, 5);
+  assert.equal(corrections[0].reason, "a wrong final answer is wrong");
+  assert.equal(corrections[0].sameProblem, true);
+
+  // A correction the teacher switched off is not used.
+  await overrideAsTeacher(first.id, 5, "a wrong final answer is wrong", false);
+  assert.equal((await loadCorrections(id, p.id)).length, 0);
+  await overrideAsTeacher(first.id, 5, "a wrong final answer is wrong", true);
+
+  // Re-mark: the grader sees the correction, follows it, and the grade says so.
+  const seen: number[] = [];
+  const follower = fakeGrader((req) => {
+    seen.push(req.corrections?.length ?? 0);
+    return { score: 5, appliedCorrection: 0, correctionCheck: "same kind" };
+  });
+  assert.equal(await remarkAssignment(id), 2, "only the grader's own grades are re-marked");
+  const after = await drainUntilSettled(id, follower);
+  assert.equal(await remarkAssignment(id), 0, "everything has now been marked with every correction");
+  assert.deepEqual(seen, [1, 1]);
+  const remarked = await query<any>(
+    `SELECT score, grader_mode, feedback, queued_at, prev_score FROM submissions WHERE id = ANY($1::uuid[])`,
+    [rest.map((r) => r.id)],
+  );
+  for (const r of remarked) {
+    assert.equal(Number(r.score), 5);
+    assert.equal(Number(r.feedback.remark.previousScore), 7, "what it was, for the teacher's report");
+    assert.equal(r.feedback.learning.applied.id, first.id, "which correction it followed");
+    assert.equal(r.queued_at, null);
+    assert.equal(r.prev_score, null);
+  }
+  const teacherRow = after.find((r) => r.id === first.id)!;
+  assert.equal(Number(teacherRow.score), 5, "the teacher's own mark is never re-marked");
+});
+
+test("re-marks wait behind live submissions", opts, async () => {
+  const old = await seed(3);
+  const [corrected] = await drainUntilSettled(old, fakeGrader(() => ({ transcription: "x" })));
+  await overrideAsTeacher(corrected.id, 5, "stricter");
+  assert.equal(await remarkAssignment(old), 2);
+  const live = await seed(2);
+
+  // Claim one at a time, as a busy worker with a single free slot would: the
+  // order a constrained worker takes work in is the property that matters.
+  const ours = new Set([...(await rows(old)), ...(await rows(live))].map((r) => r.id));
+  const liveIds = new Set((await rows(live)).map((r) => r.id));
+  const claimed: Awaited<ReturnType<typeof claimJobs>> = [];
+  for (let i = 0; i < 50 && claimed.filter((j) => ours.has(j.id)).length < 4; i++) {
+    const got = await claimJobs(1);
+    if (!got.length) break;
+    claimed.push(...got);
+  }
+  const order = claimed.filter((j) => ours.has(j.id)).map((j) => liveIds.has(j.id));
+  // Hand everything back and finish it, so nothing is left leased.
+  await query(`UPDATE submissions SET status='queued', attempts=attempts-1, lease_until=NULL WHERE id = ANY($1::uuid[])`, [claimed.map((j) => j.id)]);
+  assert.deepEqual(order, [true, true, false, false], "both live submissions are claimed before either re-mark");
+  await drainUntilSettled(old, fakeGrader(() => ({})));
+  await drainUntilSettled(live, fakeGrader(() => ({})));
+});
+
+test("a re-mark that fails keeps the grade the student already had", opts, async () => {
+  const id = await seed(2);
+  const [corrected, keep] = await drainUntilSettled(id, fakeGrader(() => ({ score: 6, transcription: "x" })));
+  await overrideAsTeacher(corrected.id, 4, "stricter");
+  assert.equal(await remarkAssignment(id), 1);
+  const broken = fakeGrader(() => {
+    throw new PermanentGraderError("gateway 402: budget spent", 402);
+  });
+  const r = (await drainUntilSettled(id, broken)).find((x) => x.id === keep.id)!;
+  assert.equal(r.status, "graded", "not 'needs review'");
+  assert.equal(Number(r.score), 6);
+  const [x] = await query<any>(`SELECT queued_at, prev_score FROM submissions WHERE id = $1`, [r.id]);
+  assert.equal(x.queued_at, null);
+  assert.equal(x.prev_score, null);
 });

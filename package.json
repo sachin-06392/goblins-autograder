@@ -13,9 +13,10 @@
     "calibrate": "node --env-file-if-exists=.env.local --import tsx scripts/calibrate.ts",
     "accuracy": "node --env-file-if-exists=.env.local --import tsx scripts/accuracy/eval.ts",
     "accuracy:render": "node scripts/accuracy/render.mjs",
+    "accuracy:learn": "node --env-file-if-exists=.env.local --import tsx scripts/accuracy/learn.ts",
     "test": "npm run test:load && npm run test:unit && npm run test:db",
     "test:load": "node --test load/model.test.mjs",
-    "test:unit": "node --import tsx --test lib/grader/mock.test.ts lib/grader/real.test.ts",
+    "test:unit": "node --import tsx --test lib/grader/mock.test.ts lib/grader/real.test.ts lib/learning.test.ts lib/csv.test.ts",
     "test:db": "node --env-file-if-exists=.env.local --import tsx --test --test-concurrency=1 lib/queue.test.ts",
     "typecheck": "tsc --noEmit",
     "test:e2e": "node --env-file-if-exists=.env.local e2e/flow.mjs"

@@ -132,6 +132,82 @@ occasional outlier.
 answer slightly more than the 2–4 range (mean 4.2), and is lenient on some
 partial answers. All 20 blank/idk answers in each held-out run scored 0.
 
+## Learning a teacher's style (added 2026-12-17)
+
+Teachers do not all mark the same way, and "the conventions most teachers use"
+is only a default. So the grader now learns from the teacher's own corrections:
+when a teacher changes a score (optionally saying why), every later grade in
+that class is shown the correction (what the grader read in that work, what it
+gave, what the teacher gave, the teacher's reason) and marks the same kind of
+answer the teacher's way. How it works is in [`lib/learning.ts`](../lib/learning.ts);
+nothing is fine-tuned, so it costs ~120 prompt tokens per correction and works
+from the first correction.
+
+**How it was measured.** A simulated teacher with three house rules that each
+disagree with the default marking:
+
+| Kind of answer | Default range | This teacher | Teacher's reason, as given to the grader |
+| --- | --- | --- | --- |
+| right working, answer copied down wrong | 7–9 | 6–7 | "If the final answer they write down is wrong, it's wrong…" |
+| correct answer, no working | 2–4 | 5–7 | "A correct answer with no working still shows they can do it…" |
+| one arithmetic slip, carried through | 5–8 | 4–5 | "No follow-through credit in my class…" |
+
+The teacher corrects the grader on problems 1–2 only (two corrections per rule,
+built from the grader's own saved grades of those answers, exactly as an override
+in the app stores them). Then problems the corrections never touched are graded,
+through the production code path, and scored against the teacher's ranges for
+those three kinds and the default ranges for the other nine. The other nine are
+the safety check: learning one rule must not bend how unrelated answers are
+marked. The no-corrections baseline is the saved runs, re-scored: free.
+
+**Held-out result (problems 11–20, 120 answers, the instructions that shipped):**
+
+| | No corrections | With 6 corrections |
+| --- | --- | --- |
+| Graded the teacher's way (30 answers of the three kinds) | **1%** | **93%** |
+| Other nine kinds still in their default range (90 answers) | 97% | 96% |
+| Overall | 73% | **95%** |
+
+By kind, with corrections: copy slips 100%, arithmetic slips 100%, answer
+without working 80%; on the safety side, wrong bare answers 100%, blank/idk
+100%, partial answers 70% (83% without corrections). With **one** correction
+instead of two, copy slips on held-out problems were graded the teacher's way
+80% of the time.
+
+**How it got there (dev split, problems 3–10; each a separate run):**
+
+| Version | Teacher's way | Other kinds | What changed, and why |
+| --- | --- | --- | --- |
+| 1 | 50% | 96% | Corrections listed in the prompt. The rubric said "no working, no method marks", and the grader trusted the rubric over the teacher who wrote it. |
+| 2 | 54% | 92% | Corrections outrank the rubric's wording. Better on the generous rule, worse collateral: rules leaked into unrelated answers. |
+| 3 | 79% | 97% | The grader must first write which correction (if any) is about the same kind of answer, and name it, before grading. Making the match an explicit decision stopped the leaking. |
+| 4 | 100% | 96% | When the grader names a correction, **code** applies the teacher's total; the model only decides the kind. In 5 of 7 misses it had named the right correction and then given its own habitual total. Also: compare the final answer with the answer key before calling it right. |
+| 5 | (shipped) | | "The teacher's reason defines the kind." Found in a live end-to-end test: with a single correction, the grader decided "17 written as 71" and "26 written as 62" were different kinds of slip. A/B with one correction, copy slips, two runs each: 63%, 88% → 88%, 100%. The held-out numbers above are this version. |
+
+The held-out problems were graded twice in all: once with version 4 (93% / 96%,
+the same headline) and once with version 5, the one that shipped.
+
+**What it does not do, and the honest limits:**
+- One class at a time. There are no teacher accounts, so a style learned in one
+  assignment does not carry to the next.
+- It learns totals, not per-criterion splits: the teacher gives one score, and
+  code spreads the change over the criteria (marks come off where the grader had
+  already docked some, then from the answer end). The student never sees a note
+  that contradicts its number; the adjusted criterion's note is replaced.
+- It can mis-match. The two dev misses in version 4 were bare *wrong* numbers
+  treated as "correct answer, no working" under the generous rule. A teacher
+  sees which correction every grade followed (🍎, with the grader's reasoning)
+  and can switch any correction off.
+- Re-marking re-grades only answers marked before the latest correction: an
+  answer already graded with every correction in front of the grader is not
+  re-rolled (in a live test, re-marking it once undid a grade that had followed
+  the teacher).
+- Same synthetic-data caveat as everything above, and the simulated teacher's
+  rules were written by the developer.
+
+Raw results: [`scripts/accuracy/results/learn/`](../scripts/accuracy/results/learn/).
+Re-run: `npm run accuracy:learn -- --split test` (about $0.20).
+
 ## All runs
 
 Generated by `node scripts/accuracy/report.mjs` from the raw results in
@@ -161,7 +237,9 @@ the current labels. "signed" is mean (grade − expected): positive is lenient.
 (Rows with fewer grades than items had calls fail three times; they are left out
 rather than counted as zero. The Haiku test row is two runs of the same 120.)
 
-**Total spent on all of this:** $3.78 of gateway credit across 2,183 calls,
+**Total spent on all of this:** $4.90 of gateway credit across 2,869 calls
+(accuracy runs $3.78; teacher-style learning $1.09; smoke tests outside the
+harness, estimated, $0.03),
 tallied per call from the gateway's own cost report in
 [`results/ledger.json`](../scripts/accuracy/results/ledger.json).
 
@@ -173,6 +251,7 @@ npm run accuracy -- --model google/gemini-3.5-flash-lite --prompt v2 --split dev
 npm run accuracy -- --model a,b --split dev                # compare models
 npm run accuracy -- --split test --repeat 2                # held-out + consistency
 node scripts/accuracy/report.mjs                           # the table above
+npm run accuracy:learn -- --split test                     # teacher-style learning
 ```
 
 Needs `AI_GATEWAY_API_KEY`. Every call is charged to the ledger, and a run

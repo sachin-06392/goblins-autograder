@@ -266,8 +266,8 @@ textarea { resize: vertical; min-height: 72px; }
 
 /* ----------------------------------------------------------------- buttons */
 
-button {
-  font: inherit; font-weight: 800; font-size: 15px; cursor: pointer;
+button, a.btn {
+  font: inherit; text-decoration: none; font-weight: 800; font-size: 15px; cursor: pointer;
   padding: 11px 20px; border-radius: 999px;
   border: none; color: var(--primary-ink);
   background: linear-gradient(180deg, var(--primary-2), var(--primary));
@@ -276,20 +276,20 @@ button {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   -webkit-tap-highlight-color: transparent;
 }
-button:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
-button:active:not(:disabled) {
+button:hover:not(:disabled), a.btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+button:active:not(:disabled), a.btn:active {
   transform: translateY(var(--btn-depth));
   box-shadow: 0 0 0 var(--primary-press), 0 4px 10px -8px var(--primary);
 }
-button:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+button:focus-visible, a.btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 button:disabled { opacity: 0.5; cursor: not-allowed; filter: saturate(0.6); }
 
-button.ghost {
+button.ghost, a.btn.ghost {
   background: var(--surface); color: var(--ink);
   box-shadow: inset 0 0 0 2px var(--line), 0 var(--btn-depth) 0 var(--line);
 }
-button.ghost:hover:not(:disabled) { background: var(--surface-2); filter: none; }
-button.ghost:active:not(:disabled) { box-shadow: inset 0 0 0 2px var(--line); }
+button.ghost:hover:not(:disabled), a.btn.ghost:hover { background: var(--surface-2); filter: none; }
+button.ghost:active:not(:disabled), a.btn.ghost:active { box-shadow: inset 0 0 0 2px var(--line); }
 button.ghost[aria-pressed="true"] {
   background: var(--primary-soft); color: var(--primary-text);
   box-shadow: inset 0 0 0 2px var(--primary), 0 var(--btn-depth) 0 var(--primary-press);
@@ -628,3 +628,33 @@ canvas.board { display: block; width: 100%; background: transparent; cursor: cro
   .stat { padding: 14px; gap: 10px; }
   .stat .ico { width: 36px; height: 36px; font-size: 18px; }
 }
+
+/* ---------------------------------------------------- teaching the grader */
+button.small, a.btn.small { padding: 6px 14px; font-size: 13px; }
+.teach { border-color: color-mix(in srgb, var(--primary) 30%, var(--line)); }
+.corrections { display: grid; gap: 8px; }
+.correction {
+  display: grid; grid-template-columns: minmax(140px, auto) auto 1fr auto; gap: 14px; align-items: center;
+  padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2);
+}
+.correction .change { font-weight: 850; white-space: nowrap; }
+.correction .change s { color: var(--ink-3); font-weight: 700; }
+.correction .why { font-style: italic; color: var(--ink-2); min-width: 0; }
+.correction.off { opacity: 0.55; }
+@media (max-width: 760px) {
+  .correction { grid-template-columns: 1fr auto; }
+  .correction .why { grid-column: 1 / -1; }
+}
+.delta { font-size: 10px; margin-left: 4px; vertical-align: 1px; }
+.delta.down { color: var(--bad); }
+.delta.up { color: var(--good); }
+.learn-note {
+  margin: 0 0 10px; padding: 10px 12px; border-radius: var(--radius-sm);
+  background: var(--primary-soft); color: var(--ink); font-size: 14px; line-height: 1.45;
+}
+.learn-note s { color: var(--ink-3); }
+label.check {
+  display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 700; cursor: pointer;
+  color: var(--ink-2);
+}
+label.check input { width: 20px; height: 20px; accent-color: var(--primary); flex: none; }
