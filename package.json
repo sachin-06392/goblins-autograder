@@ -11,6 +11,8 @@
     "load": "node load/run.mjs",
     "load:burst": "node load/run.mjs --shape burst --students 120 --problems 4",
     "calibrate": "node --env-file-if-exists=.env.local --import tsx scripts/calibrate.ts",
+    "accuracy": "node --env-file-if-exists=.env.local --import tsx scripts/accuracy/eval.ts",
+    "accuracy:render": "node scripts/accuracy/render.mjs",
     "test": "npm run test:load && npm run test:unit && npm run test:db",
     "test:load": "node --test load/model.test.mjs",
     "test:unit": "node --import tsx --test lib/grader/mock.test.ts lib/grader/real.test.ts",

@@ -52,8 +52,9 @@ as `grader_mode='teacher'` — a free labelled example for measuring accuracy la
   increment and the grader already takes any image data URL.
 - **Real-time feedback.** Off by design — it is what distinguishes the growth
   product from the main Goblins experience.
-- **An accuracy harness.** This is the biggest honest gap and §6 says what it
-  should be.
+- **An accuracy harness,** at first. It was the biggest honest gap; it has since
+  been built on synthetic answers ([`ACCURACY.md`](ACCURACY.md)), and teacher-scored
+  real work is what is still missing (§6).
 
 ---
 
@@ -197,21 +198,25 @@ bear on decisions.
   neither npm nor the gateway. All logic was exercised on a harness against real
   Postgres and a real browser. Since then, `npm run build` has passed on a real
   machine and `npm run calibrate` has made 20 successful real model calls.
-- **Accuracy is unmeasured.** The brief asks "how accurate is the auto-grader with
-  cheaper models?" and this answers the *infrastructure* half only. What is missing
-  is a fixed set of maybe 60 scanned student answers with teacher-assigned scores,
-  run against 2–3 models, reported as exact-match and ±1-point agreement plus
-  mean signed error to catch systematic leniency. That is about a day of work and
-  would be the first thing built next, because it decides which model the cost
-  argument is even about. The teacher override (§1) is what makes shipping before
-  then defensible — and its records are the start of that dataset.
+- **Accuracy is measured on synthetic work, not yet on real children's.** The
+  harness in [`ACCURACY.md`](ACCURACY.md) grades 240 rendered whiteboard answers
+  (20 problems × 12 kinds of mistake), labelled with the range of scores a teacher
+  would accept, split into tuning and held-out halves. It changed the model
+  (`gpt-4o-mini` → `gemini-3.5-flash-lite`: 84% → 95–97% within range on held-out
+  answers, at a fifth of the cost) and the instructions (read the work before
+  judging it, which stopped two models awarding marks to blank boards). What it
+  cannot show is how the grader does on real trackpad handwriting, against real
+  teachers' marks. That needs a set of scanned, teacher-scored answers, and is
+  still the first thing to build next. The teacher override (§1) is what makes
+  shipping before then defensible, and its records are the start of that dataset.
 - **The recorded load results describe a guess.** The ten runs in
   `LOAD-RESULTS.md` replayed the default profile; calibration has since measured
   the real model as considerably faster (p50 1.85s vs 2.4s, max 3.3s vs 20s). Those
   results are right about behaviour and capacity scaling, not about seconds.
-- **Token cost is not modelled.** The mock replays time and failures, not spend. A
-  per-call cost estimate in the metrics endpoint would make the money argument as
-  concrete as the latency one.
+- **Token cost is recorded but not modelled.** Each real grade now stores the
+  cost the gateway reported (`feedback.costUsd`), and the accuracy harness
+  measured it per model ($0.0012 a grade for the shipped model). The mock still
+  replays time and failures, not spend, and `/api/metrics` does not yet sum cost.
 - **Images live in Postgres.** A 150KB PNG per submission is fine for a class and
   wrong for a district — it bloats the table the queue reads from. Blob storage with
   a URL in the row is the fix; the grader already takes any image URL.
@@ -230,10 +235,12 @@ bear on decisions.
 
 In order:
 
-1. Accuracy harness (§6) — nothing else can be prioritised honestly without it.
+1. Accuracy on real work (§6): scanned, teacher-scored answers run through the
+   existing harness. Nothing else can be prioritised honestly without it.
 2. Teacher auth and proper student identity, with data handling reviewed against
    FERPA/COPPA.
 3. Images to blob storage.
-4. Per-submission cost tracking next to latency in `/api/metrics`.
+4. Per-submission cost (already stored on each grade) summed next to latency in
+   `/api/metrics`.
 5. Rate limiting and a per-assignment grading budget cap.
 6. Always-on worker once sustained volume justifies it.

@@ -14,6 +14,7 @@ Two parts, matching the brief:
 | Read this | For |
 | --- | --- |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | what was built, what was cut, and why |
+| [`docs/ACCURACY.md`](docs/ACCURACY.md) | how accurate the grader is, measured on 240 answers, and what that changed |
 | [`docs/LOAD-RESULTS.md`](docs/LOAD-RESULTS.md) | ten development load-test runs plus one on Vercel: where it holds, where it breaks, what the dial does |
 | [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | exactly what has been tested, how — and what has not |
 | [`load/README.md`](load/README.md) | running the load test and reading a NO-SHIP |
@@ -46,7 +47,7 @@ GRADER_MODE=real
 AI_GATEWAY_API_KEY=...            # Vercel AI Gateway
 ```
 
-then run `npm run calibrate` once — ~20 real calls, a few cents. It is the smallest
+then run `npm run calibrate` once — ~20 real calls, about 2 cents. It is the smallest
 thing that exercises the live model path, and it records the latency profile the
 mock replays from then on.
 
@@ -55,7 +56,7 @@ mock replays from then on.
 ```bash
 npm test              # everything below except e2e
 npm run test:load     # arrival model + statistics                      (10 tests)
-npm run test:unit     # mock grader; real grader against a stand-in gateway  (19 tests)
+npm run test:unit     # mock grader; real grader against a stand-in gateway  (20 tests)
 npm run test:db       # the queue, against a real Postgres              (8 tests)
 npm run test:e2e      # the whole product loop in a real browser (needs `npm run dev`)
 ```
@@ -63,6 +64,9 @@ npm run test:e2e      # the whole product loop in a real browser (needs `npm run
 `test:db` is the one that matters most: it proves, against real row locks, that
 concurrent workers never grade a submission twice, that a dead worker loses
 nothing, that retries are bounded, and that the global concurrency ceiling holds.
+
+Grading *accuracy* is measured separately, with real model calls (it costs about
+$0.15 per 120 answers): `npm run accuracy`. See [`docs/ACCURACY.md`](docs/ACCURACY.md).
 
 ## Deploying to Vercel
 
@@ -188,7 +192,7 @@ db/schema.sql                   one file, commented
 | `DATABASE_URL` | — | required; use the pooled string on serverless |
 | `GRADER_MODE` | `mock` | `real` spends money |
 | `AI_GATEWAY_API_KEY` | — | required when `real` |
-| `GRADE_MODEL` | `openai/gpt-4o-mini` | cheap by default, on purpose |
+| `GRADE_MODEL` | `google/gemini-3.5-flash-lite` | chosen by the accuracy harness, see [`docs/ACCURACY.md`](docs/ACCURACY.md) |
 | `WORKER_SECRET` | — | required in production |
 | `CRON_SECRET` | — | Vercel sends it on cron invocations |
 | `WORKER_CONCURRENCY` | `16` | grades in flight per drain |

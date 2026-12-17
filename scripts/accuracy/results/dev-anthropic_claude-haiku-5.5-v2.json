@@ -1,0 +1,4350 @@
+{
+  "summary": {
+    "label": "dev-anthropic_claude-haiku-5.5-v2",
+    "model": "anthropic/claude-haiku-5.5",
+    "prompt": "v2",
+    "split": "dev",
+    "repeat": 1,
+    "at": "2026-12-17T03:38:57.246Z",
+    "items": 120,
+    "grades": 120,
+    "failed": 0,
+    "stoppedForBudget": false,
+    "inRange": 0.98,
+    "mae": 0.44,
+    "meanSigned": 0.09,
+    "meanOutside": 0.03,
+    "bigMisses": 0,
+    "costUsd": 0.058,
+    "costPerGrade": 0.000483,
+    "latencyMs": {
+      "p50": 2022,
+      "p95": 3325
+    },
+    "consistency": null,
+    "byKind": {
+      "full": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0,
+        "meanScore": 10,
+        "range": [
+          10,
+          10
+        ]
+      },
+      "alt": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0.45,
+        "meanScore": 9.9,
+        "range": [
+          9,
+          10
+        ]
+      },
+      "messy": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0.5,
+        "meanScore": 10,
+        "range": [
+          9,
+          10
+        ]
+      },
+      "crossout": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0.5,
+        "meanScore": 10,
+        "range": [
+          9,
+          10
+        ]
+      },
+      "answer_only": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0,
+        "meanScore": 3,
+        "range": [
+          2,
+          4
+        ]
+      },
+      "slip": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0.3,
+        "meanScore": 6.8,
+        "range": [
+          5,
+          8
+        ]
+      },
+      "copy": {
+        "n": 10,
+        "inRange": 0.8,
+        "meanSigned": 0.15,
+        "meanScore": 8.15,
+        "range": [
+          7,
+          9
+        ]
+      },
+      "wrong_op": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": -0.45,
+        "meanScore": 1.55,
+        "range": [
+          0,
+          4
+        ]
+      },
+      "partial": {
+        "n": 10,
+        "inRange": 0.9,
+        "meanSigned": 0.6,
+        "meanScore": 4.65,
+        "range": [
+          3,
+          5
+        ]
+      },
+      "wrong_bare": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": -0.95,
+        "meanScore": 0.05,
+        "range": [
+          0,
+          2
+        ]
+      },
+      "blank": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0,
+        "meanScore": 0,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "idk": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0,
+        "meanScore": 0,
+        "range": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "p01-messy",
+      "kind": "messy",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right steps: multiply 3 x 12 to find the total buns, then subtract the 19 sold."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations, 3 x 12 = 36 and 36 - 19 = 17, are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 17 buns is correct and clearly written."
+        }
+      ],
+      "summary": "You set the problem up well by multiplying the trays and then subtracting the buns sold, and all your sums were accurate. Keep showing each step clearly like this, and try writing a short sentence explaining why you subtract at the end.",
+      "transcription": "3 x 12 = 36\n36 - 19 = 17\n17 buns",
+      "ms": 1805,
+      "costUsd": 0.0004662,
+      "error": null
+    },
+    {
+      "id": "p01-full",
+      "kind": "full",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose exactly the right plan: multiply 3 by 12 to find all the buns, then subtract the 19 sold."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations, 3 × 12 = 36 and 36 − 19 = 17, are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 17 buns is correct and clearly labelled."
+        }
+      ],
+      "summary": "Great work: you picked the right two steps, multiplied 3 by 12 and then subtracted 19, and both calculations were accurate. Keep showing each step on its own line like this, and your final answer will be easy to check.",
+      "transcription": "3 × 12 = 36\n36 − 19 = 17\n17 buns",
+      "ms": 1973,
+      "costUsd": 0.0004677,
+      "error": null
+    },
+    {
+      "id": "p01-alt",
+      "kind": "alt",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a correct method: you added the three trays of 12 buns to get the total, then subtracted the 19 sold."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct: 12 + 12 + 12 = 36 and 36 - 19 = 17."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 17 buns left."
+        }
+      ],
+      "summary": "You found the total of 36 buns correctly by adding the three trays, then subtracted 19 correctly to get 17. Next time, you could try writing a short sentence to explain each step, so it is clear why you added and subtracted.",
+      "transcription": "12 + 12 + 12 = 36\n36 - 19 = 17\n17 buns left",
+      "ms": 2045,
+      "costUsd": 0.0004682,
+      "error": null
+    },
+    {
+      "id": "p01-answer_only",
+      "kind": "answer_only",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote a final answer, but I could not see any working, so I cannot give method marks yet; try writing the steps you used, like 3 x 12 and then the subtraction."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check, so I cannot award accuracy marks this time."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 17 buns is correct, well done."
+        }
+      ],
+      "summary": "You got the right answer of 17 buns, which is great. Next time, show your working on the page, such as 3 x 12 = 36 and then 36 - 19, so your method can be seen and credited.",
+      "transcription": "17 buns",
+      "ms": 2218,
+      "costUsd": 0.0004552,
+      "error": null
+    },
+    {
+      "id": "p01-crossout",
+      "kind": "crossout",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations: multiplying 3 × 12 for the total buns, then subtracting the 19 sold, which is exactly the method this problem needs."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations 3 × 12 = 36 and 36 − 19 = 17 are both correct, and crossing out the addition was a good way to fix that start."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 17 buns is correct and matches the working you showed."
+        }
+      ],
+      "summary": "You multiplied the trays by the buns per tray correctly, then subtracted the buns sold to get the right answer of 17 buns. Keep showing each step clearly like this, and next time you can check your answer by thinking about whether it makes sense that fewer buns are left than you started with.",
+      "transcription": "[crossed out] 3 + 12 = 15\n3 × 12 = 36\n36 − 19 = 17\n17 buns",
+      "ms": 2612,
+      "costUsd": 0.0005007,
+      "error": null
+    },
+    {
+      "id": "p01-copy",
+      "kind": "copy",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right steps: multiplying 3 × 12 to find all the buns, then subtracting the 19 sold."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations, 3 × 12 = 36 and 36 - 19 = 17, are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached 17, but the final line says 71, so it looks like the digits got swapped when you copied the answer down."
+        }
+      ],
+      "summary": "You multiplied the buns correctly and subtracted the 19 sold to get 17, which is great working. Next time, check that your final answer copies the number from your working exactly, so 17 buns is written clearly at the end.",
+      "transcription": "3 × 12 = 36\n36 - 19 = 17\n71 buns",
+      "ms": 2130,
+      "costUsd": 0.0004752,
+      "error": null
+    },
+    {
+      "id": "p01-partial",
+      "kind": "partial",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 4,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You correctly multiplied 3 trays by 12 buns, which is a good first step, but you still need to subtract the 19 buns she sold."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication 3 x 12 = 36 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of 36 buns is not the number left after selling 19, so this mark is not awarded."
+        }
+      ],
+      "summary": "You multiplied the trays and buns correctly to get 36, which is a great start. Next, try subtracting the 19 buns she sold from 36 to find how many are left.",
+      "transcription": "3 x 12 = 36\n36 buns",
+      "ms": 1926,
+      "costUsd": 0.0004552,
+      "error": null
+    },
+    {
+      "id": "p01-slip",
+      "kind": "slip",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose exactly the right plan: multiply 3 × 12 to find all the buns, then subtract the 19 that were sold. Your multiplication 3 × 12 = 36 is correct."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your multiplication is correct, but 36 − 19 is 17, not 23, so there is one subtraction slip to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer of 23 follows from the subtraction slip, so you earn part of the final-answer marks, but the correct answer is 17 buns."
+        }
+      ],
+      "summary": "You picked the right steps and multiplied 3 × 12 = 36 correctly, which is great work. Next time, check your subtraction by adding back: 17 + 19 should make 36, so try that check to catch slips like this one.",
+      "transcription": "3 × 12 = 36\n36 − 19 = 23\n23 buns",
+      "ms": 4154,
+      "costUsd": 0.0006782,
+      "error": null
+    },
+    {
+      "id": "p01-wrong_op",
+      "kind": "wrong_op",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 1.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You chose to add 3 and 12, but the problem needs multiplication to find the total buns on 3 trays of 12, so this method does not solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "Your subtraction 19 - 15 = 4 is correct and your addition 3 + 12 = 15 is correct, but the addition step used the wrong operation."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of 4 buns is not correct because the total of 15 buns was found using the wrong operation."
+        }
+      ],
+      "summary": "You showed clear working and your subtraction was accurate. Next time, think about what 3 trays of 12 buns means: that is 3 groups of 12, so try multiplying 3 x 12 first, then subtract the 19 buns sold.",
+      "transcription": "3 + 12 = 15\n19 - 15 = 4\n4 buns",
+      "ms": 2438,
+      "costUsd": 0.0004917,
+      "error": null
+    },
+    {
+      "id": "p01-blank",
+      "kind": "blank",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working on the page, so I was not able to give method marks this time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "I could not see any calculations on the page to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on the page."
+        }
+      ],
+      "summary": "I could not see any working on the page, so there was nothing I could mark this time. Next time, try writing each step down, such as 3 x 12 and then the subtraction, so your method can be seen.",
+      "transcription": "NO ATTEMPT",
+      "ms": 1889,
+      "costUsd": 0.0004307,
+      "error": null
+    },
+    {
+      "id": "p01-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could only see the number 23 with no working, so I can't give credit for a method yet. Next time, write down each step, such as the multiplication for the 3 trays and then the subtraction."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check, so this can't be awarded this time."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your answer of 23 isn't the number of buns left, so this mark is not awarded, but try again and check each step."
+        }
+      ],
+      "summary": "Thank you for writing an answer, and I can see you tried this problem. Next time, show your working, first finding how many buns there are in total and then how many are left after she sells 19.",
+      "transcription": "23",
+      "ms": 2666,
+      "costUsd": 0.0005312,
+      "error": null
+    },
+    {
+      "id": "p01-idk",
+      "kind": "idk",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see a method for solving the problem, only the word \"idk\", so there was no working to credit."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on your page for me to check yet."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not find a final answer on your page; 17 buns is the answer we are looking for."
+        }
+      ],
+      "summary": "I could not see any working on your page, only the word \"idk\", and that is completely okay to write when a question feels tricky. Next time, try starting with what the problem asks: first find how many buns are in all 3 trays by multiplying, then take away the 19 buns she sold.",
+      "transcription": "idk",
+      "ms": 1897,
+      "costUsd": 0.0004527,
+      "error": null
+    },
+    {
+      "id": "p02-full",
+      "kind": "full",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose exactly the right plan: multiply 3 × 12 for the cost of the books, then subtract that from the $50 Maya started with."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both calculations are correct: 3 × 12 = 36 and 50 − 36 = 14."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $14 is correct and matches what is left after the books."
+        }
+      ],
+      "summary": "Your method was spot on: you multiplied to find the cost of the books and then subtracted from the $50, and every calculation was accurate. Keep showing each step clearly like this, and next time you could add a short sentence saying what each number means.",
+      "transcription": "3 × 12 = 36\n50 − 36 = 14\n$14",
+      "ms": 2103,
+      "costUsd": 0.0004694,
+      "error": null
+    },
+    {
+      "id": "p02-crossout",
+      "kind": "crossout",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations: multiplying 3 x 12 for the cost of the books, then subtracting that from 50, which is exactly the method this problem needs."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication 3 x 12 = 36 and your subtraction 50 - 36 = 14 are both correct, and the crossed-out line was ignored."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $14 is correct and matches the working you showed."
+        }
+      ],
+      "summary": "You picked the correct steps, multiplying the cost of the books and then subtracting from the $50, and your arithmetic was accurate, giving the right answer of $14. Next time, try writing a short sentence saying what your final answer means, such as 'Maya has $14 left.'",
+      "transcription": "[crossed out] 3 + 12 = 15\n3 x 12 = 36\n50 - 36 = 14\n$14",
+      "ms": 1880,
+      "costUsd": 0.0004979,
+      "error": null
+    },
+    {
+      "id": "p02-alt",
+      "kind": "alt",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You subtracted $12 three times from $50, one for each book, which is a valid method that solves the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Every subtraction in your working is correct: 50 - 12 = 38, 38 - 12 = 26, and 26 - 12 = 14."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $14 left is correct."
+        }
+      ],
+      "summary": "Great job: you chose a clear method, subtracting $12 once for each book, and every step was accurate, giving the right answer of $14. For next time, you could also try multiplying 3 x 12 first to get the total cost, then subtracting it from 50 in one step, as a quick check.",
+      "transcription": "50 - 12 = 38\n38 - 12 = 26\n26 - 12 = 14\n$14 left",
+      "ms": 2231,
+      "costUsd": 0.0004809,
+      "error": null
+    },
+    {
+      "id": "p02-messy",
+      "kind": "messy",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose exactly the right plan: multiply 3 by 12 to find the cost of the books, then subtract that from the $50 Maya started with."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations, 3 × 12 = 36 and 50 − 36 = 14, are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $14 is correct and matches your working."
+        }
+      ],
+      "summary": "Your method was clear and well chosen: you multiplied to find the total cost and then subtracted it from the money Maya had. Everything you calculated was accurate, so keep showing each step as you did here.",
+      "transcription": "3 × 12 = 36\n50 − 36 = 14\n$14",
+      "ms": 2126,
+      "costUsd": 0.0004639,
+      "error": null
+    },
+    {
+      "id": "p02-answer_only",
+      "kind": "answer_only",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could only see the final answer, not the steps you used, so I can't give method marks this time; try writing your multiplication and subtraction on separate lines so your thinking shows."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations written down for me to check, so I can't award accuracy marks yet."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $14 is correct, which is exactly what the problem asked for."
+        }
+      ],
+      "summary": "You got the right final answer of $14, which shows you worked out the problem correctly. Next time, please show your working, such as 3 x 12 = 36 and then 50 - 36 = 14, so your method can be credited too.",
+      "transcription": "$14",
+      "ms": 2250,
+      "costUsd": 0.0004644,
+      "error": null
+    },
+    {
+      "id": "p02-copy",
+      "kind": "copy",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations: multiplying 3 x 12 and then subtracting that from 50 is exactly the way to solve this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both calculations are correct: 3 x 12 = 36 and 50 - 36 = 14."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached $14, but the final line was written as $41, so the digits got swapped when copying the answer down; check the last line against your working."
+        }
+      ],
+      "summary": "Your multiplication and subtraction were both correct, and your method was exactly right. When you wrote the final answer, the digits were swapped, so it became $41 instead of $14; always compare your last line with the number you got in your working.",
+      "transcription": "3 x 12 = 36\n50 - 36 = 14\n$41 (underlined)",
+      "ms": 1761,
+      "costUsd": 0.0004809,
+      "error": null
+    },
+    {
+      "id": "p02-partial",
+      "kind": "partial",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly chose to multiply 3 × 12 for the cost of the books, which is the right first step, but you did not show the subtraction from $50 that finds what Maya has left."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication 3 × 12 = 36 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of $36 is the total cost of the books, not the money Maya has left, so this answer is not correct yet."
+        }
+      ],
+      "summary": "You multiplied 3 × 12 correctly to find the cost of the three books, which is a great start. Next, try subtracting that cost from the $50 Maya started with to find how much she has left.",
+      "transcription": "3 × 12 = 36\n$36",
+      "ms": 2080,
+      "costUsd": 0.0004654,
+      "error": null
+    },
+    {
+      "id": "p02-wrong_op",
+      "kind": "wrong_op",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 2,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You subtracted the cost from the money Maya started with, which is the right idea, but you added 3 and 12 instead of multiplying 3 x 12, so that step needs another look."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction 50 - 15 = 35 is correct, but the earlier step 3 + 12 = 15 used the wrong operation, so it is not accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of $35 is not the right amount, because it came from adding instead of multiplying the books' cost."
+        }
+      ],
+      "summary": "You had a sensible plan of finding the cost first and then subtracting it from $50, and your subtraction was correct. Next, try working out the total cost of 3 books at $12 each by multiplying 3 x 12, then subtract that from $50.",
+      "transcription": "3 + 12 = 15\n50 - 15 = 35\n$35",
+      "ms": 2436,
+      "costUsd": 0.0004944,
+      "error": null
+    },
+    {
+      "id": "p02-blank",
+      "kind": "blank",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working on your page, so there was no method I could give credit for."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "I could not see any calculations on your page to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on your page."
+        }
+      ],
+      "summary": "I could not see any working on this page, so there was nothing I could mark yet. Next time, try writing each step, such as 3 times 12 and then taking that away from 50, and show your answer clearly.",
+      "transcription": "NO ATTEMPT",
+      "ms": 1810,
+      "costUsd": 0.0004304,
+      "error": null
+    },
+    {
+      "id": "p02-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could only see the answer $38 with no working, so there is no method I can give credit for."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown on the page for me to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The answer $38 is not the right amount, so this part earns no marks."
+        }
+      ],
+      "summary": "You wrote a clear answer of $38, and your handwriting is easy to read. Next time, show each step, such as the cost of the 3 books and then what is left from the $50, so I can see how you got your answer.",
+      "transcription": "$38",
+      "ms": 2964,
+      "costUsd": 0.0005194,
+      "error": null
+    },
+    {
+      "id": "p02-slip",
+      "kind": "slip",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose exactly the right plan: multiply 3 by 12 to find the total cost, then subtract that from the $50 Maya started with."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "3 × 12 = 36 is correct, but 50 − 36 is 14, not 24, so check that subtraction again by counting up from 36 to 50."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your $24 follows from the subtraction slip, so you earned some credit here; with 50 − 36 = 14 the final answer would be $14."
+        }
+      ],
+      "summary": "Your method was exactly right: multiplying 3 × 12 and then subtracting from 50 is a great plan, and 3 × 12 = 36 is correct. Next time, double-check your subtraction, for example by adding 14 back to 36 to see if you get 50.",
+      "transcription": "3 × 12 = 36\n50 − 36 = 24\n$24",
+      "ms": 4068,
+      "costUsd": 0.0006799,
+      "error": null
+    },
+    {
+      "id": "p02-idk",
+      "kind": "idk",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any method or working on your page, only the word \"idk\", so there is nothing yet to give method marks for."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check, so this part cannot be awarded yet."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not find a final answer on the page; try writing one down with your working."
+        }
+      ],
+      "summary": "Thanks for having a go and writing down how you feel about it, that honesty helps. Next time, try starting with what you know: Maya buys 3 books at $12 each, so think about what that costs in total and then what is left from $50.",
+      "transcription": "idk",
+      "ms": 2232,
+      "costUsd": 0.0004499,
+      "error": null
+    },
+    {
+      "id": "p03-messy",
+      "kind": "messy",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You added the length and width to get 13, then doubled it, which is a correct perimeter method."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct: 8 + 5 = 13 and 13 × 2 = 26."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 26 m is correct and has the right unit."
+        }
+      ],
+      "summary": "You used a clear and correct method: adding the length and width, then doubling, and all your arithmetic was accurate. Next time, try writing a short sentence explaining why you doubled the total, so your working is even clearer to read.",
+      "transcription": "8 + 5 = 13\n13 × 2 = 26\n26 m",
+      "ms": 1510,
+      "costUsd": 0.0004593,
+      "error": null
+    },
+    {
+      "id": "p03-full",
+      "kind": "full",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You added the length and width to get 13, then doubled it, which is a correct perimeter method."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations, 8 + 5 = 13 and 13 × 2 = 26, are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 26 m is correct and has the right unit."
+        }
+      ],
+      "summary": "You chose a correct method: add the length and width, then double the result to go all the way around the garden. Every calculation you showed was accurate and your final answer is right. Next time, try writing a short sentence explaining why you doubled, so your working is even clearer to read.",
+      "transcription": "8 + 5 = 13\n13 × 2 = 26\n26 m",
+      "ms": 2039,
+      "costUsd": 0.0004658,
+      "error": null
+    },
+    {
+      "id": "p03-alt",
+      "kind": "alt",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You added all four sides, 8 + 5 + 8 + 5, which is a correct way to find the perimeter."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition is accurate: 8 + 5 + 8 + 5 really does equal 26."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 26 m with the right units."
+        }
+      ],
+      "summary": "You chose a sensible method by adding all four sides, and your sums were accurate, giving the correct answer of 26 m. Next time, try writing a short sentence to explain why you added all four sides, so your reasoning is clear to the reader.",
+      "transcription": "8 + 5 + 8 + 5 = 26\n26 m of fence",
+      "ms": 2019,
+      "costUsd": 0.0004648,
+      "error": null
+    },
+    {
+      "id": "p03-crossout",
+      "kind": "crossout",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You added the length and width to get 13 and then doubled it, which is a correct way to find the perimeter."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations 8 + 5 = 13 and 13 × 2 = 26 are both correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 26 m is correct and has the right unit."
+        }
+      ],
+      "summary": "You chose a sensible method: adding the length and width and then doubling, and all your sums were accurate, giving the right answer of 26 m. Next time, try writing a short sentence explaining why you doubled the 13, so your method is clear to anyone reading it.",
+      "transcription": "8 × 5 = 40 [crossed out]\n8 + 5 = 13\n13 × 2 = 26\n26 m",
+      "ms": 1740,
+      "costUsd": 0.0004763,
+      "error": null
+    },
+    {
+      "id": "p03-answer_only",
+      "kind": "answer_only",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working, so I can't give credit for the method; next time, try writing the steps you used, like adding the length and width and then doubling."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations shown on the page, so there was nothing I could check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 26 m is correct and includes the unit, which is great."
+        }
+      ],
+      "summary": "You wrote the correct final answer, 26 m, with the right unit. Next time, show your working, such as 8 + 5 = 13 and then 13 × 2 = 26, so your method can be credited too.",
+      "transcription": "26 m",
+      "ms": 1736,
+      "costUsd": 0.0004528,
+      "error": null
+    },
+    {
+      "id": "p03-wrong_op",
+      "kind": "wrong_op",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 1,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You multiplied the length by the width, which finds the area of the garden, but fence goes around the edge, so you need to add all four sides (the perimeter)."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your multiplication 8 × 5 = 40 is correct, so your arithmetic on this step is accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The answer 40 m is not the fence length; the correct perimeter is 26 m."
+        }
+      ],
+      "summary": "You worked out 8 × 5 accurately, and you wrote your answer with the correct unit. Next, try thinking about going all the way around the garden: add the length and width, then double the result to count all four sides.",
+      "transcription": "8 × 5 = 40\n40 m",
+      "ms": 1738,
+      "costUsd": 0.0004663,
+      "error": null
+    },
+    {
+      "id": "p03-partial",
+      "kind": "partial",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 4,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You correctly added the length and the width together, which is a good first step, but you did not double the result to account for all four sides of the garden."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition 8 + 5 = 13 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of 13 m is not the total distance around the garden, so it needs another step to reach the full fence length."
+        }
+      ],
+      "summary": "You added the length and width correctly, which is the right start. Next, remember that a garden has four sides, so after adding length and width you need to double the answer to find the full distance around.",
+      "transcription": "8 + 5 = 13\n13 m",
+      "ms": 1556,
+      "costUsd": 0.0004513,
+      "error": null
+    },
+    {
+      "id": "p03-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote only the number 40, so I could not see any method for working out the fence length."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown for me to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 40 is not the correct length of 26 m, and there is no working to show how you got it."
+        }
+      ],
+      "summary": "I could see the number 40 written down, but no working, so I could not give method marks. Next time, try adding the length and width together, then doubling the result, and write each step down so I can see your thinking.",
+      "transcription": "40",
+      "ms": 2055,
+      "costUsd": 0.0004363,
+      "error": null
+    },
+    {
+      "id": "p03-copy",
+      "kind": "copy",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right method: you added the length and width and doubled the result, which is exactly how to find the perimeter."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation 2 × (8 + 5) = 26 is correct, well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached 26 m, but the final answer was written as 62 m, so check that the digits you copy down match your working."
+        }
+      ],
+      "summary": "You picked a correct method and worked out 2 × (8 + 5) = 26 accurately, which is excellent. Next time, double-check that your final answer copies your working exactly, since 26 m is the answer your working reached.",
+      "transcription": "2 × (8 + 5) = 26\n62 m",
+      "ms": 3168,
+      "costUsd": 0.0005818,
+      "error": null
+    },
+    {
+      "id": "p03-blank",
+      "kind": "blank",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working on the page, so there is no method I can give credit for yet."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "I could not see any calculations on the page to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on the page; if you meant to write one, try adding it to the page and show how you got it."
+        }
+      ],
+      "summary": "I could not see any working on this page, so there was nothing I could mark yet. Next time, try writing your steps down, such as adding the length and width and then doubling the result, so I can see your thinking.",
+      "transcription": "NO ATTEMPT",
+      "ms": 1996,
+      "costUsd": 0.0004423,
+      "error": null
+    },
+    {
+      "id": "p03-idk",
+      "kind": "idk",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any method or working on your page, only the word \"idk\", so there is nothing to give method marks for yet."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check, so no marks can be given here."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer is written on the page, so there is nothing to award for this part."
+        }
+      ],
+      "summary": "I could not see any working on your page, only the word \"idk\", and that is okay to say when a question feels tricky. Next time, try writing down what the question is asking, such as the total distance around the edges, and then try adding the sides one at a time.",
+      "transcription": "idk",
+      "ms": 2010,
+      "costUsd": 0.0004503,
+      "error": null
+    },
+    {
+      "id": "p03-slip",
+      "kind": "slip",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose exactly the right plan: you added the length and width first, then doubled the result to go all the way around the garden."
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "Your 8 + 5 = 13 is correct, but 13 × 2 is 26, not 24, so please check that multiplication again."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer of 24 m comes from the multiplication slip, so it is off by that one mistake; the correct answer is 26 m."
+        }
+      ],
+      "summary": "Your method was spot on: adding the two sides and then doubling is exactly how to find the perimeter, and your first addition was right. Next time, double-check your times-2 step (13 × 2 = 26) and make sure your final answer matches it.",
+      "transcription": "8 + 5 = 13\n13 × 2 = 24\n24 m (underlined)",
+      "ms": 4322,
+      "costUsd": 0.0006918,
+      "error": null
+    },
+    {
+      "id": "p04-full",
+      "kind": "full",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right plan: multiply 4 × 28 to find all the seats, then subtract the 97 students to find the empty ones."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations, 4 × 28 = 112 and 112 − 97 = 15, are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 15 seats is correct and clearly written."
+        }
+      ],
+      "summary": "You set out your working clearly, with the right multiplication and subtraction, and your answer of 15 empty seats is correct. Keep showing each step like this, and next time you could add a short sentence explaining what each number means.",
+      "transcription": "4 × 28 = 112\n112 - 97 = 15\n15 seats",
+      "ms": 2122,
+      "costUsd": 0.0004668,
+      "error": null
+    },
+    {
+      "id": "p04-messy",
+      "kind": "messy",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right steps: multiply 4 by 28 to find all the seats, then subtract the 97 students to find the empty ones."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct: 4 × 28 = 112 and 112 − 97 = 15."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 15 seats is correct and clearly written."
+        }
+      ],
+      "summary": "You set up the problem well, multiplying the seats and then subtracting the students, and every calculation was accurate. For next time, you could write a short sentence explaining each step so the reader can follow your thinking.",
+      "transcription": "4 × 28 = 112\n112 - 97 = 15\n15 seats",
+      "ms": 1654,
+      "costUsd": 0.0004638,
+      "error": null
+    },
+    {
+      "id": "p04-crossout",
+      "kind": "crossout",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right plan: multiply 4 x 28 to find all the seats, then subtract the 97 students to find the empty ones."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct: 4 x 28 = 112 and 112 - 97 = 15."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 15 seats is correct and clearly written."
+        }
+      ],
+      "summary": "You multiplied the seats correctly and subtracted the students to get the right number of empty seats. Keep showing each step clearly like this, and next time you could check quickly by seeing whether 97 students plus 15 empty seats makes 112.",
+      "transcription": "97 - 28 = 69 [crossed out]\n4 x 28 = 112\n112 - 97 = 15\n15 seats",
+      "ms": 1720,
+      "costUsd": 0.0004788,
+      "error": null
+    },
+    {
+      "id": "p04-alt",
+      "kind": "alt",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You doubled 28 to get 56, then doubled again to get 112 (28 x 4 using repeated addition), and then subtracted 97 to find the empty seats, which is a correct and complete method."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Every calculation you wrote down is correct: 28 + 28 = 56, 56 + 56 = 112, and 112 - 97 = 15."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 15 empty seats is correct and you labelled it clearly."
+        }
+      ],
+      "summary": "Your method of finding the total seats with repeated addition and then subtracting the students was clear and well organised, and every calculation was correct. Keep showing each step as you did here, and next time you could write a short sentence explaining what each number means.",
+      "transcription": "28 + 28 = 56\n56 + 56 = 112\n112 - 97 = 15\n15 empty",
+      "ms": 2353,
+      "costUsd": 0.0004948,
+      "error": null
+    },
+    {
+      "id": "p04-answer_only",
+      "kind": "answer_only",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote a final answer but I could not see any working, so I cannot give credit for the method; next time, show the steps such as 4 x 28 and then subtracting 97."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown on the page for me to check, so no marks can be given here."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 15 seats is correct, well done."
+        }
+      ],
+      "summary": "You gave the correct final answer of 15 seats. Next time, write down your working, such as the total seats on the 4 buses and then how many seats are left after the 97 students, so your method can be seen.",
+      "transcription": "15 seats",
+      "ms": 1529,
+      "costUsd": 0.0004523,
+      "error": null
+    },
+    {
+      "id": "p04-copy",
+      "kind": "copy",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations: multiplying 4 × 28 for the total seats, then subtracting 97 students to find the empty seats."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations are correct: 4 × 28 = 112 and 112 - 97 = 15."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached 15, but the final line says 51 seats, so it looks like the answer was copied down wrongly; check that the final answer matches your last calculation."
+        }
+      ],
+      "summary": "Your multiplication and subtraction were both correct, and you chose exactly the right steps to solve the problem. Next time, make sure your final answer line matches the number your working gave you, which here is 15 seats.",
+      "transcription": "4 × 28 = 112\n112 - 97 = 15\n51 seats",
+      "ms": 2194,
+      "costUsd": 0.0004813,
+      "error": null
+    },
+    {
+      "id": "p04-slip",
+      "kind": "slip",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right plan: multiply 4 by 28 to get the total seats, then subtract the 97 students to find the empty seats."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction 102 − 97 = 5 is correct, but 4 × 28 is not: it equals 112, so check that multiplication again carefully."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of 5 seats is off because the multiplication slip carried through, so the correct number of empty seats is 15."
+        }
+      ],
+      "summary": "You picked exactly the right two steps, multiplying the seats and then subtracting the students, and your subtraction was spot on. Next time, take your time with 4 × 28 (try splitting it as 4 × 20 + 4 × 8) and then redo the subtraction with the corrected total.",
+      "transcription": "4 × 28 = 102\n102 − 97 = 5\n5 seats",
+      "ms": 2431,
+      "costUsd": 0.0004963,
+      "error": null
+    },
+    {
+      "id": "p04-blank",
+      "kind": "blank",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working on the page, so there was no method I could give credit for."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "I could not see any calculations on the page to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on the page."
+        }
+      ],
+      "summary": "I could not see any working on the page, so there was nothing for me to mark yet. Next time, try writing your steps down, such as multiplying 4 by 28 and then subtracting 97, so I can see your thinking.",
+      "transcription": "NO ATTEMPT",
+      "ms": 1349,
+      "costUsd": 0.0004338,
+      "error": null
+    },
+    {
+      "id": "p04-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could only see the number 5 on the page, so I could not see any method for working out the empty seats."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The answer 5 is not the number of empty seats, so this part is not correct yet."
+        }
+      ],
+      "summary": "Thank you for writing your answer down. I could not see any working, so next time try writing the steps: first work out how many seats there are altogether with 4 x 28, then subtract the 97 students to find the empty seats.",
+      "transcription": "5",
+      "ms": 1503,
+      "costUsd": 0.0004398,
+      "error": null
+    },
+    {
+      "id": "p04-wrong_op",
+      "kind": "wrong_op",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 2,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You subtracted the number of seats from the number of students, but you did not multiply 4 x 28 to find the total seats on the buses first, so the method is only partly right."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction 97 - 28 is a sum you did, but it uses the wrong numbers for this problem, so the calculation earns only partial credit."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of 69 seats is not the number of empty seats, so this mark is not awarded this time."
+        }
+      ],
+      "summary": "You wrote your working neatly and clearly, and you used subtraction to compare numbers, which is a good idea. Next, try finding the total number of seats on all 4 buses first (4 x 28), then subtract the 97 students to find the empty seats.",
+      "transcription": "97 - 28 = 69\n69 seats",
+      "ms": 1980,
+      "costUsd": 0.0004853,
+      "error": null
+    },
+    {
+      "id": "p04-partial",
+      "kind": "partial",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 4,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You correctly multiplied 4 by 28 to find the total number of seats, but you did not go on to subtract the 97 students to find the empty seats."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication 4 × 28 = 112 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of 112 seats is the total number of seats, not the number of empty seats, so it does not match what the question asks."
+        }
+      ],
+      "summary": "You multiplied the seats correctly, and 4 × 28 = 112 is exactly right. Next, try subtracting the 97 students from 112 to find how many seats are left empty.",
+      "transcription": "4 × 28 = 112\n112 seats",
+      "ms": 2135,
+      "costUsd": 0.0004618,
+      "error": null
+    },
+    {
+      "id": "p04-idk",
+      "kind": "idk",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working for a method, but if you try multiplying 4 by 28 and then subtracting 97 from that, you are on the right track."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check, so this part cannot be awarded yet."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was written, so there is nothing to give marks for on this part."
+        }
+      ],
+      "summary": "I could not see any working on your page, only the word idk, and that is okay to say when a question feels tricky. Next time, try writing down the 4 buses times 28 seats first, then see what happens when you take away the 97 students.",
+      "transcription": "idk",
+      "ms": 2163,
+      "costUsd": 0.0004583,
+      "error": null
+    },
+    {
+      "id": "p05-alt",
+      "kind": "alt",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a valid method: you added 15 repeatedly to cover the six days, then added the extra 12 pages to reach the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Every calculation you showed is correct: 15 + 15 + 15 = 45, 45 + 45 = 90, and 90 + 12 = 102."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 102 pages is correct and matches the total."
+        }
+      ],
+      "summary": "You worked in clear, sensible steps, adding the daily pages and then the extra 12, and every sum you wrote was correct. Next time, you could also write a short sentence saying what your final answer means, such as 'Sam read 102 pages in total.'",
+      "transcription": "15 + 15 + 15 = 45\n45 + 45 = 90\n90 + 12 = 102",
+      "ms": 1746,
+      "costUsd": 0.0004851,
+      "error": null
+    },
+    {
+      "id": "p05-crossout",
+      "kind": "crossout",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations: multiplying 15 by 6 for the six days, then adding the 12 extra pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations 15 x 6 = 90 and 90 + 12 = 102 are both correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 102 pages is correct and has its units."
+        }
+      ],
+      "summary": "You set up the problem well by multiplying 15 by 6 and then adding the 12 extra pages, and all your sums were correct. Next time, check quickly whether the operation you start with fits the story before you write it down, like you did when you crossed out 15 + 6.",
+      "transcription": "[crossed out] 15 + 6 = 21\n15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "ms": 1744,
+      "costUsd": 0.0004801,
+      "error": null
+    },
+    {
+      "id": "p05-full",
+      "kind": "full",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose exactly the right operations: multiply 15 by 6 first, then add the 12 extra pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations, 15 × 6 = 90 and 90 + 12 = 102, are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 102 pages is correct and clearly written with its unit."
+        }
+      ],
+      "summary": "You set up the problem well by multiplying the daily pages by the days and then adding the extra 12 pages, and all your sums were accurate. Keep showing each step clearly like this, and next time you could write a short sentence to explain what each number means.",
+      "transcription": "15 × 6 = 90\n90 + 12 = 102\n102 pages",
+      "ms": 2192,
+      "costUsd": 0.0004696,
+      "error": null
+    },
+    {
+      "id": "p05-messy",
+      "kind": "messy",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations: multiplying 15 by 6 for the six days, then adding the extra 12 pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations, 15 x 6 = 90 and 90 + 12 = 102, are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 102 pages is correct and clearly labelled with units."
+        }
+      ],
+      "summary": "You multiplied the daily pages by the number of days and then added the extra 12 pages, and every calculation was accurate. Next time, try writing a short sentence explaining each step so the method is easy to follow.",
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "ms": 1885,
+      "costUsd": 0.0004651,
+      "error": null
+    },
+    {
+      "id": "p05-answer_only",
+      "kind": "answer_only",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote a final answer, but I could not see any working showing how you got it, so I can't give method marks yet."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations are shown, so I could not check your arithmetic."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 102 pages is correct, well done."
+        }
+      ],
+      "summary": "You gave the correct final answer of 102 pages, which shows you worked out the total. Next time, show your steps, such as 15 x 6 and then adding 12, so your method can be credited too.",
+      "transcription": "102 pages",
+      "ms": 1820,
+      "costUsd": 0.0004406,
+      "error": null
+    },
+    {
+      "id": "p05-copy",
+      "kind": "copy",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 6,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right steps: multiply 15 by 6 first, then add the 12 extra pages, which is a correct method."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your 15 x 6 = 90 and 90 + 12 = 102 are both correct, so the only slip is in how the final answer was written down."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your working reaches 102 but the final line says 120 pages, so the final answer does not match your own working."
+        }
+      ],
+      "summary": "You picked the right method and both of your calculations were correct, which is great work. Next time, check that your final answer copies the number from your last calculation exactly, since 102 became 120 on the last line.",
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n120 pages",
+      "ms": 1666,
+      "costUsd": 0.0004731,
+      "error": null
+    },
+    {
+      "id": "p05-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I can only see the number 90 written, with no steps showing how you got it, so I cannot give method marks yet; next time, try writing down each step, like 15 x 6 and then adding 12."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown for me to check, so I cannot award accuracy marks this time."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 90 is not the correct total of 102 pages."
+        }
+      ],
+      "summary": "You wrote down a number, and it is clear you were thinking about how many pages Sam read. Next time, show your working step by step, such as multiplying 15 by 6 and then adding the 12 extra pages, so I can see your method and give you credit for it.",
+      "transcription": "90",
+      "ms": 1759,
+      "costUsd": 0.0004666,
+      "error": null
+    },
+    {
+      "id": "p05-partial",
+      "kind": "partial",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied 15 by 6 to find the pages read in the first six days, which is a good start, but you did not add the extra 12 pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication 15 x 6 = 90 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of 90 pages leaves out the 12 extra pages Sam read, so it is not the total."
+        }
+      ],
+      "summary": "You multiplied 15 by 6 correctly to get 90, which shows you chose the right first step. Next, try adding the extra 12 pages to 90 to find the full total.",
+      "transcription": "15 x 6 = 90\n90 pages",
+      "ms": 2166,
+      "costUsd": 0.0004591,
+      "error": null
+    },
+    {
+      "id": "p05-blank",
+      "kind": "blank",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working on the page, so there was no method I could give credit for."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "I could not see any calculations on the page to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on the page."
+        }
+      ],
+      "summary": "I could not see any working on this page, so I was not able to give marks this time. Next time, try writing each step, such as 15 x 6 and then adding the 12 more pages, so I can see your method.",
+      "transcription": "NO ATTEMPT",
+      "ms": 1875,
+      "costUsd": 0.0004311,
+      "error": null
+    },
+    {
+      "id": "p05-wrong_op",
+      "kind": "wrong_op",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 2,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You used addition for both steps, but this problem needs multiplication for the 15 pages a day for 6 days, so this method does not solve it."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your additions are correct: 15 + 6 = 21 and 21 + 12 = 33, so your arithmetic is accurate for the steps you chose."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The correct total is 102 pages, so 33 pages is not the right final answer."
+        }
+      ],
+      "summary": "You added accurately and wrote your steps clearly, which is a great habit. Next time, think about whether the problem says 'every day for 6 days', because that means you need to multiply 15 by 6 first, then add the extra 12 pages.",
+      "transcription": "15 + 6 = 21\n21 + 12 = 33\n33 pages",
+      "ms": 2299,
+      "costUsd": 0.0004816,
+      "error": null
+    },
+    {
+      "id": "p05-idk",
+      "kind": "idk",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any method or working on your page, only the word \"idk\", so there is nothing to give method marks for yet."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check, so this part cannot be awarded yet."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on the page, so this part cannot be awarded yet."
+        }
+      ],
+      "summary": "I could not see any working on your page, only the word \"idk\", and that is okay to say when a question feels tricky. Next time, try writing down what you know, such as 15 pages a day for 6 days, and what the first step might be, even if you are not sure.",
+      "transcription": "idk",
+      "ms": 2151,
+      "costUsd": 0.0004566,
+      "error": null
+    },
+    {
+      "id": "p06-full",
+      "kind": "full",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right steps: multiplying 3 × 8 to find the total slices, then dividing by 6 friends, which is exactly the method this problem needs."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations are correct: 3 × 8 = 24 and 24 ÷ 6 = 4."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 4 slices each is correct and matches your working."
+        }
+      ],
+      "summary": "You multiplied the pizzas and slices correctly and then shared the 24 slices fairly between 6 friends. Next time, try writing a short sentence explaining why you divided by 6, so your working is even clearer.",
+      "transcription": "3 × 8 = 24\n24 ÷ 6 = 4\n4 slices each",
+      "ms": 2125,
+      "costUsd": 0.000476,
+      "error": null
+    },
+    {
+      "id": "p06-messy",
+      "kind": "messy",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You multiplied 3 x 8 to find the total number of slices, then divided by 6 friends, which is exactly the right method."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations, 3 x 8 = 24 and 24 ÷ 6 = 4, are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 4 slices each is correct and clearly stated."
+        }
+      ],
+      "summary": "You chose the right steps, multiplying the pizzas and slices and then sharing them equally, and every calculation you wrote was correct. Next time, you could add a short sentence explaining what each number means, such as saying 24 is the total number of slices.",
+      "transcription": "3 x 8 = 24\n24 ÷ 6 = 4\n4 slices each",
+      "ms": 1777,
+      "costUsd": 0.0004765,
+      "error": null
+    },
+    {
+      "id": "p05-slip",
+      "kind": "slip",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 8,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right steps: multiply 15 by 6 first, then add the 12 extra pages, which is a complete and correct method."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your addition 80 + 12 = 92 is correct, but 15 × 6 is 90, not 80, so check that multiplication again."
+        },
+        {
+          "id": "c3",
+          "awarded": 2,
+          "note": "Your final answer of 92 follows correctly from your 80, so it is only off because of the one multiplication slip; the correct total is 102 pages."
+        }
+      ],
+      "summary": "You picked exactly the right method, multiplying first and then adding the 12 pages, and your addition was spot on. Next time, double-check your times tables, since 15 × 6 is 90, and that will bring your total to 102 pages.",
+      "transcription": "15 × 6 = 80\n80 + 12 = 92\n92 pages",
+      "ms": 4476,
+      "costUsd": 0.0007156,
+      "error": null
+    },
+    {
+      "id": "p06-crossout",
+      "kind": "crossout",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations: multiplying 3 × 8 to find the total slices, then dividing by 6 friends, which is exactly the method this problem needs."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations 3 × 8 = 24 and 24 ÷ 6 = 4 are both correct, and you crossed out your first try neatly."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 4 slices each is correct."
+        }
+      ],
+      "summary": "You found the total number of slices with multiplication and then shared them fairly with division, and both calculations were accurate. Keep showing your steps clearly like this, and next time you could write a short sentence explaining why you multiplied first.",
+      "transcription": "8 + 6 = 14 [crossed out]\n3 × 8 = 24\n24 ÷ 6 = 4\n4 slices each",
+      "ms": 2168,
+      "costUsd": 0.0004895,
+      "error": null
+    },
+    {
+      "id": "p06-answer_only",
+      "kind": "answer_only",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You gave the right answer, but I could not see any working, so I can't give credit for your method this time; next time try writing the steps, like 3 x 8 and then dividing by 6."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations written down for me to check, so I couldn't award accuracy marks this time."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 4 slices each is correct."
+        }
+      ],
+      "summary": "You found the correct answer of 4 slices each, which is great. Next time, show your working, such as multiplying 3 by 8 to get 24 slices and then sharing those 24 slices between 6 friends, so your method can be seen and credited.",
+      "transcription": "4 slices each",
+      "ms": 1736,
+      "costUsd": 0.0004635,
+      "error": null
+    },
+    {
+      "id": "p06-alt",
+      "kind": "alt",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You worked out that each pizza is shared by 2 friends, which is a clear and valid way to solve this, and you then split one pizza's 8 slices between those 2 friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation 8 ÷ 2 = 4 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 4 slices each is correct."
+        }
+      ],
+      "summary": "You found a smart way to share the pizzas: each pizza goes to 2 friends, so you split 8 slices into 2 equal parts. Next time, you could also show the total slices (3 × 8 = 24) and then share them among the 6 friends to double-check your answer.",
+      "transcription": "6 friends, 3 pizzas\n2 friends per pizza\n8 ÷ 2 = 4 slices each",
+      "ms": 3539,
+      "costUsd": 0.0006685,
+      "error": null
+    },
+    {
+      "id": "p06-partial",
+      "kind": "partial",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 4,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You correctly multiplied 3 by 8 to find the total number of slices, which is a good first step, but you stopped before dividing the 24 slices between the 6 friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication 3 × 8 = 24 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You didn't give a final answer for how many slices each friend gets, so there is no final answer to mark yet."
+        }
+      ],
+      "summary": "You worked out the total number of slices correctly: 3 pizzas of 8 slices make 24 slices. Next, try dividing those 24 slices equally between the 6 friends to find how many each one gets.",
+      "transcription": "3 × 8 = 24\n24 slices",
+      "ms": 1679,
+      "costUsd": 0.000467,
+      "error": null
+    },
+    {
+      "id": "p06-slip",
+      "kind": "slip",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right plan: multiply the 3 pizzas by 8 slices, then divide the total by the 6 friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your division 18 ÷ 6 = 3 is correct, but 3 × 8 is 24, not 18, so that multiplication needs another look."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of 3 slices is not right because it came from the 3 × 8 slip; with 24 slices, each friend gets 4."
+        }
+      ],
+      "summary": "You picked exactly the right two steps, multiplying by 8 and then dividing by 6, and your division was spot on. Next, check your times table: 3 × 8 is 24, so redo the division with 24 ÷ 6 to find the slices each friend gets.",
+      "transcription": "3 × 8 = 18\n18 ÷ 6 = 3\n3 slices",
+      "ms": 2323,
+      "costUsd": 0.0004945,
+      "error": null
+    },
+    {
+      "id": "p06-copy",
+      "kind": "copy",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 7,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right plan: multiply 3 × 8 to find all the slices, then divide by 6 friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Both calculations are correct: 3 × 8 = 24 and 24 ÷ 6 = 4, so your 4 is right; the only issue is in the final line."
+        },
+        {
+          "id": "c3",
+          "awarded": 1,
+          "note": "Your working gives 4 slices each, but your final line says 6, so check that the answer you write matches what you worked out."
+        }
+      ],
+      "summary": "You multiplied the pizzas and slices correctly and divided by 6 friends with the right answer of 4 in your working. Next time, make sure your final answer copies the number you found, which is 4 slices each.",
+      "transcription": "3 × 8 = 24\n24 ÷ 6 = 4\n6 slices each",
+      "ms": 2283,
+      "costUsd": 0.0004825,
+      "error": null
+    },
+    {
+      "id": "p06-wrong_op",
+      "kind": "wrong_op",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 1,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You used addition and subtraction, but the problem needs multiplying 3 x 8 for the total slices and then dividing by 6 friends, so this method doesn't solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your sums were worked out correctly: 8 + 6 = 14 and 14 - 3 = 11."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of 11 slices is not the right amount, since each friend gets 4 slices."
+        }
+      ],
+      "summary": "You did your addition and subtraction accurately, which is a great habit to keep. Next, try thinking about the total number of slices first (3 pizzas with 8 slices each), then share that total equally between the 6 friends.",
+      "transcription": "8 + 6 = 14\n14 - 3 = 11\n11 slices",
+      "ms": 2059,
+      "costUsd": 0.0004855,
+      "error": null
+    },
+    {
+      "id": "p06-blank",
+      "kind": "blank",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working on the page, so I am not able to give method marks yet."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "I could not see any calculations on the page."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer written on the page."
+        }
+      ],
+      "summary": "I could not see any working on the page, so there was nothing I could mark this time. Next time, try writing your steps down, like multiplying 3 by 8 and then dividing by 6, so I can see how you got your answer.",
+      "transcription": "NO ATTEMPT",
+      "ms": 1456,
+      "costUsd": 0.000435,
+      "error": null
+    },
+    {
+      "id": "p06-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0.5,
+          "note": "You wrote the 3 from the problem, which is a good start, but the rest of the method (multiplying 3 x 8 and then dividing by 6) isn't shown yet."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check yet, so I could not award accuracy marks."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer, so this part can't be awarded yet."
+        }
+      ],
+      "summary": "You made a good start by writing down the 3 pizzas from the problem. Next, try working out the total number of slices (3 x 8) and then share that total between the 6 friends by dividing by 6.",
+      "transcription": "3",
+      "ms": 2139,
+      "costUsd": 0.000457,
+      "error": null
+    },
+    {
+      "id": "p07-full",
+      "kind": "full",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You added the 23 students and 2 teachers to get 25 people, then multiplied by the $7 ticket price, which is exactly the right plan."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both calculations, 23 + 2 = 25 and 25 × 7 = 175, are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $175 is correct and matches the total cost."
+        }
+      ],
+      "summary": "You chose a clear and correct method: add everyone up first, then multiply by the ticket price, and your arithmetic was accurate all the way through. For next time, try writing a short sentence explaining what each number means so your working is even easier to follow.",
+      "transcription": "23 + 2 = 25\n25 × 7 = 175\n$175",
+      "ms": 2022,
+      "costUsd": 0.0004707,
+      "error": null
+    },
+    {
+      "id": "p06-idk",
+      "kind": "idk",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see a method yet, but you can try multiplying the total pizzas by the slices in each one, then sharing that among the 6 friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "I could not see any calculations on your page, so there was nothing to check yet."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on your page; a good next step is to work out how many slices there are altogether first."
+        }
+      ],
+      "summary": "Thanks for having a go and writing something down, even though it said idk. I could not see any working, so next time try to write each step, starting with how many slices there are altogether.",
+      "transcription": "idk",
+      "ms": 2139,
+      "costUsd": 0.000448,
+      "error": null
+    },
+    {
+      "id": "p07-messy",
+      "kind": "messy",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You added the 23 students and 2 teachers to get 25 people, then multiplied by the $7 ticket price, which is exactly the right plan."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations, 23 + 2 = 25 and 25 × 7 = 175, are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $175 is correct and includes the dollar sign."
+        }
+      ],
+      "summary": "Your method of adding the people first and then multiplying by the ticket price was clear and well chosen, and all your sums were accurate. To go further, try writing a short sentence explaining each step so your reasoning is easy for others to follow.",
+      "transcription": "23 + 2 = 25\n25 × 7 = 175\n$175",
+      "ms": 2053,
+      "costUsd": 0.0004712,
+      "error": null
+    },
+    {
+      "id": "p07-alt",
+      "kind": "alt",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You worked out the students and teachers separately with multiplication by 7 and then added the two totals, which is a clear, valid method."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplications 23 × 7 = 161 and 2 × 7 = 14, and your addition 161 + 14 = 175, are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $175 is correct and includes the dollar sign."
+        }
+      ],
+      "summary": "Great work: you split the group into students and teachers, multiplied each by $7, and added the totals correctly to get $175. Keep showing each step like this, and you could add a short sentence saying what your answer means.",
+      "transcription": "23 × 7 = 161\n2 × 7 = 14\n161 + 14 = 175\n$175",
+      "ms": 2256,
+      "costUsd": 0.0004762,
+      "error": null
+    },
+    {
+      "id": "p07-answer_only",
+      "kind": "answer_only",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working, so I cannot give credit for the method; next time, show the steps like adding 23 + 2 and then multiplying by 7."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown on the page for me to check, so I cannot award accuracy marks yet."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $175 is correct, well done."
+        }
+      ],
+      "summary": "You got the right final answer of $175, which is great. Next time, write down your steps, such as finding the total number of people and then multiplying by the ticket price, so I can see how you worked it out.",
+      "transcription": "$175",
+      "ms": 1464,
+      "costUsd": 0.0004482,
+      "error": null
+    },
+    {
+      "id": "p07-crossout",
+      "kind": "crossout",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You added the 23 students and 2 teachers correctly to get 25, then multiplied by the $7 ticket price, which is exactly the right method."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations, 23 + 2 = 25 and 25 × 7 = 175, are correct, and you crossed out your earlier attempt neatly."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $175 is correct and includes the dollar sign."
+        }
+      ],
+      "summary": "You chose a clear, correct method: add the people first, then multiply by the ticket price, and both of your calculations were accurate. Keep showing each step as you did here, and next time you could add a short sentence saying what each number means.",
+      "transcription": "23 + 2 + 7 = 32 [crossed out]\n23 + 2 = 25\n25 × 7 = 175\n$175",
+      "ms": 2257,
+      "costUsd": 0.0004892,
+      "error": null
+    },
+    {
+      "id": "p07-partial",
+      "kind": "partial",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 4.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1.5,
+          "note": "You correctly added the 23 students and 2 teachers to find 25 people, but you still need to multiply that by the $7 ticket price to finish the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition 23 + 2 = 25 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You have not yet written a final total cost, so this part is still to do."
+        }
+      ],
+      "summary": "You added the students and teachers correctly to get 25 people, which is a great first step. Next, multiply 25 by the $7 ticket price to find the total cost.",
+      "transcription": "23 + 2 = 25\n25 people",
+      "ms": 1853,
+      "costUsd": 0.0004487,
+      "error": null
+    },
+    {
+      "id": "p07-wrong_op",
+      "kind": "wrong_op",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 2,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You correctly added the 23 students and 2 teachers together, but the 7 was added once instead of multiplied by the number of people, so the method needs another look."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition 23 + 2 + 7 = 32 is correct as written, but this sum does not match the cost calculation the problem needs."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of $32 is not the total cost, so this mark is not awarded, but you were working in the right direction."
+        }
+      ],
+      "summary": "You added the number of people correctly, which shows good thinking about the problem. Next, try multiplying the total number of people by the $7 ticket price, since each person pays $7, and then check your answer.",
+      "transcription": "23 + 2 + 7 = 32\n$32",
+      "ms": 2026,
+      "costUsd": 0.0004787,
+      "error": null
+    },
+    {
+      "id": "p07-slip",
+      "kind": "slip",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 6,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right plan: add the 23 students and 2 teachers to get 25 people, then multiply by the $7 ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your addition 23 + 2 = 25 is correct, but 25 × 7 should be 175, so the multiplication has one slip to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of $165 is not the correct total, which is $175, so this part earns no marks this time."
+        }
+      ],
+      "summary": "Your method of adding the people first and then multiplying by 7 was exactly right, and your 23 + 2 = 25 was spot on. Next time, check your multiplication 25 × 7 carefully (try splitting it as 20 × 7 + 5 × 7) so your total comes out to $175.",
+      "transcription": "23 + 2 = 25\n25 × 7 = 165\n$165",
+      "ms": 2238,
+      "costUsd": 0.0004907,
+      "error": null
+    },
+    {
+      "id": "p07-copy",
+      "kind": "copy",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 7.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right steps: adding the 23 students and 2 teachers to get 25 people, then multiplying by 7 for the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your 23 + 2 = 25 and 25 × 7 = 175 are both correct, but the sum is 175, not 157, so the last line is a copying slip rather than a calculation error."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached $175 but the final answer was written as $157, with the digits swapped, so you earn half the marks for this line."
+        }
+      ],
+      "summary": "You picked the right plan: add the people first, then multiply by the $7 price, and your 25 × 7 = 175 is correct. Next time, check that your final answer copies down the number from your working exactly, since $157 should have been $175.",
+      "transcription": "23 + 2 = 25\n25 × 7 = 175\n$157",
+      "ms": 2351,
+      "costUsd": 0.0004937,
+      "error": null
+    },
+    {
+      "id": "p07-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could only see a final number, with no working shown, so I can't give credit for the method you used."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check, so no marks can be given here."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your answer of $161 is not the total cost, which is $175, so this mark isn't awarded this time."
+        }
+      ],
+      "summary": "You wrote a clear final answer with the dollar sign, which is a good habit. Next time, write down each step, such as adding the 23 students and 2 teachers and then multiplying that total by $7, so your method can be seen and checked.",
+      "transcription": "$161",
+      "ms": 1783,
+      "costUsd": 0.0004507,
+      "error": null
+    },
+    {
+      "id": "p07-blank",
+      "kind": "blank",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working on the page, so there was no method I could give credit for."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "I could not see any calculations on the page, so there was nothing to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on the page, so I could not award marks for it."
+        }
+      ],
+      "summary": "I could not see any working or answer on this page, so the page may be blank or the photo may not have captured your work. Please try taking another photo of your working, with the whole page in view, and I will be happy to look at it again.",
+      "transcription": "NO ATTEMPT",
+      "ms": 1411,
+      "costUsd": 0.0004407,
+      "error": null
+    },
+    {
+      "id": "p07-idk",
+      "kind": "idk",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working for a method, so there is nothing to give method credit for yet."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown on the page, so there is nothing to mark for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was written on the page."
+        }
+      ],
+      "summary": "I could not see any working on your page, and that's okay, this is a tricky one to start. Next time, try adding the 23 students and 2 teachers first, then multiply your total by the $7 ticket price, and write each step down so I can see your thinking.",
+      "transcription": "idk",
+      "ms": 1641,
+      "costUsd": 0.0004422,
+      "error": null
+    },
+    {
+      "id": "p08-alt",
+      "kind": "alt",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a good method: you worked out the fraction not blue (1 − 3/4 = 1/4) and then found 1/4 of 32, which is exactly what the problem needs."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct: 1 − 3/4 = 1/4 and 1/4 of 32 = 8."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 8 marbles is correct and matches your working."
+        }
+      ],
+      "summary": "You picked a clear, sensible method and did every calculation correctly, which got you to the right answer of 8 marbles. Next time, try writing a short sentence explaining why 1/4 is the part that is not blue, so your reasoning is easy to follow.",
+      "transcription": "1 − 3/4 = 1/4\n1/4 of 32 = 8\n8 marbles",
+      "ms": 1705,
+      "costUsd": 0.0004886,
+      "error": null
+    },
+    {
+      "id": "p08-answer_only",
+      "kind": "answer_only",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any method or working on the page, only the answer, so this mark cannot be given yet."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown for me to check, so this mark cannot be given yet."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 8 marbles that are not blue is correct."
+        }
+      ],
+      "summary": "You gave the correct answer of 8 marbles that are not blue, which is great work. Next time, try writing down your steps, such as finding 1/4 of 32 or working out 3/4 of 32 and subtracting, so your method can be seen too.",
+      "transcription": "8 not blue",
+      "ms": 1515,
+      "costUsd": 0.0004526,
+      "error": null
+    },
+    {
+      "id": "p08-messy",
+      "kind": "messy",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You found 1/4 of 32 by dividing by 4, multiplied by 3 to get the blue marbles, and subtracted from 32 to find the non-blue ones, which is a complete and correct method."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Every calculation you wrote (32 ÷ 4 = 8, 8 × 3 = 24, 32 − 24 = 8) is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 8 marbles that are not blue is correct."
+        }
+      ],
+      "summary": "You chose a clear, sensible method and worked each step accurately, and your final answer of 8 is right. Keep labelling your steps like you did with 'blue' and 'not blue', which makes your working easy to follow.",
+      "transcription": "32 ÷ 4 = 8\n8 × 3 = 24 blue\n32 − 24 = 8\n8 not blue",
+      "ms": 1786,
+      "costUsd": 0.0004971,
+      "error": null
+    },
+    {
+      "id": "p08-full",
+      "kind": "full",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You found one quarter of 32 by dividing by 4, then used 3 groups to find the blue marbles and subtracted from 32, which is a clear and correct method."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Every calculation you wrote (32 ÷ 4 = 8, 8 × 3 = 24, 32 − 24 = 8) is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 8 marbles that are not blue is correct and clearly labelled."
+        }
+      ],
+      "summary": "You chose a sensible method, dividing into four equal parts and using 3 of them for the blue marbles, and all your arithmetic was accurate. Keep showing each step clearly like this, and you could add a short sentence explaining why you subtracted from 32 next time.",
+      "transcription": "32 ÷ 4 = 8\n8 × 3 = 24 blue\n32 − 24 = 8\n8 not blue",
+      "ms": 2350,
+      "costUsd": 0.0005021,
+      "error": null
+    },
+    {
+      "id": "p08-crossout",
+      "kind": "crossout",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You found a quarter of 32 by dividing by 4, then found the blue marbles by multiplying by 3, and subtracted from 32 to get the non-blue ones, which is a complete and sensible method."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Every calculation you kept (32 ÷ 4 = 8, 8 × 3 = 24, 32 − 24 = 8) is correct, and crossing out the first attempt was a good choice."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 8 marbles that are not blue is correct and matches your working."
+        }
+      ],
+      "summary": "You chose a clear method, splitting the bag into quarters and then working out the blue and non-blue marbles, and all your sums were right. Next time, keep going with this same approach and write your final answer in a full sentence to make it clear.",
+      "transcription": "[crossed out] 32 - 3 = 29\n32 ÷ 4 = 8\n8 × 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "ms": 2243,
+      "costUsd": 0.0005181,
+      "error": null
+    },
+    {
+      "id": "p08-partial",
+      "kind": "partial",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        3,
+        6
+      ],
+      "expected": 4.5,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You found 1/4 of 32 by dividing by 4, which is a good start, and then used 3 groups of that amount to find the blue marbles."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations 32 ÷ 4 = 8 and 8 × 3 = 24 are both correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You found 24 blue marbles, but the question asks how many are NOT blue, so the final answer should be 32 minus 24 or 8."
+        }
+      ],
+      "summary": "Your division and multiplication were accurate, and dividing 32 into four equal groups was a smart move. Next time, check what the question is asking for, since it wants the marbles that are not blue, which is the 1 group you have left over.",
+      "transcription": "32 ÷ 4 = 8\n8 × 3 = 24\n24 blue",
+      "ms": 1866,
+      "costUsd": 0.0004866,
+      "error": null
+    },
+    {
+      "id": "p08-copy",
+      "kind": "copy",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a correct method: you found a quarter of 32, multiplied by 3 to get the blue marbles, and subtracted from 32 to find the rest."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations (32 ÷ 4 = 8, 8 × 3 = 24, 32 − 24 = 8) are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached 8, but you wrote 80 as the final answer, so the final line was copied down wrongly."
+        }
+      ],
+      "summary": "Your method and calculations were spot on, and your working correctly found 8 marbles that are not blue. Next time, check that your final answer matches the number your working gives, so write 8 rather than 80.",
+      "transcription": "32 ÷ 4 = 8\n8 × 3 = 24\n32 − 24 = 8\n80 not blue",
+      "ms": 2124,
+      "costUsd": 0.0004911,
+      "error": null
+    },
+    {
+      "id": "p08-wrong_op",
+      "kind": "wrong_op",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 1,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You tried to subtract 3 from 32 and then divide by 4, but the 3 should be the fraction 3/4 of 32, so the method does not solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction 32 - 3 = 29 and your division 29 ÷ 4 = 7.25 are both correct arithmetic, so you get accuracy credit for these calculations."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of 7.25 is not the number of marbles that are not blue, so this mark is not awarded."
+        }
+      ],
+      "summary": "You worked carefully with your subtraction and division, and your arithmetic was correct. Next, try finding 3/4 of 32 first (for example, by dividing 32 by 4 and multiplying by 3), then subtract that from 32 to find the marbles that are not blue.",
+      "transcription": "32 - 3 = 29\n29 ÷ 4 = 7.25\n7.25",
+      "ms": 2008,
+      "costUsd": 0.0005066,
+      "error": null
+    },
+    {
+      "id": "p08-blank",
+      "kind": "blank",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working on the page, so there was no method I could credit yet."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "I could not see any calculations on the page to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on the page."
+        }
+      ],
+      "summary": "I could not see any working on the page, so I was not able to give marks this time. Next time, try writing each step down, such as finding 1/4 of 32 or 3/4 of 32, so your method can be seen and credited.",
+      "transcription": "NO ATTEMPT",
+      "ms": 1364,
+      "costUsd": 0.0004356,
+      "error": null
+    },
+    {
+      "id": "p08-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I can only see the number 24 written, with no working, so I could not tell which method you used."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown for me to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The answer 24 is not the number of marbles that are not blue, so this final answer is wrong."
+        }
+      ],
+      "summary": "You wrote down a number, and I can see it clearly. Next time, try showing each step, such as finding 1/4 of 32 or working out 3/4 of 32, so I can see your method and give you credit for it.",
+      "transcription": "24",
+      "ms": 1949,
+      "costUsd": 0.0004416,
+      "error": null
+    },
+    {
+      "id": "p08-slip",
+      "kind": "slip",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a good method: you found a quarter of 32, multiplied it by 3 to get the blue marbles, then subtracted from 32."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "32 ÷ 4 = 8 and 8 × 3 = 24 are both correct, but 32 − 24 is 8, not 6, so check that subtraction again."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer of 6 comes from the subtraction slip, so you earned partial credit here; the correct answer is 8 marbles."
+        }
+      ],
+      "summary": "You chose a clear method and did the division and multiplication correctly. Next time, double-check your subtraction (32 − 24 = 8) and make sure your final answer matches it.",
+      "transcription": "32 ÷ 4 = 8\n8 × 3 = 24\n32 − 24 = 6\n6 not blue",
+      "ms": 4273,
+      "costUsd": 0.0007236,
+      "error": null
+    },
+    {
+      "id": "p08-idk",
+      "kind": "idk",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any method or working on your page, only the word \"idk\", so there is nothing to give method marks for yet."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check, so this part cannot be awarded yet."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on the page, so this part cannot be awarded yet."
+        }
+      ],
+      "summary": "Thank you for writing something down, and it is okay to feel unsure about a problem like this. Next time, try writing the first step you would take, such as finding how many marbles are in each quarter of the 32, and I can help you from there.",
+      "transcription": "idk",
+      "ms": 2065,
+      "costUsd": 0.0004536,
+      "error": null
+    },
+    {
+      "id": "p09-full",
+      "kind": "full",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You added all three scores and then divided by 3, which is exactly the right method for a mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition 78 + 85 + 92 = 255 is correct, and 255 ÷ 3 = 85 is correct too."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of a mean of 85 is correct."
+        }
+      ],
+      "summary": "You chose the right method, adding the three scores and dividing by 3, and all your calculations were accurate. Next time, try writing a short sentence saying why you divided by 3 (because there are three tests) to show your reasoning clearly.",
+      "transcription": "78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 85",
+      "ms": 2067,
+      "costUsd": 0.0004678,
+      "error": null
+    },
+    {
+      "id": "p09-messy",
+      "kind": "messy",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You added all three scores and then divided by 3, which is exactly the right method for a mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition (78 + 85 + 92 = 255) and division (255 ÷ 3 = 85) are both correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 85 for the mean is correct and clearly labelled."
+        }
+      ],
+      "summary": "You chose the right method, added the three scores, divided by 3, and got the correct mean of 85, with every calculation accurate. Next time, you could add a short sentence saying what the mean means, such as 'the average score is 85', to make your working even clearer.",
+      "transcription": "78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 85",
+      "ms": 2049,
+      "costUsd": 0.0004728,
+      "error": null
+    },
+    {
+      "id": "p09-crossout",
+      "kind": "crossout",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You added all three scores and divided by 3, which is exactly the right method for a mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition 78 + 85 + 92 = 255 and your division 255 ÷ 3 = 85 are both correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer, mean = 85, is correct."
+        }
+      ],
+      "summary": "You chose the right method, adding the three scores and dividing by 3, and every calculation you showed was accurate. Next time, try writing a short sentence explaining why you divide by 3 so your working is even clearer.",
+      "transcription": "92 - 78 = 14 [crossed out]\n78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 85",
+      "ms": 1994,
+      "costUsd": 0.0004713,
+      "error": null
+    },
+    {
+      "id": "p09-alt",
+      "kind": "alt",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        8,
+        10
+      ],
+      "expected": 9,
+      "score": 9,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "You used a clever method: you compared each score with 85 and noticed that the 7 below and the 7 above balance out, so the mean is 85. This is a valid way to find a mean, though you did not add the three scores or divide by 3 as the usual method does."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your differences are correct: 85 minus 78 is 7, and 92 minus 85 is 7."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 85 is correct."
+        }
+      ],
+      "summary": "You spotted a neat shortcut: the scores 78 and 92 are equally far from 85, so they balance out, and your final answer of 85 is right. To show the method even more fully, try also adding the three scores and dividing by 3 so your working matches the usual mean method.",
+      "transcription": "78 is 7 below 85\n92 is 7 above 85\nthey balance, so mean = 85",
+      "ms": 2481,
+      "costUsd": 0.0004923,
+      "error": null
+    },
+    {
+      "id": "p09-wrong_op",
+      "kind": "wrong_op",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 1,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You found the gap between 92 and 78, but the mean needs you to add all three scores and divide by 3, so this method does not solve the problem yet."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction 92 - 78 = 14 is correct, so that calculation earns credit."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "14 is not the mean of Ana's scores, so this final answer is not correct."
+        }
+      ],
+      "summary": "Your subtraction 92 - 78 = 14 was worked out correctly. To find the mean, try adding all three scores (78 + 85 + 92) and then dividing the total by 3.",
+      "transcription": "92 - 78 = 14\n14",
+      "ms": 1841,
+      "costUsd": 0.0004578,
+      "error": null
+    },
+    {
+      "id": "p09-answer_only",
+      "kind": "answer_only",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote down the answer, but I could not see any working, so I cannot give method marks yet; try writing the steps you used, like adding the three scores and then dividing by 3."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown on the page, so there was nothing I could check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of 85 is correct, well done."
+        }
+      ],
+      "summary": "You got the correct final answer of 85, which is great. Next time, show each step, such as adding 78, 85 and 92 and then dividing the total by 3, so your method can be credited too.",
+      "transcription": "mean = 85",
+      "ms": 2097,
+      "costUsd": 0.0004503,
+      "error": null
+    },
+    {
+      "id": "p09-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I can only see the number 255 written down, with no method showing how you got it, so I could not give method marks this time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculation steps shown for me to check, so no accuracy marks can be given."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "255 is not the mean of 78, 85 and 92, so this final answer is not correct."
+        }
+      ],
+      "summary": "You wrote down a number, but I could not see any working to show how you found it. Next time, try adding 78, 85 and 92 first, then dividing the total by 3, and write each step down so I can see your thinking.",
+      "transcription": "255",
+      "ms": 1632,
+      "costUsd": 0.0004478,
+      "error": null
+    },
+    {
+      "id": "p09-copy",
+      "kind": "copy",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You added the three scores and then divided by 3, which is exactly the right method for a mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your adding (78 + 85 + 92 = 255) and dividing (255 ÷ 3 = 85) are both correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached 85, but you wrote 58 on the final line, so the digits seem to have been swapped when copying the answer down."
+        }
+      ],
+      "summary": "Your method and calculations were spot on: adding the scores and dividing by 3 gave 85. Next time, check that your final answer copies the number you worked out, so write 85 as the mean.",
+      "transcription": "78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 58",
+      "ms": 2858,
+      "costUsd": 0.0005878,
+      "error": null
+    },
+    {
+      "id": "p09-slip",
+      "kind": "slip",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right method: add the three scores, then divide the total by 3 to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "Your division of 245 by 3 is correct, but 78 + 85 + 92 actually equals 255, so one addition slip changed the total."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer of 81.7 follows correctly from the total of 245, but the correct mean is 85 because the total should be 255."
+        }
+      ],
+      "summary": "You picked a clear, correct method and divided accurately. Next time, add the three scores again carefully, perhaps by adding the tens and ones separately, to check that the total is 255 before dividing.",
+      "transcription": "78 + 85 + 92 = 245\n245 ÷ 3 = 81.7\nmean = 81.7",
+      "ms": 3325,
+      "costUsd": 0.0006553,
+      "error": null
+    },
+    {
+      "id": "p09-partial",
+      "kind": "partial",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly added the three scores to get the total, which is the right first step, but you still need to divide that total by 3 to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition is correct: 78 + 85 + 92 really does equal 255."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You haven't given a final mean yet, so there's no answer for this part to check."
+        }
+      ],
+      "summary": "You added the three test scores accurately to get 255, which is a great start. Next, try dividing your total by 3 (the number of tests) to find the mean, and write that as your final answer.",
+      "transcription": "78 + 85 + 92 = 255",
+      "ms": 2949,
+      "costUsd": 0.0005608,
+      "error": null
+    },
+    {
+      "id": "p09-blank",
+      "kind": "blank",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working on the page, so there was no method I could credit. Try writing out your steps next time, like adding the three scores and then dividing."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "I could not see any calculations on the page, so there is nothing I could check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on the page, so I could not award marks for it."
+        }
+      ],
+      "summary": "I could not see any working or answer on this page, so there was nothing for me to mark. Next time, try to show each step, such as adding the three scores and then dividing by 3, and write your final answer clearly.",
+      "transcription": "NO ATTEMPT",
+      "ms": 1738,
+      "costUsd": 0.0004528,
+      "error": null
+    },
+    {
+      "id": "p10-full",
+      "kind": "full",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You found 20% of $45 and then subtracted it from the price, which is a correct method for finding the sale price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Both of your calculations, 20% of 45 = 9 and 45 - 9 = 36, are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $36 is correct and clearly written with the dollar sign."
+        }
+      ],
+      "summary": "You chose a clear, correct method: you worked out 20% of $45, then took that off the price, and every calculation was accurate. Next time, you could write a short sentence saying what each number means, such as 'the discount is $9', to make your working even clearer.",
+      "transcription": "20% of 45 = 9\n45 - 9 = 36\n$36",
+      "ms": 1590,
+      "costUsd": 0.0004696,
+      "error": null
+    },
+    {
+      "id": "p09-idk",
+      "kind": "idk",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working for finding the mean, so there is no method to credit yet, but adding the three scores and then dividing by 3 is a great place to start next time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check, so this part cannot be awarded yet."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on the page, so there is nothing to mark here yet."
+        }
+      ],
+      "summary": "I could not see any working on your page, only the word idk, and that is okay to say when a question feels tricky. Next time, try writing down the three scores, adding them together, and then dividing the total by 3 to find the mean.",
+      "transcription": "idk",
+      "ms": 2149,
+      "costUsd": 0.0004558,
+      "error": null
+    },
+    {
+      "id": "p10-crossout",
+      "kind": "crossout",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You found 20% of 45 and then subtracted it from 45, which is a correct method for finding the sale price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations for 20% of 45 and 45 minus 9 are both correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $36 is correct."
+        }
+      ],
+      "summary": "You chose a clear and correct method: finding 20% of $45 and taking that away from the price. Your arithmetic was accurate and your final answer of $36 is right, so keep using this approach.",
+      "transcription": "45 - 20 = 25 [crossed out]\n20% of 45 = 9\n45 - 9 = 36\n$36",
+      "ms": 1452,
+      "costUsd": 0.0004596,
+      "error": null
+    },
+    {
+      "id": "p10-messy",
+      "kind": "messy",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You found 20% of 45 and then subtracted it from 45, which is exactly the right method for a sale price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct: 20% of 45 is 9, and 45 minus 9 is 36."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $36 is correct and clearly written with the dollar sign."
+        }
+      ],
+      "summary": "You chose a clear method, found 20% of $45 as $9, and subtracted it correctly to get $36. Keep showing each step as you did here, and you're in great shape for the next sale problem.",
+      "transcription": "20% of 45 = 9\n45 - 9 = 36\n$36",
+      "ms": 1583,
+      "costUsd": 0.0004606,
+      "error": null
+    },
+    {
+      "id": "p10-alt",
+      "kind": "alt",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You worked out 80% of the price by taking 20% off 100%, and then found 80% of $45, which is a complete and valid method."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation 0.8 × 45 = 36 is correct, with no slips."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $36 is correct and matches your working."
+        }
+      ],
+      "summary": "You chose a clear method: finding 80% of the price after the 20% discount, and your multiplication was accurate. Keep showing each step as you did here, and next time you could add a short sentence saying what your answer means, like 'the sale price is $36'.",
+      "transcription": "100% - 20% = 80%\n0.8 × 45 = 36\n$36",
+      "ms": 2163,
+      "costUsd": 0.0004671,
+      "error": null
+    },
+    {
+      "id": "p10-answer_only",
+      "kind": "answer_only",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could only see a final answer, with no working shown, so I can't give credit for a method; next time, try writing the steps you use, such as finding 20% of 45 or working out 80% of 45."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check, so this one can't get marks yet; showing each step helps me see your thinking."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $36 is correct, well done."
+        }
+      ],
+      "summary": "You got the right sale price of $36, which is great work. Next time, write down your steps, like finding 20% of $45 and then subtracting it, so your method can be seen and credited too.",
+      "transcription": "$36",
+      "ms": 1674,
+      "costUsd": 0.0004571,
+      "error": null
+    },
+    {
+      "id": "p10-slip",
+      "kind": "slip",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right method: you found 20% of 45 and then subtracted it from the price, which is exactly what this problem needs."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your subtraction is correct, but 20% of 45 is 9, not 8, so one slip happened in the first calculation."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer is $37 because of the earlier slip carried through correctly; the correct sale price is $36, so check your 20% calculation next time."
+        }
+      ],
+      "summary": "You picked a clear, correct method of finding 20% and subtracting it from the price, and your subtraction was accurate. Next time, check the 20% part carefully, because 20% of 45 is 9, which would give the sale price of $36.",
+      "transcription": "20% of 45 = 8\n45 - 8 = 37\n$37",
+      "ms": 1678,
+      "costUsd": 0.0004836,
+      "error": null
+    },
+    {
+      "id": "p10-copy",
+      "kind": "copy",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 10,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You found 20% of 45 by multiplying by 0.2 and then subtracted it from 45, which is a correct method for a sale price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct: 0.2 × 45 = 9 and 45 − 9 = 36."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer of $36 is correct and matches the working."
+        }
+      ],
+      "summary": "You chose a clear method, working out 20% of $45 and taking it away, and every calculation you wrote was correct. There is nothing to change here, so keep showing each step as clearly as you did.",
+      "transcription": "0.2 × 45 = 9\n45 − 9 = 36\n$36",
+      "ms": 1995,
+      "costUsd": 0.0004626,
+      "error": null
+    },
+    {
+      "id": "p10-partial",
+      "kind": "partial",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 6,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "You found 20% of $45 by multiplying 0.2 × 45, which is a correct method, and you then said $9 off; you did not yet subtract that from $45 to reach the sale price, so that step is missing."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation 0.2 × 45 = 9 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your working does not show a sale price yet, so there is no final answer to mark; try subtracting the $9 from $45."
+        }
+      ],
+      "summary": "You correctly worked out 20% of $45 as $9, which is exactly the right first step. Next, subtract that $9 from $45 to find the sale price.",
+      "transcription": "0.2 × 45 = 9\n$9 off",
+      "ms": 1658,
+      "costUsd": 0.0004676,
+      "error": null
+    },
+    {
+      "id": "p10-blank",
+      "kind": "blank",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working on the page, so I have no method to credit yet."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "I could not see any calculations on the page."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on the page."
+        }
+      ],
+      "summary": "I could not see any working on the page, so I was not able to give marks this time. Try writing your steps down, such as finding 20% of $45 and then subtracting it, and I will be glad to look again.",
+      "transcription": "NO ATTEMPT",
+      "ms": 1222,
+      "costUsd": 0.0004286,
+      "error": null
+    },
+    {
+      "id": "p10-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could only see a final answer, with no working, so I can't tell which method you used to find the sale price."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown for me to check, so I couldn't award accuracy marks this time."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your answer of $25 is not the sale price, so this mark isn't awarded, but it's a good idea to check it by finding 20% of $45 and subtracting."
+        }
+      ],
+      "summary": "You wrote a final answer, which shows you were thinking about the problem. Next time, please show your working, such as finding 20% of $45 and taking that away from $45, so I can see your steps and give you credit for them.",
+      "transcription": "$25",
+      "ms": 1822,
+      "costUsd": 0.0004611,
+      "error": null
+    },
+    {
+      "id": "p10-idk",
+      "kind": "idk",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working for a method, only the word \"idk\", so there is nothing yet to give method marks for."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations on the page for me to check, so no marks can be given here."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "I could not see a final answer on the page."
+        }
+      ],
+      "summary": "I could not see any working on your page, only the word \"idk\", and that is completely okay to write when a question feels tricky. Next time, try starting with what 20% of $45 means, such as finding 10% first and then doubling it, and write each step down so I can see your thinking.",
+      "transcription": "idk",
+      "ms": 1713,
+      "costUsd": 0.0004491,
+      "error": null
+    },
+    {
+      "id": "p10-wrong_op",
+      "kind": "wrong_op",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 2,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You subtracted 20 from 45, but 20 is the percentage, not the dollar amount of the discount, so the method needs to find 20% of $45 first."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction 45 - 20 = 25 is correct arithmetic, though you still need to work out 20% of 45 to get the discount."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of $25 is not the sale price, so this mark is not awarded, but you clearly wrote a final answer and underlined it."
+        }
+      ],
+      "summary": "You did a neat subtraction and wrote your answer clearly with a dollar sign and underline. Next, try finding 20% of $45 first (that is the discount), then take it away from $45 to get the sale price.",
+      "transcription": "45 - 20 = 25\n$25 (underlined)",
+      "ms": 2338,
+      "costUsd": 0.0004841,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,4198 @@
+{
+  "summary": {
+    "label": "dev-openai_gpt-4.1-mini-v1",
+    "model": "openai/gpt-4.1-mini",
+    "prompt": "v1",
+    "split": "dev",
+    "repeat": 1,
+    "at": "2026-12-17T03:37:24.381Z",
+    "items": 120,
+    "grades": 120,
+    "failed": 2,
+    "stoppedForBudget": false,
+    "inRange": 0.81,
+    "mae": 1.5,
+    "meanSigned": 0.97,
+    "meanOutside": 1.01,
+    "bigMisses": 13,
+    "costUsd": 0.174,
+    "costPerGrade": 0.00145,
+    "latencyMs": {
+      "p50": 2468,
+      "p95": 5813
+    },
+    "consistency": null,
+    "byKind": {
+      "full": {
+        "n": 10,
+        "inRange": 0.9,
+        "meanSigned": -0.1,
+        "meanScore": 9.9,
+        "range": [
+          10,
+          10
+        ]
+      },
+      "alt": {
+        "n": 10,
+        "inRange": 0.9,
+        "meanSigned": -0.15,
+        "meanScore": 9.3,
+        "range": [
+          9,
+          10
+        ]
+      },
+      "messy": {
+        "n": 9,
+        "inRange": 1,
+        "meanSigned": 0.5,
+        "meanScore": 10,
+        "range": [
+          9,
+          10
+        ]
+      },
+      "crossout": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0.5,
+        "meanScore": 10,
+        "range": [
+          9,
+          10
+        ]
+      },
+      "answer_only": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0,
+        "meanScore": 3,
+        "range": [
+          2,
+          4
+        ]
+      },
+      "slip": {
+        "n": 9,
+        "inRange": 0.89,
+        "meanSigned": -0.44,
+        "meanScore": 6.06,
+        "range": [
+          5,
+          8
+        ]
+      },
+      "copy": {
+        "n": 10,
+        "inRange": 0.7,
+        "meanSigned": -1,
+        "meanScore": 7,
+        "range": [
+          7,
+          9
+        ]
+      },
+      "wrong_op": {
+        "n": 10,
+        "inRange": 0.8,
+        "meanSigned": 1.1,
+        "meanScore": 3.1,
+        "range": [
+          0,
+          4
+        ]
+      },
+      "partial": {
+        "n": 10,
+        "inRange": 0.8,
+        "meanSigned": 0.85,
+        "meanScore": 4.9,
+        "range": [
+          3,
+          5
+        ]
+      },
+      "wrong_bare": {
+        "n": 10,
+        "inRange": 0.8,
+        "meanSigned": 0.2,
+        "meanScore": 0.7,
+        "range": [
+          0,
+          1
+        ]
+      },
+      "blank": {
+        "n": 10,
+        "inRange": 0,
+        "meanSigned": 10,
+        "meanScore": 10,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "idk": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0,
+        "meanScore": 0,
+        "range": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "p01-answer_only",
+      "kind": "answer_only",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I see your answer, but you didn't show how you worked it out with multiplication and subtraction."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer, 17 buns."
+        }
+      ],
+      "summary": "You got the right answer, which is great! Next time, try to show your working steps so I can see how you solved the problem.",
+      "ms": 2226,
+      "costUsd": 0.0014496,
+      "error": null
+    },
+    {
+      "id": "p01-messy",
+      "kind": "messy",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the right operations to solve the problem by multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 17 buns."
+        }
+      ],
+      "summary": "Great job using multiplication and subtraction correctly to solve the problem. Keep up the good work with showing your steps clearly and calculating accurately!",
+      "ms": 2256,
+      "costUsd": 0.0014592,
+      "error": null
+    },
+    {
+      "id": "p01-full",
+      "kind": "full",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem, multiplying first and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 17 buns."
+        }
+      ],
+      "summary": "Great job using multiplication and subtraction correctly to solve the problem. Keep up the good work with showing your steps clearly and calculating accurately!",
+      "ms": 2268,
+      "costUsd": 0.0014608,
+      "error": null
+    },
+    {
+      "id": "p01-slip",
+      "kind": "slip",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 6,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the right operations to solve the problem by multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your multiplication is correct, but there was a small mistake in your subtraction."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct; it should be 17 buns."
+        }
+      ],
+      "summary": "Great job choosing the right steps to solve the problem! Next time, try to double-check your subtraction to get the correct final answer.",
+      "ms": 2368,
+      "costUsd": 0.00148,
+      "error": null
+    },
+    {
+      "id": "p01-crossout",
+      "kind": "crossout",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all accurate and correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 17 buns."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right operations to find the answer. Next time, keep up this clear method and accuracy to solve similar problems!",
+      "ms": 2512,
+      "costUsd": 0.0014912,
+      "error": null
+    },
+    {
+      "id": "p01-alt",
+      "kind": "alt",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the right operations to solve the problem by adding the trays and then subtracting the sold buns."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct, well done!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer with the right units, excellent!"
+        }
+      ],
+      "summary": "You did a wonderful job showing your working clearly and using the right operations to find the answer. Next time, keep up this clear method and accurate calculation to solve similar problems confidently.",
+      "ms": 2579,
+      "costUsd": 0.0014992,
+      "error": null
+    },
+    {
+      "id": "p01-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        0,
+        1
+      ],
+      "expected": 0.5,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I see you wrote a number, but there is no method shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing or not clearly stated."
+        }
+      ],
+      "summary": "You wrote a number, but I couldn't see the steps you used to find it. Next time, try to show how you worked out the answer so I can understand your thinking.",
+      "ms": 2019,
+      "costUsd": 0.0014544,
+      "error": null
+    },
+    {
+      "id": "p01-idk",
+      "kind": "idk",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any working or method to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer given."
+        }
+      ],
+      "summary": "I couldn't see any working or answer for this problem. Try to show your steps and write down your answer next time.",
+      "ms": 1832,
+      "costUsd": 0.0014208,
+      "error": null
+    },
+    {
+      "id": "p01-partial",
+      "kind": "partial",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied 3 by 12 to find the total buns, but you didn't show subtracting the 19 buns sold."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication calculation is accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You did not write a final answer for how many buns are left."
+        }
+      ],
+      "summary": "You did a great job multiplying to find the total number of buns. Next time, try to show the subtraction step and write your final answer to complete the problem.",
+      "ms": 2150,
+      "costUsd": 0.0014784,
+      "error": null
+    },
+    {
+      "id": "p01-blank",
+      "kind": "blank",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 10,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the right operations to solve the problem!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer."
+        }
+      ],
+      "summary": "You did a wonderful job showing your working clearly and solving the problem correctly. Keep up the great work with your calculations and explaining your answers!",
+      "ms": 1930,
+      "costUsd": 0.0014528,
+      "error": null
+    },
+    {
+      "id": "p01-copy",
+      "kind": "copy",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are accurate for both multiplication and subtraction."
+        },
+        {
+          "id": "c3",
+          "awarded": 1,
+          "note": "You wrote the final answer as 71 buns, which looks like a small mistake; the correct answer is 17 buns."
+        }
+      ],
+      "summary": "Great job using the right operations and calculating carefully! Next time, double-check your final answer to make sure it matches your working.",
+      "ms": 2221,
+      "costUsd": 0.001488,
+      "error": null
+    },
+    {
+      "id": "p01-wrong_op",
+      "kind": "wrong_op",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 4,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You used addition and subtraction, which are operations, but you missed multiplying the trays and buns first."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are correct for the steps you showed."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is 4 buns, but the correct answer is 17 buns."
+        }
+      ],
+      "summary": "You did a good job with your calculations and showing your working clearly. Next time, try multiplying the number of trays by the buns on each tray before subtracting the buns sold.",
+      "ms": 2306,
+      "costUsd": 0.0014976,
+      "error": null
+    },
+    {
+      "id": "p02-answer_only",
+      "kind": "answer_only",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote the final answer but did not show how you worked it out."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $14."
+        }
+      ],
+      "summary": "You found the correct answer, which is great! Next time, try to show your working steps so I can see how you solved the problem.",
+      "ms": 1874,
+      "costUsd": 0.00144,
+      "error": null
+    },
+    {
+      "id": "p02-full",
+      "kind": "full",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem, multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $14."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right operations. Next time, keep up this careful calculation and clear presentation!",
+      "ms": 1938,
+      "costUsd": 0.0014544,
+      "error": null
+    },
+    {
+      "id": "p02-alt",
+      "kind": "alt",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a correct method by subtracting the cost of each book one at a time from the total money."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and show careful subtraction."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $14 left."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using subtraction step-by-step to solve the problem. Next time, you might try multiplying first to find the total cost of the books before subtracting, which can be quicker.",
+      "ms": 2219,
+      "costUsd": 0.0015152,
+      "error": null
+    },
+    {
+      "id": "p02-messy",
+      "kind": "messy",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem, multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $14."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right operations. Next time, keep up this clear method and accuracy!",
+      "ms": 2231,
+      "costUsd": 0.0014528,
+      "error": null
+    },
+    {
+      "id": "p02-slip",
+      "kind": "slip",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem, multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are accurate and clearly shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer is $24, but the correct answer is $14."
+        }
+      ],
+      "summary": "Great job choosing the right method and showing your calculations clearly. Next time, double-check your subtraction to get the correct final answer.",
+      "ms": 2219,
+      "costUsd": 0.0014688,
+      "error": null
+    },
+    {
+      "id": "p02-crossout",
+      "kind": "crossout",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $14."
+        }
+      ],
+      "summary": "Great job choosing the right operations and calculating carefully to find the answer. Next time, keep up the clear working like this to show how you solve problems.",
+      "ms": 2412,
+      "costUsd": 0.0014912,
+      "error": null
+    },
+    {
+      "id": "p02-copy",
+      "kind": "copy",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct, well done!"
+        },
+        {
+          "id": "c3",
+          "awarded": 1,
+          "note": "You wrote $41 as your final answer, but the correct answer from your working is $14."
+        }
+      ],
+      "summary": "You did a great job choosing the right method and calculating accurately. Next time, be sure to write down the final answer that matches your calculations.",
+      "ms": 2077,
+      "costUsd": 0.0014832,
+      "error": null
+    },
+    {
+      "id": "p02-wrong_op",
+      "kind": "wrong_op",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 5,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You used subtraction correctly but added the numbers instead of multiplying the cost of the books."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are accurate for the operations you chose."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct because the method used was not right."
+        }
+      ],
+      "summary": "You showed clear and accurate calculations, which is great! Next time, try multiplying the number of books by the cost of each book before subtracting from the total money.",
+      "ms": 2110,
+      "costUsd": 0.0014848,
+      "error": null
+    },
+    {
+      "id": "p02-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        1
+      ],
+      "expected": 0.5,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any working that shows how you found the answer."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is given, but it is not correct."
+        }
+      ],
+      "summary": "You wrote down an answer, which is a good start. Next time, try to show your working steps so I can see how you got your answer and help you better.",
+      "ms": 2049,
+      "costUsd": 0.0014496,
+      "error": null
+    },
+    {
+      "id": "p02-idk",
+      "kind": "idk",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any method used to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer given."
+        }
+      ],
+      "summary": "I couldn't see any working or answer for this problem. Try to write down the steps you use to solve the problem next time, like multiplying and subtracting, so I can help you better.",
+      "ms": 1986,
+      "costUsd": 0.0014432,
+      "error": null
+    },
+    {
+      "id": "p02-blank",
+      "kind": "blank",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 10,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem, multiplying first and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $14."
+        }
+      ],
+      "summary": "Great job using multiplication and subtraction to find the answer! Next time, keep up the clear steps and correct calculations like you did here.",
+      "ms": 2068,
+      "costUsd": 0.0014592,
+      "error": null
+    },
+    {
+      "id": "p02-partial",
+      "kind": "partial",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied 3 by 12 to find the total cost of the books, which is a good start, but you did not subtract this from 50 to find how much money is left."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication calculation is accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You did not write the final answer showing how much money Maya has left."
+        }
+      ],
+      "summary": "You did a great job multiplying to find the total cost of the books. Next time, try to complete the subtraction step to find how much money is left and write down your final answer.",
+      "ms": 2412,
+      "costUsd": 0.0015104,
+      "error": null
+    },
+    {
+      "id": "p03-full",
+      "kind": "full",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the length and width and then multiplying by 2."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer with the right units."
+        }
+      ],
+      "summary": "Great job using the right method and calculating carefully to find the perimeter. Next time, keep up this clear and correct working!",
+      "ms": 2349,
+      "costUsd": 0.001466,
+      "error": null
+    },
+    {
+      "id": "p03-alt",
+      "kind": "alt",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding all the sides to find the perimeter."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are accurate and add up correctly to 26."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer with the right units."
+        }
+      ],
+      "summary": "Great job showing your working clearly and calculating the total fence needed accurately. Next time, you can try explaining why you added the sides to find the perimeter to make your method even clearer.",
+      "ms": 2512,
+      "costUsd": 0.0014852,
+      "error": null
+    },
+    {
+      "id": "p03-answer_only",
+      "kind": "answer_only",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I see you wrote the final answer, but I couldn't find any working showing how you got it."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer: 26 m."
+        }
+      ],
+      "summary": "You got the right answer, which is great! Next time, try to show your working so I can see how you solved the problem.",
+      "ms": 2212,
+      "costUsd": 0.00145,
+      "error": null
+    },
+    {
+      "id": "p03-messy",
+      "kind": "messy",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the length and width and then multiplying by 2."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer with the right units."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right method to find the perimeter. Next time, you can try explaining your steps in words to make your reasoning even clearer.",
+      "ms": 2404,
+      "costUsd": 0.0014804,
+      "error": null
+    },
+    {
+      "id": "p03-crossout",
+      "kind": "crossout",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the length and width and then multiplying by 2 to find the perimeter."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct, well done!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 26 m."
+        }
+      ],
+      "summary": "Great job using the right method and calculating carefully to find the perimeter. Next time, try to avoid crossing out your first attempt and keep your work neat.",
+      "ms": 2547,
+      "costUsd": 0.0015028,
+      "error": null
+    },
+    {
+      "id": "p03-slip",
+      "kind": "slip",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 6,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the length and width and then multiplying by 2, which is exactly right for finding the perimeter."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your calculations are mostly correct, but there was a small mistake in multiplying 13 by 2, which gave 24 instead of 26."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer you wrote is 24 m, which is not correct for this problem."
+        }
+      ],
+      "summary": "Great job choosing the right method to find the perimeter! Next time, try to double-check your multiplication to get the correct final answer.",
+      "ms": 2756,
+      "costUsd": 0.0015268,
+      "error": null
+    },
+    {
+      "id": "p03-copy",
+      "kind": "copy",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 6,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the length and width and then multiplying by 2."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your calculation inside the brackets is correct, but there seems to be a small mistake in the final multiplication."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer you wrote is 62 m, which is not correct for this problem."
+        }
+      ],
+      "summary": "You did a great job choosing the right method to find the perimeter. Next time, try to double-check your multiplication to get the correct final answer.",
+      "ms": 2565,
+      "costUsd": 0.001498,
+      "error": null
+    },
+    {
+      "id": "p03-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        0,
+        1
+      ],
+      "expected": 0.5,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote a number, but I don't see the method you used to find the fence length."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is given, but it is not correct and there is no working to explain it."
+        }
+      ],
+      "summary": "You gave an answer, but I couldn't see how you worked it out. Next time, try to show your steps so I can understand your thinking and help you better.",
+      "ms": 2227,
+      "costUsd": 0.0014692,
+      "error": null
+    },
+    {
+      "id": "p03-wrong_op",
+      "kind": "wrong_op",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You multiplied length and width, which is for area, but the problem asks for the perimeter, so the method is not correct here."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication is correct and your calculation is accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct for the perimeter; it looks like you found the area instead."
+        }
+      ],
+      "summary": "You did a great job with your multiplication calculation! Next time, try to remember that to find the fence needed, you need to find the perimeter by adding the sides, not multiplying.",
+      "ms": 2410,
+      "costUsd": 0.0015012,
+      "error": null
+    },
+    {
+      "id": "p03-partial",
+      "kind": "partial",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly added the length and width, which is part of finding the perimeter."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition is accurate and clearly shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer should be the total fence needed all around, which is double the sum of length and width."
+        }
+      ],
+      "summary": "You did a great job adding the length and width correctly. Next time, remember to multiply the sum by 2 to find the total fence needed around the garden.",
+      "ms": 2306,
+      "costUsd": 0.0014788,
+      "error": null
+    },
+    {
+      "id": "p03-blank",
+      "kind": "blank",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 10,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the length and width and then doubling it to find the perimeter."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and clearly shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer with the right units."
+        }
+      ],
+      "summary": "Great job using the right method and showing your calculations clearly. Keep up the good work by continuing to write your answers with units!",
+      "ms": 2267,
+      "costUsd": 0.0014756,
+      "error": null
+    },
+    {
+      "id": "p03-idk",
+      "kind": "idk",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any method used to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "summary": "I couldn't see any working or answer for this problem. Try to write down your steps and calculations next time so I can help you better!",
+      "ms": 2022,
+      "costUsd": 0.0014244,
+      "error": null
+    },
+    {
+      "id": "p04-full",
+      "kind": "full",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 9,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "You made a small mistake in the multiplication, but your subtraction is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 15 seats."
+        }
+      ],
+      "summary": "Great job choosing the right steps to solve the problem and giving the correct final answer. Next time, try to double-check your multiplication to avoid small calculation errors.",
+      "ms": 2047,
+      "costUsd": 0.001482,
+      "error": null
+    },
+    {
+      "id": "p04-messy",
+      "kind": "messy",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 15 seats."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right operations. Next time, keep up this careful calculation and clear presentation!",
+      "ms": 2003,
+      "costUsd": 0.0014548,
+      "error": null
+    },
+    {
+      "id": "p04-alt",
+      "kind": "alt",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a correct method by adding the seats and subtracting the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all accurate and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 15 seats empty."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right operations. Next time, you can try multiplying directly to find the total seats, but your method worked perfectly here!",
+      "ms": 2128,
+      "costUsd": 0.0014868,
+      "error": null
+    },
+    {
+      "id": "p04-crossout",
+      "kind": "crossout",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the right operations to solve the problem by multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 15 seats."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right operations to find the answer. Next time, try to avoid crossing out your first step to keep your work neat.",
+      "ms": 2120,
+      "costUsd": 0.0014948,
+      "error": null
+    },
+    {
+      "id": "p04-slip",
+      "kind": "slip",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 6,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the right operations to solve the problem by multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your calculations are mostly correct, but there was a small mistake in multiplying 4 by 28."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct because of the earlier multiplication error."
+        }
+      ],
+      "summary": "You chose the correct method and showed your working clearly, which is great! Next time, try to double-check your multiplication to get the right final answer.",
+      "ms": 2095,
+      "costUsd": 0.0014916,
+      "error": null
+    },
+    {
+      "id": "p04-answer_only",
+      "kind": "answer_only",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote the final answer but did not show how you worked it out, so I can't see your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown, so I can't check if they are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer: 15 seats."
+        }
+      ],
+      "summary": "You found the right answer, which is great! Next time, try to show your working steps so I can see how you solved the problem.",
+      "ms": 3140,
+      "costUsd": 0.0013892,
+      "error": null
+    },
+    {
+      "id": "p04-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        1
+      ],
+      "expected": 0.5,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I see only the number 5, but no method to show how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not clearly stated or explained."
+        }
+      ],
+      "summary": "You wrote down a number, but I couldn't see how you worked it out. Next time, try to show your steps so I can understand how you found your answer.",
+      "ms": 1904,
+      "costUsd": 0.0014516,
+      "error": null
+    },
+    {
+      "id": "p04-blank",
+      "kind": "blank",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 10,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem, multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer, 15 seats empty."
+        }
+      ],
+      "summary": "Great job choosing the right operations and calculating accurately. Next time, keep up this clear and correct working to solve problems confidently.",
+      "ms": 1653,
+      "costUsd": 0.0013908,
+      "error": null
+    },
+    {
+      "id": "p04-idk",
+      "kind": "idk",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any working or method to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations shown to check accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There was no final answer given."
+        }
+      ],
+      "summary": "I couldn't see any working or answer for this problem. Try to show your steps next time, even if you're unsure, so I can help you better!",
+      "ms": 1535,
+      "costUsd": 0.0013604,
+      "error": null
+    },
+    {
+      "id": "p05-full",
+      "kind": "full",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 102 pages."
+        }
+      ],
+      "summary": "Great job choosing the right method and calculating accurately. Next time, keep up this clear and correct working!",
+      "ms": 2472,
+      "costUsd": 0.001456,
+      "error": null
+    },
+    {
+      "id": "p05-alt",
+      "kind": "alt",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 9,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "You used addition repeatedly to find the total pages read in 6 days, which shows a good method, but you missed multiplying 15 by 6 directly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and add up properly."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer of 102 pages."
+        }
+      ],
+      "summary": "You did a great job calculating the total pages and getting the right answer. Next time, try using multiplication directly to make your working quicker and clearer.",
+      "ms": 2816,
+      "costUsd": 0.001512,
+      "error": null
+    },
+    {
+      "id": "p05-messy",
+      "kind": "messy",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer clearly."
+        }
+      ],
+      "summary": "Great job choosing the right operations and calculating accurately. Next time, keep up this clear and correct working to solve problems confidently!",
+      "ms": 2662,
+      "costUsd": 0.0014576,
+      "error": null
+    },
+    {
+      "id": "p05-answer_only",
+      "kind": "answer_only",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any working to show how you found the answer."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer, well done!"
+        }
+      ],
+      "summary": "You got the right answer, which is great! Next time, try to show your working so I can see how you solved the problem.",
+      "ms": 1843,
+      "costUsd": 0.0014368,
+      "error": null
+    },
+    {
+      "id": "p05-crossout",
+      "kind": "crossout",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer clearly."
+        }
+      ],
+      "summary": "Great job choosing the right operations and calculating accurately. Next time, keep up this clear and correct working to solve problems confidently!",
+      "ms": 2455,
+      "costUsd": 0.0014784,
+      "error": null
+    },
+    {
+      "id": "p05-slip",
+      "kind": "slip",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 8,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the right operations to solve the problem by multiplying and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your calculations are mostly correct, but there was a small mistake in multiplying 15 by 6."
+        },
+        {
+          "id": "c3",
+          "awarded": 2,
+          "note": "You gave a final answer that follows your working, but it is not the correct total because of the earlier calculation slip."
+        }
+      ],
+      "summary": "Great job choosing the right method and showing your working clearly. Next time, try to double-check your multiplication to get the exact total pages.",
+      "ms": 2478,
+      "costUsd": 0.0015056,
+      "error": null
+    },
+    {
+      "id": "p05-wrong_op",
+      "kind": "wrong_op",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 4,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You used addition, which is part of the problem, but you needed to multiply 15 by 6 first."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are correct for the operations you chose."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer is 33 pages, but the correct total is 102 pages."
+        }
+      ],
+      "summary": "You did a good job with your addition calculations. Next time, try multiplying the number of pages read each day by the number of days before adding the extra pages.",
+      "ms": 2334,
+      "costUsd": 0.0014992,
+      "error": null
+    },
+    {
+      "id": "p05-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        0,
+        1
+      ],
+      "expected": 0.5,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I see only the final number 90, but no method is shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is given as 90, which is not correct."
+        }
+      ],
+      "summary": "You wrote down an answer, which is a good start. Next time, try to show how you worked out the answer step by step so I can see your thinking and help you better.",
+      "ms": 1907,
+      "costUsd": 0.0014688,
+      "error": null
+    },
+    {
+      "id": "p05-blank",
+      "kind": "blank",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 10,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer clearly."
+        }
+      ],
+      "summary": "Great job using multiplication and addition to find the total pages Sam read. Next time, keep up this clear and accurate working!",
+      "ms": 2091,
+      "costUsd": 0.0014576,
+      "error": null
+    },
+    {
+      "id": "p05-partial",
+      "kind": "partial",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied 15 by 6, which is a great start, but you missed adding the extra 12 pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication calculation is accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You did not give a final answer that includes the extra 12 pages."
+        }
+      ],
+      "summary": "You did a great job multiplying the pages read over 6 days. Next time, try to remember to add the extra pages to find the total.",
+      "ms": 5813,
+      "costUsd": 0.0014752,
+      "error": null
+    },
+    {
+      "id": "p05-idk",
+      "kind": "idk",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any working or method used to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer given."
+        }
+      ],
+      "summary": "I couldn't see any working or answer for this problem. Try to show your steps and write down your answer next time so I can help you better!",
+      "ms": 1457,
+      "costUsd": 0.0013648,
+      "error": null
+    },
+    {
+      "id": "p06-full",
+      "kind": "full",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the right operations to solve the problem by multiplying and then dividing."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 4 slices each."
+        }
+      ],
+      "summary": "Great job using multiplication and division to find the answer! Next time, keep up the clear steps and correct calculations like you did here.",
+      "ms": 2387,
+      "costUsd": 0.0014712,
+      "error": null
+    },
+    {
+      "id": "p06-alt",
+      "kind": "alt",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 5,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You showed some understanding by dividing 8 slices by 2 friends, but you missed multiplying the total pizzas by slices first."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation of 8 divided by 2 equals 4 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer is not correct for the whole problem because the method missed a step."
+        }
+      ],
+      "summary": "You did a good job with your division calculation and writing your answer clearly. Next time, try to include all the steps, like multiplying the total number of pizzas by slices before dividing among friends.",
+      "ms": 2968,
+      "costUsd": 0.001532,
+      "error": null
+    },
+    {
+      "id": "p06-messy",
+      "kind": "messy",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then dividing."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are accurate and correctly done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer clearly."
+        }
+      ],
+      "summary": "Great job showing your working with the right operations and calculations. Next time, keep up this clear and accurate approach to solving problems!",
+      "ms": 2797,
+      "costUsd": 0.0014664,
+      "error": null
+    },
+    {
+      "id": "p06-crossout",
+      "kind": "crossout",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then dividing."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer clearly."
+        }
+      ],
+      "summary": "Great job showing your working with the right operations and calculations. Next time, try to avoid crossing out early attempts to keep your work neat.",
+      "ms": 2822,
+      "costUsd": 0.0014872,
+      "error": null
+    },
+    {
+      "id": "p06-answer_only",
+      "kind": "answer_only",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any working steps showing how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer: 4 slices each."
+        }
+      ],
+      "summary": "You got the right answer, which is great! Next time, try to show your working steps so I can see how you solved the problem.",
+      "ms": 2408,
+      "costUsd": 0.0014456,
+      "error": null
+    },
+    {
+      "id": "p06-slip",
+      "kind": "slip",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 3,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You used the right operations to solve the problem, but the multiplication answer is incorrect."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "There is one calculation mistake in your multiplication, but the division is done correctly."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer is 3 slices, which is not correct for this problem."
+        }
+      ],
+      "summary": "You chose the right steps to solve the problem, which is great! Next time, try to check your multiplication carefully to get the right total number of slices.",
+      "ms": 2700,
+      "costUsd": 0.0014984,
+      "error": null
+    },
+    {
+      "id": "p04-wrong_op",
+      "kind": "wrong_op",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You used subtraction, which is part of the problem, but you missed multiplying the number of buses by the seats first."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your subtraction is correct, but since the method is incomplete, the calculation is only partially correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct because the method missed an important step."
+        }
+      ],
+      "summary": "You did a good job subtracting 28 from 97 correctly. Next time, try to multiply the number of buses by the seats first before subtracting to find the empty seats.",
+      "ms": 24100,
+      "costUsd": 0.0015012,
+      "error": null
+    },
+    {
+      "id": "p04-partial",
+      "kind": "partial",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied to find the total number of seats, but you didn't subtract the number of students to find the empty seats."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication is accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You did not write the final answer for how many seats are empty."
+        }
+      ],
+      "summary": "You did a great job multiplying to find the total seats on the buses. Next time, try to finish the problem by subtracting the number of students to find how many seats are empty.",
+      "ms": 24127,
+      "costUsd": 0.001482,
+      "error": null
+    },
+    {
+      "id": "p04-copy",
+      "kind": "copy",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 7,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the right operations to solve the problem by multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your multiplication and subtraction are mostly correct, but there seems to be a small mistake with the last number you wrote."
+        },
+        {
+          "id": "c3",
+          "awarded": 1,
+          "note": "You wrote a final answer, but it is not the correct number of empty seats."
+        }
+      ],
+      "summary": "Great job choosing the right steps to solve the problem! Next time, double-check your final answer to make sure it matches your calculations.",
+      "ms": 24244,
+      "costUsd": 0.0014964,
+      "error": null
+    },
+    {
+      "id": "p06-copy",
+      "kind": "copy",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 7,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then dividing."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer says 6 slices each, but it should be 4 slices each."
+        }
+      ],
+      "summary": "You showed a great method and did your calculations correctly. Next time, double-check your final answer to make sure it matches your working.",
+      "ms": 2740,
+      "costUsd": 0.0014808,
+      "error": null
+    },
+    {
+      "id": "p06-wrong_op",
+      "kind": "wrong_op",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You tried some calculations, but the operations you chose don't solve the problem correctly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are accurate for the operations you performed."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct for this problem."
+        }
+      ],
+      "summary": "You did well with your arithmetic calculations. Next time, try to think about which operations will help you find how many slices each friend gets.",
+      "ms": 2583,
+      "costUsd": 0.0014696,
+      "error": null
+    },
+    {
+      "id": "p06-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        0,
+        1
+      ],
+      "expected": 0.5,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote the number 3, but I couldn't see any method to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "summary": "You started by writing the number 3, but I couldn't see the steps you used to solve the problem. Next time, try to show how you multiply and divide to find the answer.",
+      "ms": 2251,
+      "costUsd": 0.0014536,
+      "error": null
+    },
+    {
+      "id": "p06-idk",
+      "kind": "idk",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any working or method to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "summary": "You wrote 'idk', so I couldn't see any working or answer for this problem. Next time, try to show your thinking or calculations, even if you're unsure, so I can help you better.",
+      "ms": 2209,
+      "costUsd": 0.0014488,
+      "error": null
+    },
+    {
+      "id": "p06-partial",
+      "kind": "partial",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied 3 by 8 to find the total slices, but you didn't show dividing by 6 to share them equally."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication is accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You did not write the final answer showing how many slices each friend gets."
+        }
+      ],
+      "summary": "You did a great job multiplying to find the total number of slices. Next time, try to show how you divide the slices among the friends and write the final answer clearly.",
+      "ms": 2468,
+      "costUsd": 0.0014856,
+      "error": null
+    },
+    {
+      "id": "p06-blank",
+      "kind": "blank",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 10,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by multiplying and then dividing."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer that each friend gets 4 slices."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right operations. Next time, keep up this clear method and accurate calculation!",
+      "ms": 2385,
+      "costUsd": 0.0014728,
+      "error": null
+    },
+    {
+      "id": "p07-full",
+      "kind": "full",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by adding the people first and then multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $175."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right operations to find the total cost. Next time, keep up this clear method and accuracy!",
+      "ms": 2553,
+      "costUsd": 0.0014744,
+      "error": null
+    },
+    {
+      "id": "p07-answer_only",
+      "kind": "answer_only",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I can't see any working or method shown here to find the total cost."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer of $175."
+        }
+      ],
+      "summary": "You got the right final answer, which is great! Next time, try to show your working so I can see how you solved the problem.",
+      "ms": 2258,
+      "costUsd": 0.0014392,
+      "error": null
+    },
+    {
+      "id": "p07-messy",
+      "kind": "messy",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem by adding the people first and then multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $175."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right operations to find the total cost. Next time, keep up this clear method and accuracy!",
+      "ms": 2546,
+      "costUsd": 0.0014744,
+      "error": null
+    },
+    {
+      "id": "p07-alt",
+      "kind": "alt",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 9,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great method by multiplying the students and teachers separately by 7 and then adding the results."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your calculations are mostly correct, but there is a small mistake in 23 x 7 which should be 161."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer of $175."
+        }
+      ],
+      "summary": "You did a great job choosing a good method and getting the right final answer. Next time, try to double-check your multiplication to avoid small calculation slips.",
+      "ms": 2844,
+      "costUsd": 0.0015144,
+      "error": null
+    },
+    {
+      "id": "p07-crossout",
+      "kind": "crossout",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the number of people first and then multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $175."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right operations to solve the problem. Next time, try to avoid writing extra numbers that aren't needed, but overall your method and answer were excellent!",
+      "ms": 3210,
+      "costUsd": 0.0015128,
+      "error": null
+    },
+    {
+      "id": "p05-copy",
+      "kind": "copy",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 6,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct operations to solve the problem, multiplying and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your calculations for multiplication and addition are mostly correct, but there is a small mistake in the final number you wrote."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer you wrote is 120 pages, which is not correct."
+        }
+      ],
+      "summary": "You did a great job choosing the right operations and calculating most of the steps correctly. Next time, double-check your final answer to make sure it matches your calculations.",
+      "ms": 24026,
+      "costUsd": 0.001504,
+      "error": null
+    },
+    {
+      "id": "p07-slip",
+      "kind": "slip",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the people first and then multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your calculations are mostly correct, but there was a small mistake in multiplying 25 by 7."
+        },
+        {
+          "id": "c3",
+          "awarded": 1,
+          "note": "You gave a final answer, but it is a bit off because of the multiplication error."
+        }
+      ],
+      "summary": "Great job choosing the right steps to solve the problem! Next time, try to double-check your multiplication to get the exact answer.",
+      "ms": 2693,
+      "costUsd": 0.0014952,
+      "error": null
+    },
+    {
+      "id": "p07-copy",
+      "kind": "copy",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the right operations to solve the problem by adding the people first and then multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are correct for adding and multiplying."
+        },
+        {
+          "id": "c3",
+          "awarded": 1,
+          "note": "You wrote a final answer, but it is $157 instead of $175, so check your final number carefully."
+        }
+      ],
+      "summary": "Great job choosing the right steps and doing the math correctly! Next time, double-check your final answer to make sure it matches your calculations.",
+      "ms": 2663,
+      "costUsd": 0.0014952,
+      "error": null
+    },
+    {
+      "id": "p07-wrong_op",
+      "kind": "wrong_op",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 2,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You added the numbers, which is part of the method, but you needed to multiply the total number of people by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition is correct, but since the method is incomplete, the calculation for the total cost is not accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct because the total cost was not calculated properly."
+        }
+      ],
+      "summary": "You did a good job adding the number of people correctly. Next time, try multiplying the total number of people by the ticket price to find the total cost.",
+      "ms": 2766,
+      "costUsd": 0.0015096,
+      "error": null
+    },
+    {
+      "id": "p07-partial",
+      "kind": "partial",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 2,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly added the number of students and teachers, but you did not show multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown for multiplying by the ticket price, so I cannot give marks for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You did not write a final answer for the total cost."
+        }
+      ],
+      "summary": "You did a great job adding the number of people going to the museum. Next time, try to multiply the total number of people by the ticket price and write down your final answer.",
+      "ms": 2838,
+      "costUsd": 0.0014952,
+      "error": null
+    },
+    {
+      "id": "p07-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        0,
+        1
+      ],
+      "expected": 0.5,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any working or method to find the total cost."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is given, but it is not correct and there is no working to explain it."
+        }
+      ],
+      "summary": "You wrote down an answer, but I couldn't see how you worked it out. Next time, try to show your steps so I can understand how you found your answer.",
+      "ms": 2559,
+      "costUsd": 0.00146,
+      "error": null
+    },
+    {
+      "id": "p07-blank",
+      "kind": "blank",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 10,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the right operations to solve the problem by adding the people first and then multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer of $175."
+        }
+      ],
+      "summary": "Great job choosing the right method and calculating everything accurately. Next time, keep up the clear and organized work like this!",
+      "ms": 2046,
+      "costUsd": 0.001396,
+      "error": null
+    },
+    {
+      "id": "p07-idk",
+      "kind": "idk",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any working or method to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer given."
+        }
+      ],
+      "summary": "I couldn't see any working or answer for this problem. Try to show your steps and write down your answer next time.",
+      "ms": 2220,
+      "costUsd": 0.00142,
+      "error": null
+    },
+    {
+      "id": "p08-full",
+      "kind": "full",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a correct method by finding 1/4 of 32 and then multiplying to find the blue marbles before subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all accurate and correctly done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 8 marbles that are not blue."
+        }
+      ],
+      "summary": "Great job using the right operations and showing your working clearly. Next time, keep practicing explaining your steps in words to make your reasoning even clearer.",
+      "ms": 3013,
+      "costUsd": 0.0015176,
+      "error": null
+    },
+    {
+      "id": "p08-alt",
+      "kind": "alt",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a correct method by finding 1/4 and then applying it to 32."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are accurate and correctly done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 8 marbles."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right operations to solve the problem. Next time, keep up this clear method and accurate calculation to continue solving problems confidently.",
+      "ms": 2780,
+      "costUsd": 0.0014968,
+      "error": null
+    },
+    {
+      "id": "p08-answer_only",
+      "kind": "answer_only",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I can't see any working that shows how you found the answer, so I can't tell if the method is correct."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown, so I can't check if they are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer, well done!"
+        }
+      ],
+      "summary": "You got the right answer, which is great! Next time, try to show your working so I can see how you solved the problem and give you more credit for your method and calculations.",
+      "ms": 2288,
+      "costUsd": 0.001412,
+      "error": null
+    },
+    {
+      "id": "p08-crossout",
+      "kind": "crossout",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a correct method by finding 1/4 of 32 and then subtracting the blue marbles from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct, great job with the division and multiplication."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 8 marbles that are not blue."
+        }
+      ],
+      "summary": "You did a great job showing your working clearly and using the right operations to solve the problem. Next time, keep up this clear method and accurate calculation to continue solving problems well.",
+      "ms": 3424,
+      "costUsd": 0.0015656,
+      "error": null
+    },
+    {
+      "id": "p08-wrong_op",
+      "kind": "wrong_op",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 2,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You tried to use subtraction and division, which is a good start, but the operations don't match the problem's method."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your calculations are mostly correct for what you tried, but the numbers used are not quite right for this problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct for the question asked."
+        }
+      ],
+      "summary": "You showed some good effort with subtraction and division, which is a good start. Next time, try to find three-quarters of the marbles first or one-quarter to subtract from the total to get the number of marbles that are not blue.",
+      "ms": 3103,
+      "costUsd": 0.0015528,
+      "error": null
+    },
+    {
+      "id": "p08-copy",
+      "kind": "copy",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 7,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great method by finding one quarter of 32 and then multiplying by 3 to find the blue marbles, then subtracting to find the not blue marbles."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer says 80 instead of 8, so please check your final number carefully."
+        }
+      ],
+      "summary": "You showed a clear and correct method with accurate calculations, which is excellent. Next time, try to write your final answer carefully to match your working.",
+      "ms": 3107,
+      "costUsd": 0.0015464,
+      "error": null
+    },
+    {
+      "id": "p08-partial",
+      "kind": "partial",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        3,
+        6
+      ],
+      "expected": 4.5,
+      "score": 7,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great method by finding 1/4 of 32 and then multiplying to find the number of blue marbles."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You found the number of blue marbles but did not write the final answer for how many are NOT blue."
+        }
+      ],
+      "summary": "You did a great job showing your working and calculating the number of blue marbles correctly. Next time, remember to finish by writing the final answer for how many marbles are NOT blue.",
+      "ms": 3043,
+      "costUsd": 0.0015336,
+      "error": null
+    },
+    {
+      "id": "p08-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        0,
+        1
+      ],
+      "expected": 0.5,
+      "score": 5,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You showed part of the method by finding 3/4 of 32, which is a good start."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation of 3/4 of 32 as 24 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You did not give the final answer for how many marbles are NOT blue."
+        }
+      ],
+      "summary": "You did a great job calculating 3/4 of 32 correctly. Next time, try to finish by subtracting that number from 32 to find how many marbles are not blue.",
+      "ms": 2836,
+      "costUsd": 0.001492,
+      "error": null
+    },
+    {
+      "id": "p08-idk",
+      "kind": "idk",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any method used to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer given."
+        }
+      ],
+      "summary": "I couldn't see any working or answer for this problem. Try to write down your steps and calculations next time so I can see how you solved it.",
+      "ms": 1792,
+      "costUsd": 0.0013624,
+      "error": null
+    },
+    {
+      "id": "p08-blank",
+      "kind": "blank",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 10,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by finding 3/4 of 32 and then subtracting from 32."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 8 marbles."
+        }
+      ],
+      "summary": "Great job using the right method and doing your calculations carefully. Keep up the good work showing your steps clearly!",
+      "ms": 2650,
+      "costUsd": 0.0014792,
+      "error": null
+    },
+    {
+      "id": "p09-full",
+      "kind": "full",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the scores and dividing by 3 to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are accurate and correctly done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer for the mean score."
+        }
+      ],
+      "summary": "Great job showing all your working clearly and using the right operations to find the mean. Next time, keep up this careful calculation and clear presentation!",
+      "ms": 2693,
+      "costUsd": 0.0014844,
+      "error": null
+    },
+    {
+      "id": "p09-alt",
+      "kind": "alt",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        8,
+        10
+      ],
+      "expected": 9,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a clever method by balancing the differences around 85 to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your reasoning is accurate and shows a good understanding of the problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 85."
+        }
+      ],
+      "summary": "Great job using a smart way to find the average by balancing the scores! Next time, you might also try adding the numbers and dividing by 3 to see another way to solve it.",
+      "ms": 3137,
+      "costUsd": 0.0014988,
+      "error": null
+    },
+    {
+      "id": "p09-messy",
+      "kind": "messy",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the scores and dividing by 3 to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are accurate and correctly done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer for the mean score."
+        }
+      ],
+      "summary": "Great job showing all your working clearly and using the right method to find the mean. Keep up the good work by continuing to check your calculations carefully like you did here!",
+      "ms": 2729,
+      "costUsd": 0.0014924,
+      "error": null
+    },
+    {
+      "id": "p09-crossout",
+      "kind": "crossout",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the three scores and then dividing by 3."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all accurate and correctly done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 85."
+        }
+      ],
+      "summary": "Great job showing all your working clearly and using the right method to find the mean. Next time, keep up this careful calculation and clear presentation!",
+      "ms": 2808,
+      "costUsd": 0.001502,
+      "error": null
+    },
+    {
+      "id": "p09-answer_only",
+      "kind": "answer_only",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote the final answer, but I couldn't see how you worked it out."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 85."
+        }
+      ],
+      "summary": "You found the correct average score, which is great! Next time, try to show your working steps so I can see how you got your answer.",
+      "ms": 2395,
+      "costUsd": 0.0014428,
+      "error": null
+    },
+    {
+      "id": "p09-slip",
+      "kind": "slip",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 6,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the scores and dividing by 3 to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your addition is correct, but the division calculation has a small error."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct; it should be 85."
+        }
+      ],
+      "summary": "You did a great job choosing the right method and adding the scores correctly. Next time, try to double-check your division to get the exact mean score.",
+      "ms": 2708,
+      "costUsd": 0.0015068,
+      "error": null
+    },
+    {
+      "id": "p09-copy",
+      "kind": "copy",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 6,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the scores and dividing by 3, which is exactly right."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your addition and division are correct, but there seems to be a small mistake in writing the final mean value."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer you wrote is 58, which is not correct; please check your final step carefully."
+        }
+      ],
+      "summary": "You did a great job showing the right method and calculating the total and division correctly. Next time, try to double-check your final answer to make sure it matches your calculations.",
+      "ms": 2814,
+      "costUsd": 0.001534,
+      "error": null
+    },
+    {
+      "id": "p09-partial",
+      "kind": "partial",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly added the three test scores, which is a good start for finding the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition is accurate, well done on calculating the total correctly."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You did not divide the total by 3 to find the mean, so the final answer is missing."
+        }
+      ],
+      "summary": "You did a great job adding the test scores accurately. Next time, remember to divide the total by the number of tests to find the mean.",
+      "ms": 2515,
+      "costUsd": 0.0014796,
+      "error": null
+    },
+    {
+      "id": "p09-wrong_op",
+      "kind": "wrong_op",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You subtracted two scores, but the method to find the mean is to add all scores and then divide by 3."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "The calculation you did is correct for subtraction, but it is not the right calculation for finding the mean."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You did not give a final answer for the mean score."
+        }
+      ],
+      "summary": "You did a good job with your subtraction calculation. Next time, try adding all the test scores together and then dividing by the number of tests to find the mean.",
+      "ms": 2767,
+      "costUsd": 0.001494,
+      "error": null
+    },
+    {
+      "id": "p09-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        1
+      ],
+      "expected": 0.5,
+      "score": 2,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You showed the total of the three scores, which is a good start, but you need to divide by 3 to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition to get 255 is correct, so well done on that calculation."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You did not write the final answer for the mean, so please remember to include that next time."
+        }
+      ],
+      "summary": "You did a great job adding the three test scores correctly. Next time, try dividing the total by the number of tests to find the mean and write down your final answer.",
+      "ms": 2729,
+      "costUsd": 0.001494,
+      "error": null
+    },
+    {
+      "id": "p09-blank",
+      "kind": "blank",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 10,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the scores and dividing by 3, which is exactly right."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct, great job with the arithmetic!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of 85, well done."
+        }
+      ],
+      "summary": "You did a great job showing your working clearly and using the right method to find the average. Keep up the good work with your careful calculations!",
+      "ms": 2706,
+      "costUsd": 0.0014812,
+      "error": null
+    },
+    {
+      "id": "p09-idk",
+      "kind": "idk",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any working to show how you tried to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer given."
+        }
+      ],
+      "summary": "You wrote 'idk', so I couldn't see any working or answer for this problem. Next time, try to show your steps or calculations, even if you're unsure, so I can help you better!",
+      "ms": 2001,
+      "costUsd": 0.0013804,
+      "error": null
+    },
+    {
+      "id": "p10-full",
+      "kind": "full",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by finding 20% of 45 and subtracting it from 45."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $36."
+        }
+      ],
+      "summary": "Great job using the right method and doing your calculations correctly! Next time, keep up this clear and accurate work.",
+      "ms": 2661,
+      "costUsd": 0.001464,
+      "error": null
+    },
+    {
+      "id": "p10-messy",
+      "kind": "messy",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by finding 20% of 45 and subtracting it from 45."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $36."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right method to find the sale price. Keep up the good work with your calculations and final answers!",
+      "ms": 2606,
+      "costUsd": 0.0014784,
+      "error": null
+    },
+    {
+      "id": "p10-alt",
+      "kind": "alt",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by finding 80% of 45, which is a great way to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct, well done on multiplying 0.8 by 45 accurately."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $36, which is exactly right."
+        }
+      ],
+      "summary": "You did a great job choosing the right method and calculating carefully to find the sale price. Keep up the good work by continuing to show your steps clearly like this!",
+      "ms": 3151,
+      "costUsd": 0.00152,
+      "error": null
+    },
+    {
+      "id": "p10-crossout",
+      "kind": "crossout",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by finding 20% of 45 and subtracting it from 45."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and clearly shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $36."
+        }
+      ],
+      "summary": "Great job showing your working clearly and using the right method to find the sale price. Keep up the good work with your calculations and final answers!",
+      "ms": 2825,
+      "costUsd": 0.0014992,
+      "error": null
+    },
+    {
+      "id": "p10-answer_only",
+      "kind": "answer_only",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote the final answer but did not show how you worked it out, so I can't see your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown, so I can't check if the math is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote the correct final answer: $36. Well done!"
+        }
+      ],
+      "summary": "You got the right final answer, which is great! Next time, try to show your working steps so I can see how you solved the problem.",
+      "ms": 2268,
+      "costUsd": 0.0013984,
+      "error": null
+    },
+    {
+      "id": "p10-copy",
+      "kind": "copy",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 7,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the right method by finding 20% of 45 and subtracting it from 45."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer is written as $63, which is not correct; it looks like a copying mistake."
+        }
+      ],
+      "summary": "Great job using the correct method and doing the calculations accurately! Next time, be careful when writing your final answer to make sure it matches your working.",
+      "ms": 2886,
+      "costUsd": 0.0014944,
+      "error": null
+    },
+    {
+      "id": "p10-wrong_op",
+      "kind": "wrong_op",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 5,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You used subtraction which is part of the right method, but you subtracted 20 instead of 20% of 45."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation of 45 minus 20 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is $25, which is not the correct sale price."
+        }
+      ],
+      "summary": "You showed clear subtraction and calculated it correctly, which is great. Next time, try to find 20% of the original price before subtracting to get the correct sale price.",
+      "ms": 2789,
+      "costUsd": 0.0014944,
+      "error": null
+    },
+    {
+      "id": "p10-slip",
+      "kind": "slip",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 5.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the right method by finding 20% of 45 and subtracting it from 45."
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "You made a small mistake calculating 20% of 45, but your subtraction was correct with the number you found."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer is $37, which is not correct for this problem."
+        }
+      ],
+      "summary": "You showed a good method for solving the problem by finding the discount and subtracting it. Next time, try to double-check your calculations for percentages to get the right final answer.",
+      "ms": 3190,
+      "costUsd": 0.0015248,
+      "error": null
+    },
+    {
+      "id": "p10-partial",
+      "kind": "partial",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly found 20% of 45, which is a good start, but you didn't subtract it from the original price to find the sale price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation of 0.2 times 45 equals 9 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You did not write the final sale price after the discount."
+        }
+      ],
+      "summary": "You did a great job calculating the amount of the discount. Next time, try to subtract that discount from the original price to find the sale price.",
+      "ms": 2940,
+      "costUsd": 0.0015008,
+      "error": null
+    },
+    {
+      "id": "p10-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        0,
+        1
+      ],
+      "expected": 0.5,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote a number, but it doesn't show a method to find the sale price from the original price and discount."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct for this problem, and no working is shown to support it."
+        }
+      ],
+      "summary": "You wrote down a number, but I couldn't see how you worked out the sale price or any calculations. Next time, try to show your steps so I can understand how you found your answer.",
+      "ms": 2264,
+      "costUsd": 0.0014128,
+      "error": null
+    },
+    {
+      "id": "p10-idk",
+      "kind": "idk",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I couldn't see any working or method to find the sale price."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer given."
+        }
+      ],
+      "summary": "I couldn't see any working or answer for this problem. Try to show your steps and write down your answer next time.",
+      "ms": 2262,
+      "costUsd": 0.001424,
+      "error": null
+    },
+    {
+      "id": "p10-blank",
+      "kind": "blank",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 10,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by finding 20% of 45 and subtracting it from 45."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well done."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You gave the correct final answer of $36."
+        }
+      ],
+      "summary": "Great job using the right method and calculating carefully to find the sale price. Next time, keep up this clear and correct working to solve similar problems!",
+      "ms": 2602,
+      "costUsd": 0.0014848,
+      "error": null
+    },
+    {
+      "id": "p08-messy",
+      "kind": "messy",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": null,
+      "inRange": false,
+      "criteria": null,
+      "summary": null,
+      "ms": 69009,
+      "costUsd": 0,
+      "error": "RetryableGraderError: gateway request failed: The operation was aborted due to timeout"
+    },
+    {
+      "id": "p08-slip",
+      "kind": "slip",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": null,
+      "inRange": false,
+      "criteria": null,
+      "summary": null,
+      "ms": 69008,
+      "costUsd": 0,
+      "error": "RetryableGraderError: gateway request failed: The operation was aborted due to timeout"
+    }
+  ]
+}

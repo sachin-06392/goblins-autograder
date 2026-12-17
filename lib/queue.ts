@@ -116,6 +116,8 @@ export async function completeJob(
     criteria: Array<{ id: string; awarded: number; note: string }>;
     model: string;
     mode: string;
+    transcription?: string;
+    costUsd?: number;
   },
   timing: { queueWaitMs: number; gradeMs: number },
 ) {
@@ -132,7 +134,14 @@ export async function completeJob(
       id,
       result.score,
       result.maxScore,
-      JSON.stringify({ summary: result.summary, criteria: result.criteria }),
+      // transcription: what the grader read, shown to the teacher on review.
+      // costUsd: what the grade cost, as the gateway reported it.
+      JSON.stringify({
+        summary: result.summary,
+        criteria: result.criteria,
+        transcription: result.transcription ?? null,
+        costUsd: result.costUsd ?? null,
+      }),
       result.model,
       result.mode,
       timing.queueWaitMs,
