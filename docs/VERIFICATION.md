@@ -46,6 +46,7 @@ the section below this one records each step as it happened. As of now:
 | 2026-12-17 | tried and reverted: worker answers before draining | in development it started 311 drains for 150 submissions and end-to-end p95 rose from 9.6s to 30.9s; not shipped |
 | 2026-12-17 | learning, version 7 (held out) | three rules: graded the teacher's way 1% → 100%, other kinds 97% → 98% (was 93% / 96%); one correction: 90% (was 80%); a fourth rule for wrong-operation answers, found by the load tests: 50% → 80%, other kinds 95% → 97%. Tuned on dev first (versions 6 and 7), each held-out run once. `docs/ACCURACY.md` |
 | 2026-12-17 | `npm test`, `npm run test:e2e`, build, after learning v7 | 57/57; e2e passed (13 request checks, then the full flow); build clean |
+| 2026-12-17 | learning v7 **on production** | same live flow as before, real grading: a correction on Q1 followed for the same kind of slip on Q2 (🍎, with the grader's reasoning); correct work stayed 10/10; re-mark changed only the earlier answer (8.5 → 7); no classmate's name in the student payload |
 
 Everything below was run for real, but on a *harness*: the app's actual route
 handlers, queue, graders, and React components, executed under a plain Node HTTP
