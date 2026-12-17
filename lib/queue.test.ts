@@ -175,6 +175,32 @@ test("the global ceiling holds no matter how many workers pile in", opts, async 
   }
 });
 
+test("a drain that finds the ceiling full leaves at once, and says so", opts, async () => {
+  // On serverless a burst starts a drain per instance. Only a few can grade at
+  // the ceiling; the rest must get out of the way immediately (and not ask for
+  // a successor) instead of polling for their whole budget.
+  const saved = process.env.MAX_GLOBAL_IN_FLIGHT;
+  process.env.MAX_GLOBAL_IN_FLIGHT = "4";
+  try {
+    const id = await seed(12);
+    const slow = fakeGrader(async () => (await tick(300), {}));
+    const busy = drain({ grader: slow, concurrency: 4, budgetMs: 10_000 });
+    await tick(150); // let it take the whole ceiling
+    const t0 = Date.now();
+    const extra = await drain({ grader: slow, concurrency: 4, budgetMs: 10_000 });
+    assert.equal(extra.claimed, 0);
+    assert.equal(extra.yielded, true, "a drain blocked by the ceiling must report that it yielded");
+    assert.ok(Date.now() - t0 < 2_000, `a yielding drain took ${Date.now() - t0}ms to leave`);
+    const done = await busy;
+    assert.ok(!done.yielded, "the drain doing the work did not yield");
+    const r = await drainUntilSettled(id, fakeGrader(() => ({})));
+    assert.ok(r.every((x) => x.status === "graded" && x.attempts === 1), "nothing stranded, nothing graded twice");
+  } finally {
+    if (saved === undefined) delete process.env.MAX_GLOBAL_IN_FLIGHT;
+    else process.env.MAX_GLOBAL_IN_FLIGHT = saved;
+  }
+});
+
 test("a drain reports work it had to leave behind", opts, async () => {
   // The worker route chains a new drain when `remaining` > 0. If this number
   // were ever wrong, a backlog would silently stop being worked.

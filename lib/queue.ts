@@ -62,7 +62,12 @@ export type ClaimedJob = {
  * The WHERE clause also reclaims rows whose lease has expired -- that is the
  * recovery path for a worker (or a serverless instance) that died mid-grade.
  */
-export async function claimJobs(limit: number): Promise<ClaimedJob[]> {
+export async function claimJobs(
+  limit: number,
+  /** Set to true when nothing was claimed because the global ceiling is full. */
+  out?: { ceilingFull?: boolean },
+): Promise<ClaimedJob[]> {
+  if (out) out.ceilingFull = false;
   return tx(async (c) => {
     // Serialise the count-then-claim so two workers cannot both see "room for
     // four more" and overshoot the global ceiling together. The lock is held
@@ -74,8 +79,11 @@ export async function claimJobs(limit: number): Promise<ClaimedJob[]> {
         WHERE status = 'grading' AND lease_until >= now()`,
     );
     const room = maxGlobalInFlight() - Number(live.rows[0].n);
+    if (room <= 0) {
+      if (out) out.ceilingFull = true;
+      return [];
+    }
     limit = Math.min(limit, room);
-    if (limit <= 0) return [];
 
     const { rows } = await c.query(
       `
@@ -238,6 +246,11 @@ export type DrainReport = {
   /** Jobs still waiting when this drain stopped. Non-zero means it ran out of
    *  time budget, not out of work -- the caller must start another drain. */
   remaining: number;
+  /** True when this drain stopped because other live drains were already
+   *  grading at the global ceiling. Those drains carry on and hand off when
+   *  they finish (the worker route's chain), so the caller must NOT start
+   *  another drain for this one: that would just bounce off the ceiling again. */
+  yielded?: boolean;
 };
 
 /**
@@ -305,7 +318,8 @@ export async function drain(opts: DrainOptions = {}): Promise<DrainReport> {
       continue;
     }
 
-    const jobs = await claimJobs(slots);
+    const claim: { ceilingFull?: boolean } = {};
+    const jobs = await claimJobs(slots, claim);
     if (jobs.length === 0) {
       if (inFlight.size > 0) {
         // Free slots, nothing to claim right now, grades still running. Look
@@ -316,10 +330,23 @@ export async function drain(opts: DrainOptions = {}): Promise<DrainReport> {
         await Promise.race([...inFlight, new Promise((r) => setTimeout(r, IDLE_POLL_MS))]);
         continue;
       }
-      // Nothing claimed and nothing of ours in flight. Either the queue is
-      // genuinely empty (done), or other workers are holding the global
-      // ceiling and there is still work waiting -- in which case leaving now
-      // would strand it, so wait briefly and try again.
+      // Nothing claimed and nothing of ours in flight.
+      if (claim.ceilingFull) {
+        // Other live drains are grading at the global ceiling. They keep
+        // claiming until their budget runs out and then hand off to a new
+        // drain, so this one adds nothing by staying -- and it used to stay,
+        // polling the database for its whole budget. Under a burst every
+        // instance's nudge started one of these, which kept serverless
+        // instances busy for 25s each and made the platform start fresh ones
+        // (measured on Vercel: 56 cold starts in a burst of 150). If a drain
+        // holding the ceiling dies instead, its leases expire and the next
+        // student poll restarts grading (app/api/submissions GET).
+        report.yielded = true;
+        break;
+      }
+      // Room under the ceiling but nothing claimable: the queue is empty, or
+      // what is left is waiting out a retry backoff -- in which case wait
+      // briefly and claim it when it comes due, rather than strand it.
       if ((await queueDepth()).queued === 0) break;
       await new Promise((r) => setTimeout(r, IDLE_POLL_MS));
       continue;
