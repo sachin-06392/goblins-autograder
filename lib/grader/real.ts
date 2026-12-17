@@ -158,12 +158,13 @@ const GRADE_SCHEMA_LEARN: JsonSchema = {
     type: "object",
     properties: {
       transcription: { type: "string" },
+      answer_check: { type: "string" },
       correction_check: { type: "string" },
       applied_correction: { type: "integer" },
       criteria: (GRADE_SCHEMA.schema.properties as any).criteria,
       summary: { type: "string" },
     },
-    required: ["transcription", "correction_check", "applied_correction", "criteria", "summary"],
+    required: ["transcription", "answer_check", "correction_check", "applied_correction", "criteria", "summary"],
     additionalProperties: false,
   },
 };
@@ -294,12 +295,16 @@ export function correctionsBlock(corrections: TeacherCorrection[] | undefined): 
     `The teacher who wrote this rubric re-marked some answers you graded earlier in this class. The corrections\n` +
     `show how they want their rubric applied, and they take priority over the rubric's wording and over your\n` +
     `marking conventions -- but only for the same kind of answer.\n` +
-    `After "transcription", fill in two more fields before grading:\n` +
+    `After "transcription", fill in three more fields before grading:\n` +
+    `- "answer_check": one sentence: the student's final answer (or "none"), the answer key's, and whether\n` +
+    `  they match. Is working shown, yes or no. Corrections often depend on exactly these facts.\n` +
     `- "correction_check": one or two sentences. First name the kind of answer in front of you (what is right,\n` +
     `  what is wrong, what is missing). Then say which correction, if any, is about that same kind of answer.\n` +
     `  The teacher's reason defines the kind: a correction applies when what its reason describes is true of\n` +
-    `  this work, however the details differ (another problem, other numbers, a different digit miscopied).\n` +
-    `  Without a reason, compare this work with the corrected work. Check the facts the reason depends on:\n` +
+    `  this work, however the details differ (another problem, another topic, other numbers, other\n` +
+    `  operations, a different digit miscopied). Never rule a correction out because its problem is a\n` +
+    `  different type: test what the reason says, nothing else. Without a reason, compare this work with the\n` +
+    `  corrected work. Check the facts the reason depends on:\n` +
     `  compare the final answer with the answer key before calling it right or wrong; is working shown or\n` +
     `  not; is a slip in the calculation or in copying the result down.\n` +
     `- "applied_correction": that correction's number, or 0 if none is the same kind.\n` +

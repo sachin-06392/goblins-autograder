@@ -160,19 +160,42 @@ those three kinds and the default ranges for the other nine. The other nine are
 the safety check: learning one rule must not bend how unrelated answers are
 marked. The no-corrections baseline is the saved runs, re-scored: free.
 
-**Held-out result (problems 11–20, 120 answers, the instructions that shipped):**
+**Held-out result (problems 11–20, 120 answers, the instructions that shipped —
+version 7 below):**
 
 | | No corrections | With 6 corrections |
 | --- | --- | --- |
-| Graded the teacher's way (30 answers of the three kinds) | **1%** | **93%** |
-| Other nine kinds still in their default range (90 answers) | 97% | 96% |
-| Overall | 73% | **95%** |
+| Graded the teacher's way (30 answers of the three kinds) | **1%** | **100%** |
+| Other nine kinds still in their default range (90 answers) | 97% | 98% |
+| Overall | 73% | **98%** |
 
-By kind, with corrections: copy slips 100%, arithmetic slips 100%, answer
-without working 80%; on the safety side, wrong bare answers 100%, blank/idk
-100%, partial answers 70% (83% without corrections). With **one** correction
-instead of two, copy slips on held-out problems were graded the teacher's way
-80% of the time.
+By kind, with corrections: copy slips, arithmetic slips and answers without
+working all 100%; on the safety side, wrong bare answers 100%, blank/idk 100%,
+wrong operation 100%, partial answers 80% (83% without corrections). With
+**one** correction instead of two, copy slips on held-out problems were graded
+the teacher's way 90% of the time.
+
+**A fourth rule, from the load tests.** Under real load on production, every
+grade out of range was a wrong-operation answer scored 5 (half the method marks
+plus full marks for correct arithmetic). Run three times over all 20 problems
+the shipped grader keeps 95% of these in the 0–4 range; the misses are all 5,
+which is a fair reading of the rubric's own wording ("a step … uses the wrong
+operation" earns partial method credit) and not every teacher's. So rather than
+retune the grader to one convention, the question became: does one teacher's
+rule fix it? A stricter teacher — *"If they used the wrong operation, the
+working doesn't count, even when the arithmetic is right. One mark for having a
+go."* (0–2) — with two corrections:
+
+| Held-out, 120 answers | No corrections | With 2 corrections |
+| --- | --- | --- |
+| Wrong-operation answers graded the teacher's way | 50% | **80%** |
+| Other eleven kinds in their default range | 95% | 97% |
+
+The first try (version 5) stayed at 50%: the grader saw "added instead of
+multiplied" and said no correction was "for this problem type". Of the two
+misses left, one ("9.45 + 2.35 = 12:80", time added as decimals) is arguably
+not a wrong operation at all; the other (subtracted 3 where it should divide by
+3) is a genuine miss.
 
 **How it got there (dev split, problems 3–10; each a separate run):**
 
@@ -182,10 +205,12 @@ instead of two, copy slips on held-out problems were graded the teacher's way
 | 2 | 54% | 92% | Corrections outrank the rubric's wording. Better on the generous rule, worse collateral: rules leaked into unrelated answers. |
 | 3 | 79% | 97% | The grader must first write which correction (if any) is about the same kind of answer, and name it, before grading. Making the match an explicit decision stopped the leaking. |
 | 4 | 100% | 96% | When the grader names a correction, **code** applies the teacher's total; the model only decides the kind. In 5 of 7 misses it had named the right correction and then given its own habitual total. Also: compare the final answer with the answer key before calling it right. |
-| 5 | (shipped) | | "The teacher's reason defines the kind." Found in a live end-to-end test: with a single correction, the grader decided "17 written as 71" and "26 written as 62" were different kinds of slip. A/B with one correction, copy slips, two runs each: 63%, 88% → 88%, 100%. The held-out numbers above are this version. |
+| 5 | | | "The teacher's reason defines the kind." Found in a live end-to-end test: with a single correction, the grader decided "17 written as 71" and "26 written as 62" were different kinds of slip. A/B with one correction, copy slips, two runs each: 63%, 88% → 88%, 100%. Held out: 93% / 96%. |
+| 6 | 100% | 92% | "Never rule a correction out because its problem is a different type." Fixed the wrong-operation rule on dev (100%), but bare *wrong* numbers were now called "a correct answer with no working" and given the generous rule's 6. |
+| 7 | **100%** | **99%** | **Shipped.** Before matching, the grader must write an `answer_check`: the student's final answer, the key's, whether they match, whether working is shown. The instruction to check had been there since version 4; making it a required field is what made it happen. Wrong-operation rule on dev: 100% / 100%. |
 
-The held-out problems were graded twice in all: once with version 4 (93% / 96%,
-the same headline) and once with version 5, the one that shipped.
+The held-out problems were graded once per shipped version: version 4 (93% /
+96%), version 5 (93% / 96%), and version 7 (100% / 98%).
 
 **What it does not do, and the honest limits:**
 - One class at a time. There are no teacher accounts, so a style learned in one
@@ -194,8 +219,10 @@ the same headline) and once with version 5, the one that shipped.
   code spreads the change over the criteria (marks come off where the grader had
   already docked some, then from the answer end). The student never sees a note
   that contradicts its number; the adjusted criterion's note is replaced.
-- It can mis-match. The two dev misses in version 4 were bare *wrong* numbers
-  treated as "correct answer, no working" under the generous rule. A teacher
+- It can mis-match. Bare *wrong* numbers treated as "correct answer, no
+  working" was the most common mistake until version 7 made the grader write
+  down the answer check first; one wrong-operation answer in ten still slips
+  past a rule about wrong operations. A teacher
   sees which correction every grade followed (🍎, with the grader's reasoning)
   and can switch any correction off.
 - Re-marking re-grades only answers marked before the latest correction: an
@@ -206,7 +233,8 @@ the same headline) and once with version 5, the one that shipped.
   rules were written by the developer.
 
 Raw results: [`scripts/accuracy/results/learn/`](../scripts/accuracy/results/learn/).
-Re-run: `npm run accuracy:learn -- --split test` (about $0.20).
+Re-run: `npm run accuracy:learn -- --split test` (about $0.22), and
+`-- --split test --styles wrong_op` for the fourth rule.
 
 ## All runs
 
@@ -237,8 +265,8 @@ the current labels. "signed" is mean (grade − expected): positive is lenient.
 (Rows with fewer grades than items had calls fail three times; they are left out
 rather than counted as zero. The Haiku test row is two runs of the same 120.)
 
-**Total spent on all of this:** $5.69 of gateway credit across 3,536 calls
-(accuracy runs $3.78; teacher-style learning $1.09; real-model load tests on
+**Total spent on all of this:** $7.03 of gateway credit across 4,350 calls
+(accuracy runs $3.85; teacher-style learning $2.35; real-model load tests on
 production $0.78; smoke tests outside the harness, estimated, $0.04),
 tallied per call from the gateway's own cost report in
 [`results/ledger.json`](../scripts/accuracy/results/ledger.json).

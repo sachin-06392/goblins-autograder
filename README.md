@@ -52,8 +52,8 @@ grade in the class. The grader must say which correction, if any, is about the s
 answer before it marks; if it names one, code applies the teacher's total. The teacher sees 🍎 on
 every grade that followed one of their corrections, with the grader's reasoning, can switch any
 correction off, and can **re-mark the class** their way (re-marks queue behind live students).
-Measured on held-out problems with a simulated teacher: graded the teacher's way **1% → 93%** of
-the time from six corrections, with other answers unaffected (97% → 96%). How, and the limits, in
+Measured on held-out problems with a simulated teacher: graded the teacher's way **1% → 100%** of
+the time from six corrections, with other answers unaffected (97% → 98%). How, and the limits, in
 [`docs/ACCURACY.md`](docs/ACCURACY.md#learning-a-teachers-style-added-2026-12-17). Code:
 [`lib/learning.ts`](lib/learning.ts).
 

@@ -221,8 +221,8 @@ disagreement; the cheap step was to use it.
 - **Students never see whose correction applied** (the feedback they receive is
   filtered), only that the grade followed their teacher's marking.
 
-Measured: 1% → 93% graded the teacher's way on held-out problems, other answers
-97% → 96% ([`ACCURACY.md`](ACCURACY.md#learning-a-teachers-style-added-2026-12-17)).
+Measured: 1% → 100% graded the teacher's way on held-out problems, other answers
+97% → 98% ([`ACCURACY.md`](ACCURACY.md#learning-a-teachers-style-added-2026-12-17)).
 
 ---
 
