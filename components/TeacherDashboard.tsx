@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Goblin } from "./Goblin";
 
 type Criterion = { id: string; criterion: string; points: number; full?: string; partial?: string; none?: string };
 type Problem = { id: string; position: number; prompt: string; answer_key: string | null; rubric: Criterion[]; max_points: string | number };
@@ -11,6 +12,17 @@ type Submission = {
   feedback: { summary?: string; criteria?: Array<{ id: string; awarded: number; note: string }> } | null;
   attempts: number; error: string | null; grader_mode: string | null;
 };
+
+const AVATAR_COLORS = ["#6c47ff", "#f0603f", "#12a46f", "#e08a00", "#0ea5e9", "#d946ef", "#14968c", "#e5484d"];
+function avatarColor(name: string) {
+  let h = 0;
+  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return AVATAR_COLORS[h % AVATAR_COLORS.length];
+}
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/);
+  return ((parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "")).toUpperCase() || "?";
+}
 type Student = { id: string; display_name: string };
 type Payload = {
   assignment: { id: string; title: string; subject: string; gradeLevel: string; joinCode: string };
@@ -66,11 +78,19 @@ export function TeacherDashboard({ token }: { token: string }) {
   if (err) return <div className="banner err">{err}</div>;
   if (!data) return <p className="muted"><span className="spinner" /> Loading…</p>;
 
+  const subs = data.report.submissions;
+  const graded = subs.filter((x) => x.status === "graded");
+  const needsReview = subs.filter((x) => x.status === "failed").length;
+  const avg = graded.length
+    ? graded.reduce((acc, x) => acc + pct(Number(x.score ?? 0), Number(x.max_score ?? 0)), 0) / graded.length
+    : null;
+
   return (
     <>
-      <div className="spread" style={{ marginBottom: 18 }}>
-        <div>
-          <h1 style={{ marginBottom: 2 }}>{data.assignment.title}</h1>
+      <div className="dash-head">
+        <div className="card" style={{ margin: 0, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <span className="eyebrow">📋 Class report</span>
+          <h1 style={{ margin: "8px 0 4px" }}>{data.assignment.title}</h1>
           <p className="muted" style={{ margin: 0 }}>
             {data.problems.length} problem{data.problems.length === 1 ? "" : "s"} ·{" "}
             {data.report.students.length} student{data.report.students.length === 1 ? "" : "s"} joined
@@ -79,19 +99,38 @@ export function TeacherDashboard({ token }: { token: string }) {
         <ShareCard code={data.assignment.joinCode} />
       </div>
 
+      <div className="stats">
+        <Stat icon="🧑‍🎓" tint="var(--primary-soft)" value={String(data.report.students.length)} label="students joined" />
+        <Stat icon="✅" tint="var(--good-soft)" value={String(graded.length)} label="answers marked" />
+        <Stat
+          icon="📈"
+          tint="var(--sun-soft)"
+          value={avg === null ? "—" : `${Math.round(avg * 100)}%`}
+          label="class average"
+        />
+        <Stat
+          icon={needsReview > 0 ? "👀" : "🎉"}
+          tint={needsReview > 0 ? "var(--bad-soft)" : "var(--surface-2)"}
+          value={String(needsReview)}
+          label="need your review"
+        />
+      </div>
+
       <BookmarkNote />
 
-      <div className="row" style={{ marginBottom: 14 }}>
-        <button className={tab === "report" ? "" : "ghost"} onClick={() => setTab("report")}>
-          Class report
-        </button>
-        <button className={tab === "rubrics" ? "" : "ghost"} onClick={() => setTab("rubrics")}>
-          Rubrics
-        </button>
+      <div className="spread" style={{ marginBottom: 14 }}>
+        <div className="tabs" role="tablist">
+          <button role="tab" aria-selected={tab === "report"} onClick={() => setTab("report")}>
+            Class report
+          </button>
+          <button role="tab" aria-selected={tab === "rubrics"} onClick={() => setTab("rubrics")}>
+            Rubrics
+          </button>
+        </div>
         {(data.queue.queued > 0 || data.queue.grading > 0) && (
           <span className="pill mid">
-            <span className="spinner" style={{ width: 11, height: 11, borderWidth: 2, marginRight: 6 }} />
-            grading {data.queue.queued + data.queue.grading}
+            <span className="spinner" style={{ width: 11, height: 11, borderWidth: 2, marginRight: 2 }} />
+            marking {data.queue.queued + data.queue.grading} now
           </span>
         )}
       </div>
@@ -105,15 +144,29 @@ export function TeacherDashboard({ token }: { token: string }) {
   );
 }
 
+function Stat({ icon, tint, value, label }: { icon: string; tint: string; value: string; label: string }) {
+  return (
+    <div className="card stat">
+      <div className="ico" style={{ background: tint }} aria-hidden>
+        {icon}
+      </div>
+      <div>
+        <b>{value}</b>
+        <span>{label}</span>
+      </div>
+    </div>
+  );
+}
+
 function ShareCard({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="card" style={{ marginBottom: 0, textAlign: "center", minWidth: 220 }}>
-      <label style={{ marginBottom: 7 }}>Class code</label>
+    <div className="card share">
+      <label style={{ marginBottom: 8 }}>Students join with</label>
       <div className="code">{code}</div>
-      <div style={{ marginTop: 10 }}>
+      <div style={{ marginTop: 12 }}>
         <button
-          className="ghost"
+          className={copied ? "" : "ghost"}
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(`${window.location.origin}/s/${code}`);
@@ -124,7 +177,7 @@ function ShareCard({ code }: { code: string }) {
             }
           }}
         >
-          {copied ? "Link copied" : "Copy student link"}
+          {copied ? "✓ Link copied" : "🔗 Copy student link"}
         </button>
       </div>
     </div>
@@ -135,12 +188,13 @@ function BookmarkNote() {
   const [hidden, setHidden] = useState(false);
   if (hidden) return null;
   return (
-    <div className="banner warn" style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
+    <div className="banner info" style={{ justifyContent: "space-between", alignItems: "center" }}>
       <span>
+        <span aria-hidden>🔖 </span>
         <strong>Bookmark this page.</strong> There&rsquo;s no login — this private link is how you get
         back to your class report from any device.
       </span>
-      <button className="ghost" style={{ padding: "2px 10px", fontSize: 13 }} onClick={() => setHidden(true)}>
+      <button className="ghost" style={{ padding: "6px 14px", fontSize: 13 }} onClick={() => setHidden(true)}>
         Got it
       </button>
     </div>
@@ -224,10 +278,11 @@ function Report({
 
   if (students.length === 0) {
     return (
-      <div className="card" style={{ textAlign: "center", padding: 40 }}>
-        <h2>Nobody has joined yet</h2>
+      <div className="card marking">
+        <Goblin mood="wave" size={120} bob />
+        <h2 style={{ marginTop: 6 }}>Nobody has joined yet</h2>
         <p className="muted" style={{ margin: 0 }}>
-          Give out the class code above. Scores land here as students submit.
+          Give out the class code above. Scores land here live as students submit.
         </p>
       </div>
     );
@@ -253,13 +308,20 @@ function Report({
             <tbody>
               {rows.map(({ st, subs, done, earned, possible }) => (
                 <tr key={st.id}>
-                  <td style={{ fontWeight: 600 }}>{st.display_name}</td>
+                  <td>
+                    <span className="who">
+                      <span className="avatar" style={{ background: avatarColor(st.display_name) }} aria-hidden>
+                        {initials(st.display_name)}
+                      </span>
+                      {st.display_name}
+                    </span>
+                  </td>
                   {data.problems.map((p) => (
                     <td key={p.id} className="num">
                       <ScoreCell sub={subs.get(p.id)} onOpen={setOpenId} />
                     </td>
                   ))}
-                  <td className="num" style={{ fontWeight: 650 }}>
+                  <td className="num" style={{ fontWeight: 850 }}>
                     {possible > 0 ? `${earned}/${possible}` : "—"}
                   </td>
                   <td>
@@ -285,38 +347,42 @@ function Report({
       )}
 
       <div className="card">
-        <h2>Where the class struggled</h2>
-        <table>
-          <thead>
-            <tr>
-              <th style={{ width: 44 }}>Q</th>
-              <th>Problem</th>
-              <th className="num">Graded</th>
-              <th className="num">Class average</th>
-            </tr>
-          </thead>
-          <tbody>
-            {perProblem.map(({ p, n, avg }) => (
-              <tr key={p.id}>
-                <td>{p.position}</td>
-                <td style={{ color: "var(--ink-2)" }}>
-                  {p.prompt.length > 110 ? `${p.prompt.slice(0, 110)}…` : p.prompt}
-                </td>
-                <td className="num">{n}</td>
-                <td className="num">
+        <div className="spread" style={{ marginBottom: 14 }}>
+          <h2 style={{ margin: 0 }}>Where the class struggled</h2>
+          <span className="muted">class average per question</span>
+        </div>
+        <div className="bars">
+          {perProblem.map(({ p, n, avg }) => {
+            const tone = avg === null ? "idle" : avg >= 0.8 ? "good" : avg >= 0.5 ? "mid" : "bad";
+            return (
+              <div className="bar-row" key={p.id} title={p.prompt}>
+                <span className="q">Q{p.position}</span>
+                <div style={{ minWidth: 0 }}>
+                  <div className="prompt">{p.prompt}</div>
+                  <div className="track">
+                    <span
+                      style={{
+                        width: `${Math.round((avg ?? 0) * 100)}%`,
+                        background: tone === "idle" ? "var(--surface-3)" : `var(--${tone})`,
+                      }}
+                    />
+                  </div>
+                </div>
+                <span style={{ textAlign: "right" }}>
                   {avg === null ? (
                     <span className="muted">—</span>
                   ) : (
-                    <span className={`pill ${avg >= 0.8 ? "good" : avg >= 0.5 ? "mid" : "bad"}`}>
-                      {Math.round(avg * 100)}%
-                    </span>
+                    <span className={`pill ${tone}`}>{Math.round(avg * 100)}%</span>
                   )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="muted" style={{ marginBottom: 0, marginTop: 12 }}>
+                  <div className="muted" style={{ fontSize: 12 }}>
+                    {n} marked
+                  </div>
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        <p className="muted" style={{ marginBottom: 0, marginTop: 16 }}>
           {totalPoints} points available in total. Tap any score to see the student&rsquo;s work and
           change the mark.
         </p>
@@ -327,7 +393,11 @@ function Report({
 
 type Detail = {
   id: string; status: string; score: string | null; max_score: string | null;
-  feedback: { summary?: string; criteria?: Array<{ id: string; awarded: number; note: string }> } | null;
+  feedback: {
+    summary?: string;
+    criteria?: Array<{ id: string; awarded: number; note: string }>;
+    transcription?: string | null;
+  } | null;
   error: string | null; image_data_url: string | null; work_text: string | null;
   grader_mode: string | null; student_name: string; position: number; prompt: string;
   rubric: Criterion[]; max_points: string | number;
@@ -402,9 +472,12 @@ function SubmissionDetail({
   const failed = d.status === "failed";
 
   return (
-    <div className="card" ref={ref}>
+    <div className="card pop" ref={ref} style={{ borderColor: "var(--primary)", boxShadow: "0 0 0 4px var(--primary-soft), var(--shadow-lg)" }}>
       <div className="spread" style={{ marginBottom: 10 }}>
-        <h2 style={{ margin: 0 }}>
+        <h2 style={{ margin: 0 }} className="who">
+          <span className="avatar" style={{ background: avatarColor(d.student_name) }} aria-hidden>
+            {initials(d.student_name)}
+          </span>
           {d.student_name} · Q{d.position}
         </h2>
         <button className="ghost" onClick={onClose}>
@@ -435,6 +508,15 @@ function SubmissionDetail({
               {d.work_text}
             </p>
           )}
+          {d.feedback?.transcription && d.grader_mode === "real" && (
+            <>
+              <label style={{ marginTop: 14 }}>What the grader read</label>
+              <div className="read-box">{d.feedback.transcription}</div>
+              <p className="muted" style={{ marginTop: 6, marginBottom: 0 }}>
+                If this doesn&rsquo;t match their working, the mark may be off — change it below.
+              </p>
+            </>
+          )}
         </div>
 
         <div>
@@ -457,7 +539,7 @@ function SubmissionDetail({
               );
             })}
 
-          <div style={{ borderTop: "1px solid var(--line)", marginTop: 12, paddingTop: 12 }}>
+          <div style={{ borderTop: "1px solid var(--line)", marginTop: 14, paddingTop: 14, background: "var(--surface-2)", margin: "14px -6px 0", padding: "14px", borderRadius: "var(--radius-sm)" }}>
             <label htmlFor="override">{failed ? "Give it a score" : "Disagree? Change the score"}</label>
             <div className="row">
               <input

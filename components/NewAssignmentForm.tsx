@@ -89,7 +89,12 @@ export function NewAssignmentForm() {
       {rows.map((r, i) => (
         <div className="card stack" key={i}>
           <div className="spread">
-            <h3 style={{ margin: 0 }}>Problem {i + 1}</h3>
+            <h3 style={{ margin: 0, display: "flex", alignItems: "center", gap: 10 }}>
+              <span className="step" style={{ padding: 0, border: "none", background: "none" }}>
+                <span className="n">{i + 1}</span>
+              </span>
+              Problem {i + 1}
+            </h3>
             {rows.length > 1 && (
               <button
                 type="button"
@@ -124,7 +129,7 @@ export function NewAssignmentForm() {
 
       <div className="row" style={{ marginBottom: 20 }}>
         <button type="button" className="ghost" onClick={() => setRows((rs) => [...rs, { prompt: "", answerKey: "" }])}>
-          Add another problem
+          ＋ Add another problem
         </button>
         {rows.length === 1 && !rows[0].prompt && (
           <button type="button" className="ghost" onClick={() => setRows(EXAMPLE)}>
@@ -135,7 +140,7 @@ export function NewAssignmentForm() {
 
       {err && <div className="banner err">{err}</div>}
 
-      <button type="submit" className="big" disabled={busy}>
+      <button type="submit" className="big block" disabled={busy}>
         {busy ? (
           <>
             <span className="spinner" /> Drafting rubrics…

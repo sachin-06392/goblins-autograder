@@ -18,7 +18,6 @@
  * Env: BASE (default http://localhost:3000), DATABASE_URL (to stage the
  * "grader gave up" case), SHOTS (screenshot directory).
  */
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { chromium } from "playwright";
 
@@ -208,9 +207,18 @@ try {
   // ---------------- a submission the grader gave up on -> "needs review" -> teacher marks it
   // Staged directly in the database: making a real grade fail three times on
   // demand would mean reconfiguring the server mid-test.
-  execFileSync("psql", [DB, "-qc",
-    `UPDATE submissions SET status='failed', score=NULL, feedback=NULL, attempts=3, error='gateway 503: upstream unavailable'
-      WHERE student_id IN (SELECT id FROM students WHERE display_name='Jordan T' AND assignment_id IN (SELECT id FROM assignments WHERE join_code='${code}'))`]);
+  {
+    // node-postgres rather than the psql binary, so this runs on machines without Postgres installed
+    const { default: pg } = await import("pg");
+    const db = new pg.Client({ connectionString: DB });
+    await db.connect();
+    await db.query(
+      `UPDATE submissions SET status='failed', score=NULL, feedback=NULL, attempts=3, error='gateway 503: upstream unavailable'
+        WHERE student_id IN (SELECT id FROM students WHERE display_name='Jordan T' AND assignment_id IN (SELECT id FROM assignments WHERE join_code=$1))`,
+      [code],
+    );
+    await db.end();
+  }
   await t2.reload();
   const jordanRow = t2.locator("tbody tr", { hasText: "Jordan T" }).first();
   await jordanRow.locator("button.pill-btn", { hasText: "needs review" }).click();
