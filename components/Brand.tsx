@@ -1,11 +1,14 @@
+import { GoblinMark } from "./Goblin";
+
 export function Brand({ right }: { right?: React.ReactNode }) {
   return (
     <header className="site">
-      <a href="/" className="brand" style={{ textDecoration: "none", color: "inherit" }}>
-        <span className="dot" aria-hidden>
-          G
+      <a href="/" className="brand">
+        <GoblinMark />
+        <span>
+          Goblins
+          <small>Auto-Grader</small>
         </span>
-        <span>Goblins Auto-Grader</span>
       </a>
       {right}
     </header>
@@ -26,8 +29,11 @@ export function ModeBanner() {
   if (mode === "real") return null;
   return (
     <div className="banner warn">
-      <strong>Mock grader active.</strong> Scores and feedback on this deployment are simulated for
-      load testing — no model is being called. Set <code>GRADER_MODE=real</code> to grade for real.
+      <span aria-hidden>🧪</span>
+      <span>
+        <strong>Mock grader active.</strong> Scores and feedback on this deployment are simulated for
+        load testing — no model is being called. Set <code>GRADER_MODE=real</code> to grade for real.
+      </span>
     </div>
   );
 }

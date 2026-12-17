@@ -33,6 +33,7 @@ the section below this one records each step as it happened. As of now:
 | 2026-12-17 | accuracy harness | 240 synthetic answers, 2,163 real grading calls across 6 models and 3 versions of the instructions, $3.78. Found two models awarding marks to blank boards, and the production model to be the most expensive and too harsh on human error. Production moved to `google/gemini-3.5-flash-lite` with read-first instructions: 84% → 95–97% within range on held-out answers. Full results in [`ACCURACY.md`](ACCURACY.md) |
 | 2026-12-17 | `npm run calibrate` with the new model | 20/20 ok, p50 1.31s, p90 1.63s, max 1.76s; the sample answer scored 10/10 every time. `db/latency-profile.json` replaced |
 | 2026-12-17 | `npm test`, `npm run build` after the grader change | 38/38 passing against Neon (one test added), build clean |
+| 2026-12-17 | redesign (themes, mascot, score reveal, teacher stats) | typecheck clean, 20/20 unit tests, build clean. `npm run test:e2e` passed against the local dev server (mock mode, Neon): every step, no console errors, no failed requests. The e2e now stages its "needs review" row with node-postgres instead of the `psql` binary, which this machine does not have. Every page was screenshotted in all three themes at 1280px, in dark mode, and at 390px (phone) with no console errors |
 
 Everything below was run for real, but on a *harness*: the app's actual route
 handlers, queue, graders, and React components, executed under a plain Node HTTP
@@ -104,6 +105,9 @@ unexpected failed request. Covered:
   score; an out-of-range override is refused
 - a submission the grader gave up on shows "needs review" and can be marked by hand
 - a bad class code and a bad teacher link show a friendly message
+
+Not covered by the e2e: the visual theme switch (`?theme=`) and the animations
+(score count-up, confetti), which were checked by eye from screenshots only.
 
 ## Load tests
 

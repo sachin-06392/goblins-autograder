@@ -19,7 +19,7 @@ export function JoinForm() {
   return (
     <form onSubmit={go} className="stack" style={{ marginTop: 8 }}>
       <div>
-        <label htmlFor="join-code">Class code</label>
+        <label htmlFor="join-code" className="visually-hidden">Class code</label>
         <input
           id="join-code"
           type="text"
@@ -28,16 +28,16 @@ export function JoinForm() {
             setCode(e.target.value.toUpperCase());
             setErr(null);
           }}
-          placeholder="e.g. H4KQRT"
+          placeholder="H4KQRT"
           autoCapitalize="characters"
           autoCorrect="off"
           spellCheck={false}
           maxLength={10}
-          style={{ fontFamily: "var(--mono)", letterSpacing: "0.14em", fontSize: 19 }}
+          style={{ fontFamily: "var(--mono)", letterSpacing: "0.22em", fontSize: 22, fontWeight: 800, textAlign: "center", padding: "14px" }}
         />
       </div>
       {err && <p className="muted" style={{ color: "var(--bad)", margin: 0 }}>{err}</p>}
-      <button type="submit" className="big">
+      <button type="submit" className="big block sun">
         Start
       </button>
     </form>

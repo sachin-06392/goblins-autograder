@@ -23,8 +23,20 @@ Two parts, matching the brief:
 | --- | --- |
 | ![Student whiteboard](docs/screenshots/3-student-whiteboard.png) | ![Score breakdown](docs/screenshots/4-student-score.png) |
 | ![Teacher report](docs/screenshots/5-teacher-report.png) | ![Teacher reviewing a student's work](docs/screenshots/6-teacher-review.png) |
+| ![Home](docs/screenshots/1-home.png) | ![Student finished](docs/screenshots/8-student-done.png) |
 
 *(Screens captured in mock-grader mode — hence the banner and the placeholder feedback text.)*
+
+**Look and feel.** The UI is built for kids first: a goblin mascot that waves, thinks while it marks,
+and cheers; a score ring that counts up; stars, and confetti at 80%+; per-criterion meters; and a
+graph-paper whiteboard with big touch targets. It follows the device's light/dark setting and respects
+reduced-motion. Three colour themes ship; **spark** (violet + sunshine) is the default. Add
+`?theme=midnight` (dark, teal/violet) or `?theme=notebook` (warm paper, coral) to any URL to try the
+others — the choice sticks in that browser; `?theme=default` resets it. All themes are tokens in
+`app/globals.css`; see `lib/theme.ts`.
+
+When the real grader marks an answer, the teacher's detail view also shows **what the grader read**
+from the whiteboard, so a misread is easy to spot and override.
 
 ---
 
