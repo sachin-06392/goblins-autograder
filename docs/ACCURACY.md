@@ -261,6 +261,8 @@ reached 100% in one run and 88% in the next.
 | 13 | **100%** | **100%** | The question becomes what applying a correction means: *would this teacher give this answer the same mark?* Yes only for the same strengths and the same kind of mistake, however the details differ; the example is shown again. One correction: 100%. Wrong-operation rule: 88%. |
 | 14 | 96% / 100% | 99% / 100% | "More or fewer steps" is a detail that may differ (the wrong-operation miss). Three rules then slipped twice, once each way, and the matcher contradicted itself. |
 | 15 | **100%** | **99%** | **Shipped.** Three independent matches, decided by majority: a correction applies only if at least two choose it. The one miss left is the base grader's own (a lone "255" given 5 with no correction involved). |
+| 16 | — | — | Not shipped. After deploying 15, the live end-to-end check failed: with one correction (17 copied as 71), all three matchers declined 26 copied as 62 ("not a mere digit reversal"). Saying outright that the form of a slip never matters: followed 1 time in 4, one correction 88% on dev. |
+| 17 | 92% / 100% | 96% / 97% | Not shipped. Compare the two answers fact by fact (working shown, calculations right, final answer = what the working reached, …). Fixed the live case (4 of 4) and one correction (100%), but matched too much: bare wrong numbers taken for "answer only", slips for copy errors. |
 
 Problems 11–20 were graded once per shipped version: version 4 (93% / 96%),
 version 5 (93% / 96%), version 7 (100% / 98%), version 9 (97% / 100%). Version 15
@@ -278,7 +280,10 @@ correction; the calls run side by side, so it is no slower.
   that contradicts its number; the adjusted criterion's note is replaced.
 - It can mis-match, though it no longer disturbs answers it does not match (the
   grade never sees the corrections). Two wrong-operation answers in ten still
-  slip past a rule about wrong operations. A teacher
+  slip past a rule about wrong operations, and one live case is known to fail:
+  a single correction on "17 copied as 71" is not applied to "26 copied as 62"
+  (versions 16 and 17 above tried and did not ship). The cost of a miss is the
+  grade the answer would have had anyway, which the teacher can change. A teacher
   sees which correction every grade followed (🍎, with the grader's reasoning)
   and can switch any correction off.
 - Re-marking re-grades only answers marked before the latest correction: an
@@ -337,9 +342,9 @@ which also took in problems 21–30 by mistake (see "Raising it to 99%"). Runs m
 (Rows with fewer grades than items had calls fail three times; they are left out
 rather than counted as zero. The Haiku test row is two runs of the same 120.)
 
-**Total spent on all of this:** $16.04 of gateway credit across 7,623 calls
+**Total spent on all of this:** $17.53 of gateway credit across 7,653 calls
 (choosing models and instructions, v0–v3 and the fresh set, about $5.80; teacher-style learning
-about $9.25; real-model load tests on production $0.78; calibration and smoke tests $0.21),
+about $10.65; real-model load tests on production $0.78; calibration and smoke tests $0.30),
 tallied per call from the gateway's own cost report in
 [`results/ledger.json`](../scripts/accuracy/results/ledger.json).
 

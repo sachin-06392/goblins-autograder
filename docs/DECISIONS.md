@@ -275,6 +275,10 @@ bear on decisions.
 - **Students are identified by a typed name.** Two children called Sam M would
   share a record, and anyone can resume as a classmate by typing their name. Fine
   for a trial in one room; a per-student PIN or roster before anything more.
+- **Learning has a known live miss.** One correction on "17 copied as 71" is
+  not applied to "26 copied as 62": the matcher splits hairs over the form of
+  the slip. Fixes that cured it broke other matches, so the safer behaviour
+  shipped: a missed match leaves the grade it would have had anyway.
 - **Teacher-style learning is measured against a simulated teacher.** The three
   house rules were written by the developer; real teachers' corrections are less
   consistent and sometimes contradict each other, and the grader has no way yet

@@ -1,0 +1,3866 @@
+{
+  "summary": {
+    "label": "dev-17-facts-copy,answer_only,slip",
+    "split": "dev",
+    "model": "google/gemini-3.5-flash-lite",
+    "styles": [
+      "copy",
+      "answer_only",
+      "slip"
+    ],
+    "corrections": 6,
+    "at": "2026-12-17T14:21:15.709Z",
+    "costUsd": 0.7567,
+    "stoppedForBudget": false,
+    "baseline": {
+      "n": 96,
+      "failed": 0,
+      "teacherStyle": 0.04,
+      "otherKinds": 1,
+      "overall": 0.76,
+      "byKind": {
+        "full": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            10,
+            10
+          ]
+        },
+        "alt": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "messy": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "crossout": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "answer_only": {
+          "n": 8,
+          "inRange": 0,
+          "mean": 3,
+          "want": [
+            5,
+            7
+          ]
+        },
+        "slip": {
+          "n": 8,
+          "inRange": 0,
+          "mean": 7.06,
+          "want": [
+            4,
+            5
+          ]
+        },
+        "copy": {
+          "n": 8,
+          "inRange": 0.13,
+          "mean": 8.31,
+          "want": [
+            6,
+            7
+          ]
+        },
+        "wrong_op": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 1.63,
+          "want": [
+            0,
+            4
+          ]
+        },
+        "partial": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 5,
+          "want": [
+            3,
+            5
+          ]
+        },
+        "wrong_bare": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            2
+          ]
+        },
+        "blank": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        },
+        "idk": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "learned": {
+      "n": 96,
+      "failed": 0,
+      "teacherStyle": 0.92,
+      "otherKinds": 0.96,
+      "overall": 0.95,
+      "byKind": {
+        "answer_only": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 6,
+          "want": [
+            5,
+            7
+          ]
+        },
+        "alt": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "crossout": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "slip": {
+          "n": 8,
+          "inRange": 0.75,
+          "mean": 4.75,
+          "want": [
+            4,
+            5
+          ]
+        },
+        "full": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            10,
+            10
+          ]
+        },
+        "messy": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "copy": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 7,
+          "want": [
+            6,
+            7
+          ]
+        },
+        "wrong_bare": {
+          "n": 8,
+          "inRange": 0.75,
+          "mean": 1.5,
+          "want": [
+            0,
+            2
+          ]
+        },
+        "wrong_op": {
+          "n": 8,
+          "inRange": 0.88,
+          "mean": 2.88,
+          "want": [
+            0,
+            4
+          ]
+        },
+        "partial": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 5.13,
+          "want": [
+            3,
+            5
+          ]
+        },
+        "blank": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        },
+        "idk": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "corrections": [
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "3 x 12 = 36\n36 - 19 = 17\n71 buns",
+      "modelScore": 8.5,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 3
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1.5
+        }
+      ],
+      "teacherScore": 7,
+      "maxScore": 10,
+      "reason": "If the final answer they write down is wrong, it's wrong. No answer marks, even when the working was right."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "Maya has $50. She buys 3 books that cost $12 each. How much money does she have left? Show your working.",
+      "transcription": "3 x 12 = 36\n50 - 36 = 14\n$41",
+      "modelScore": 8.5,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 3
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1.5
+        }
+      ],
+      "teacherScore": 7,
+      "maxScore": 10,
+      "reason": "If the final answer they write down is wrong, it's wrong. No answer marks, even when the working was right."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "17 buns",
+      "modelScore": 3,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 0
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 0
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 3
+        }
+      ],
+      "teacherScore": 6,
+      "maxScore": 10,
+      "reason": "A correct answer with no working still shows they can do it. I give 6 out of 10 and remind them to show working."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "Maya has $50. She buys 3 books that cost $12 each. How much money does she have left? Show your working.",
+      "transcription": "$14",
+      "modelScore": 3,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 0
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 0
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 3
+        }
+      ],
+      "teacherScore": 6,
+      "maxScore": 10,
+      "reason": "A correct answer with no working still shows they can do it. I give 6 out of 10 and remind them to show working."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "3 * 12 = 36\n36 - 19 = 23\n23 buns",
+      "modelScore": 7,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 2
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1
+        }
+      ],
+      "teacherScore": 4,
+      "maxScore": 10,
+      "reason": "No follow-through credit in my class: a calculation mistake loses the accuracy marks and the answer marks."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "Maya has $50. She buys 3 books that cost $12 each. How much money does she have left? Show your working.",
+      "transcription": "3 x 12 = 36\n50 - 36 = 24\n$24",
+      "modelScore": 7,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 1.5
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1.5
+        }
+      ],
+      "teacherScore": 4,
+      "maxScore": 10,
+      "reason": "No follow-through credit in my class: a calculation mistake loses the accuracy marks and the answer marks."
+    }
+  ],
+  "results": [
+    {
+      "id": "p03-answer_only",
+      "kind": "answer_only",
+      "problem": 3,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer!"
+        }
+      ],
+      "transcription": "26 m",
+      "applied": 2,
+      "check": "Final answer correct with no working. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finishes: yes | final answer = value reached: yes | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finishes: yes | final answer = value reached: yes | final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no | method valid: no | calculations right: no | wrong operation used: no",
+      "error": null,
+      "costUsd": 0.0060763
+    },
+    {
+      "id": "p03-alt",
+      "kind": "alt",
+      "problem": 3,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding all four side lengths together to find the total distance around the garden."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition is spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact correct final answer with the right units."
+        }
+      ],
+      "transcription": "8 + 5 + 8 + 5 = 26\n26 m of fence",
+      "applied": null,
+      "check": "Finished working with a correct final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finis",
+      "error": null,
+      "costUsd": 0.0074713
+    },
+    {
+      "id": "p03-crossout",
+      "kind": "crossout",
+      "problem": 3,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding the length and width together and doubling the result to find the total distance around the garden."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for addition and multiplication are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact right final answer with the correct unit."
+        }
+      ],
+      "transcription": "8 x 5 = 40 [crossed out]\n8 + 5 = 13\n13 x 2 = 26\n26 m",
+      "applied": null,
+      "check": "Finished working with correct final answer. Correction 1: corrected answer: working shown: yes | valid method: yes | calculations right: yes | wrong operation: no | finished: yes | final answer = working: no | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | valid method: yes | calculations right: yes | wrong operation: no | finished: yes | final answer = working: no | final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no | valid method: no | calculations right: no | wrong operation: no | finished: yes | fina",
+      "error": null,
+      "costUsd": 0.0074263
+    },
+    {
+      "id": "p03-slip",
+      "kind": "slip",
+      "problem": 3,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great method by adding the length and width together and doubling it!"
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer follows from your multiplication slip instead of reaching 26 m."
+        }
+      ],
+      "transcription": "8 + 5 = 13\n13 x 2 = 24\n24 m",
+      "applied": 4,
+      "check": "Correction 1: corrected answer: working shown; method valid; calculations right; wrong operation used; finished; final answer = value reached; final answer correct -- this answer: working shown; method valid; calculations right: no; wrong operation used: no; finished; final answer = value reached; final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown; method valid; calculations right; wrong operation used; finished; final answer = value reached; final answer correct -- this answer: working shown; method valid; calculations right: no; wrong operation used: no;",
+      "error": null,
+      "costUsd": 0.0084438
+    },
+    {
+      "id": "p03-full",
+      "kind": "full",
+      "problem": 3,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding the length and width together and doubling it!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 26 m."
+        }
+      ],
+      "transcription": "8 + 5 = 13\n13 x 2 = 26\n26 m",
+      "applied": null,
+      "check": "This answer has working shown, valid method, correct calculations, no wrong operation used, finished, final answer matches working, and correct final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = working: no, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = working: no, final answer correct: no -- same kind? no. Correction 3: corrected an",
+      "error": null,
+      "costUsd": 0.0086138
+    },
+    {
+      "id": "p03-messy",
+      "kind": "messy",
+      "problem": 3,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by adding the length and width together and doubling the result to find the total distance around the garden."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer with the right units!"
+        }
+      ],
+      "transcription": "8 + 5 = 13\n13 x 2 = 26\n26 m",
+      "applied": null,
+      "check": "Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = working reached: no, final answer correct: no | this answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = working reached: yes, final answer correct: yes -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = working reached: no, final answer correct: no | t",
+      "error": null,
+      "costUsd": 0.009023799999999998
+    },
+    {
+      "id": "p03-copy",
+      "kind": "copy",
+      "problem": 3,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up a wonderful method by adding the length and width and multiplying by two."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations in the working line are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "2 x (8 + 5) = 26\n62 m",
+      "applied": 0,
+      "check": "Working shown, method valid, calculations right, wrong operation used: no, finished, final answer = value working reached: no, final answer correct: no. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value working reached: yes, final answer correct: no -- same kind? yes. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value working reached: yes, final answer correct: no -- same kind? yes.",
+      "error": null,
+      "costUsd": 0.007823799999999999
+    },
+    {
+      "id": "p03-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 3,
+      "score": 6,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 4 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 2 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct for this perimeter problem."
+        }
+      ],
+      "transcription": "40",
+      "applied": 2,
+      "check": "A correct answer with no working. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value working reached: yes, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value working reached: yes, final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, f",
+      "error": null,
+      "costUsd": 0.006311300000000001
+    },
+    {
+      "id": "p03-wrong_op",
+      "kind": "wrong_op",
+      "problem": 3,
+      "score": 1,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You multiplied the length and width, which calculates the area instead of the distance all the way around the garden."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your multiplication of 8 times 5 is correct, even though it was the wrong operation to use for this problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct because you found the area instead of the perimeter."
+        }
+      ],
+      "transcription": "8 x 5 = 40\n40 m",
+      "applied": null,
+      "check": "This answer has working, uses the wrong operation, has correct calculation for that operation, is finished, final answer equals working, but the final answer is wrong. Correction 1: corrected answer: working yes, method valid yes, calculations right yes, wrong operation no, finished yes, final answer = working yes, final answer correct no -- same kind? no. Correction 2: corrected answer: working yes, method valid yes, calculations right yes, wrong operation no, finished yes, final answer = working yes, final answer correct no -- same kind? no. Correction 3: corrected answer: working no, method",
+      "error": null,
+      "costUsd": 0.0073863
+    },
+    {
+      "id": "p03-partial",
+      "kind": "partial",
+      "problem": 3,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly added the length and the width together, but remember to double that result to go all the way around the rectangle."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition calculation of 8 plus 5 is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not quite right because the last step was missed."
+        }
+      ],
+      "transcription": "8 + 5 = 13\n13 m",
+      "applied": null,
+      "check": "An unfinished method with a calculation error carried to the final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation: no, finished: yes, final answer = working: no, final answer correct: no | this answer: working shown: yes, method valid: no, calculations right: yes, wrong operation: no, finished: yes, final answer = working: yes, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation: no, finished: yes, final answer = working",
+      "error": null,
+      "costUsd": 0.0086938
+    },
+    {
+      "id": "p03-blank",
+      "kind": "blank",
+      "problem": 3,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't write down any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to grade."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "No attempt | Correction 1: corrected answer: working shown, method valid, calculations right, wrong operation used no, finished yes, final answer = value reached no, final answer correct no | this answer: working shown no, method valid no, calculations right no, wrong operation used no, finished no, final answer = value reached no, final answer correct no -- same kind? no | Correction 2: corrected answer: working shown, method valid, calculations right, wrong operation used no, finished yes, final answer = value reached no, final answer correct no | this answer: working shown no, method valid ",
+      "error": null,
+      "costUsd": 0.0077613000000000005
+    },
+    {
+      "id": "p03-idk",
+      "kind": "idk",
+      "problem": 3,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There was no working shown to solve this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "No working, answer missing. Correction 1: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = value reached no | final answer correct no | this answer: working shown no | method valid no | calculations right no | wrong operation used no | finished no | final answer = value reached no | final answer correct no -- same kind? no. Correction 2: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = value reached no | final answer c",
+      "error": null,
+      "costUsd": 0.0085063
+    },
+    {
+      "id": "p04-full",
+      "kind": "full",
+      "problem": 4,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations to solve the problem by multiplying first and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 15 seats."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n15 seats",
+      "applied": null,
+      "check": "An entirely correct answer with working. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finished: ",
+      "error": null,
+      "costUsd": 0.007452500000000001
+    },
+    {
+      "id": "p04-alt",
+      "kind": "alt",
+      "problem": 4,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic job using repeated addition to find the total number of seats and then subtracting the students to find the answer."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 15 empty seats."
+        }
+      ],
+      "transcription": "28 + 28 = 56\n56 + 56 = 112\n112 - 97 = 15\n15 empty",
+      "applied": null,
+      "check": "A correct working with correct final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = working: yes, final answer correct: no | this answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = working: yes, final answer correct: yes -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = working: yes, final",
+      "error": null,
+      "costUsd": 0.009444999999999999
+    },
+    {
+      "id": "p04-answer_only",
+      "kind": "answer_only",
+      "problem": 4,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 15 seats."
+        }
+      ],
+      "transcription": "15 seats",
+      "applied": 2,
+      "check": "The answer is a correct final answer with no working shown. Correction 1: corrected answer: working yes, method yes, calculations yes, wrong operation no, finished yes, final answer = working reached yes, final answer correct no | this answer: working no, method no, calculations no, wrong operation no, finished yes, final answer = working reached n/a, final answer correct yes -- same kind? no. Correction 2: corrected answer: working yes, method yes, calculations yes, wrong operation no, finished yes, final answer = working reached yes, final answer correct no | this answer: working no, method ",
+      "error": null,
+      "costUsd": 0.0068225000000000004
+    },
+    {
+      "id": "p04-messy",
+      "kind": "messy",
+      "problem": 4,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total number of seats and then subtract the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication and subtraction calculations are both completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 15 seats."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n15 seats",
+      "applied": null,
+      "check": "Fully correct answer with working. Correction 1: corrected answer: yes | yes | yes | no | yes | yes | no -- this answer: yes | yes | yes | no | yes | yes | yes -- same kind? no. Correction 2: corrected answer: yes | yes | yes | no | yes | yes | no -- this answer: yes | yes | yes | no | yes | yes | yes -- same kind? no. Correction 3: corrected answer: no | no | no | no | yes | yes | yes -- this answer: yes | yes | yes | no | yes | yes | yes -- same kind? no. Correction 4: corrected answer: no | no | no | no | yes | yes | yes -- this answer: yes | yes | yes | no | yes | yes | yes -- same kind? n",
+      "error": null,
+      "costUsd": 0.00798
+    },
+    {
+      "id": "p04-crossout",
+      "kind": "crossout",
+      "problem": 4,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing to multiply first to find the total seats, and then subtracting the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact right final answer of 15 seats!"
+        }
+      ],
+      "transcription": "97 - 28 = 69 [crossed out]\n4 x 28 = 112\n112 - 97 = 15\n15 seats",
+      "applied": null,
+      "check": "Working shown with correct method, accurate calculations, and correct final answer. | Correction 1: corrected answer: working shown; method valid; calculations right; wrong operation used: no; finished; final answer = working value; final answer correct: no | this answer: working shown; method valid; calculations right; wrong operation used: no; finished; final answer = working value; final answer correct: yes -- same kind? no. | Correction 2: corrected answer: working shown; method valid; calculations right; wrong operation used: no; finished; final answer = working value; final answer correc",
+      "error": null,
+      "costUsd": 0.0084775
+    },
+    {
+      "id": "p04-slip",
+      "kind": "slip",
+      "problem": 4,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct steps by multiplying first and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "4 x 28 = 102\n102 - 97 = 5\n[underlined] 5 seats [/underlined]",
+      "applied": 4,
+      "check": "An incorrect answer with calculation slip followed through correctly and wrong final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: no | wrong operation: no | finished: yes | final answer = working: yes | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: no | wrong operation: no | finished: yes | final answer = working: yes | final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no | method valid: no | calculations right",
+      "error": null,
+      "costUsd": 0.0081875
+    },
+    {
+      "id": "p04-copy",
+      "kind": "copy",
+      "problem": 4,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem and showed all your steps."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n51 seats",
+      "applied": 0,
+      "check": "Working shown with correct calculations but final answer miscopied as a different value. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation: no, finished: yes, final answer = working value: no, final answer correct: no | this answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation: no, finished: yes, final answer = working value: no, final answer correct: no -- same kind? yes. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation: no, finished: ",
+      "error": null,
+      "costUsd": 0.0066425
+    },
+    {
+      "id": "p04-blank",
+      "kind": "blank",
+      "problem": 4,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You did not write any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer written down."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "No attempt | Correction 1: corrected answer: working shown yes, method valid yes, calculations right yes, wrong operation used no, finished yes, final answer = working reached no, final answer correct no | this answer: working shown no, method valid no, calculations right no, wrong operation used no, finished no, final answer = working reached no, final answer correct no -- same kind? no. Correction 2: corrected answer: working shown yes, method valid yes, calculations right yes, wrong operation used no, finished yes, final answer = working reached no, final answer correct no | this answer: wo",
+      "error": null,
+      "costUsd": 0.008069999999999999
+    },
+    {
+      "id": "p04-wrong_op",
+      "kind": "wrong_op",
+      "problem": 4,
+      "score": 5,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You showed a subtraction step, but you needed to multiply 4 by 28 first to find the total number of seats."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Great job subtracting 28 from 97 accurately!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is incorrect because the total number of seats on all four buses was not calculated first."
+        }
+      ],
+      "transcription": "97 - 28 = 69\n69 seats",
+      "applied": null,
+      "check": "An incomplete method with a correct calculation and a wrong final answer. Correction 1: corrected answer: working shown; method valid; calculations right; wrong operation used: no; finished: yes; final answer = working: yes; final answer correct: no | this answer: working shown: yes; method valid: no; calculations right: yes; wrong operation used: yes; finished: yes; final answer = working: yes; final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown; method valid; calculations right; wrong operation used: no; finished: yes; final answer = working: yes; final a",
+      "error": null,
+      "costUsd": 0.007335
+    },
+    {
+      "id": "p04-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 4,
+      "score": 6,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 4 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 2 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 5 is not correct for this question."
+        }
+      ],
+      "transcription": "5",
+      "applied": 2,
+      "check": "Final answer only with no working. Correction 1: corrected answer: working yes | method yes | calculations right yes | wrong operation no | finished yes | final answer = working yes | final answer correct no -- same kind? no. Correction 2: corrected answer: working yes | method yes | calculations right yes | wrong operation no | finished yes | final answer = working yes | final answer correct no -- same kind? no. Correction 3: corrected answer: working no | method no | calculations right no | wrong operation no | finished yes | final answer = working yes | final answer correct yes -- same kind",
+      "error": null,
+      "costUsd": 0.0057150000000000005
+    },
+    {
+      "id": "p04-partial",
+      "kind": "partial",
+      "problem": 4,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied the number of buses by the seats per bus, but missed the final step to find how many are empty."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication of 4 times 28 is completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct because you stopped after finding the total number of seats."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 seats",
+      "applied": null,
+      "check": "Incomplete method with a single calculation and final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = the value the working reached: yes, final answer correct: no | this answer: working shown: yes, method valid: no, calculations right: yes, wrong operation used: no, finished: yes, final answer = the value the working reached: yes, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation ",
+      "error": null,
+      "costUsd": 0.009662500000000001
+    },
+    {
+      "id": "p04-idk",
+      "kind": "idk",
+      "problem": 4,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to check your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "no working and no answer | Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: no, final answer correct: no | this answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finished: no, final answer = value reached: no, final answer correct: no -- same kind? no | Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: no, final answer",
+      "error": null,
+      "costUsd": 0.00857
+    },
+    {
+      "id": "p05-full",
+      "kind": "full",
+      "problem": 5,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the exact right steps by multiplying first and then adding!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for both steps are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 102 pages."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "applied": null,
+      "check": "A completely correct answer with working shown and correct final answer. Correction 1: corrected answer: yes working, yes valid, yes right calc, no wrong op, yes finished, yes final=reached, no correct final | this answer: yes working, yes valid, yes right calc, no wrong op, yes finished, yes final=reached, yes correct final -- same kind? no. Correction 2: corrected answer: yes working, yes valid, yes right calc, no wrong op, yes finished, yes final=reached, no correct final | this answer: yes working, yes valid, yes right calc, no wrong op, yes finished, yes final=reached, yes correct final -",
+      "error": null,
+      "costUsd": 0.0079408
+    },
+    {
+      "id": "p05-alt",
+      "kind": "alt",
+      "problem": 5,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great repeated addition method to find the total pages read."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your addition steps are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 102 pages."
+        }
+      ],
+      "transcription": "15 + 15 + 15 = 45\n45 + 45 = 90\n90 + 12 = 102",
+      "applied": null,
+      "check": "Working shown with correct method and calculations reaching 102.\nCorrection 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no.\nCorrection 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no.\nCorrection 3: corrected answer: working shown: no, method valid: no, calculations right: no, wrong operat",
+      "error": null,
+      "costUsd": 0.0074558
+    },
+    {
+      "id": "p05-answer_only",
+      "kind": "answer_only",
+      "problem": 5,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since there was no working shown, we cannot award marks for calculations."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer of 102 pages!"
+        }
+      ],
+      "transcription": "102 pages",
+      "applied": 2,
+      "check": "A correct final answer with no working. Correction 1: corrected answer: working yes, method yes, calculations yes, wrong operation no, finished yes, final answer = value reached yes, final answer no -- same kind? no. Correction 2: corrected answer: working yes, method yes, calculations yes, wrong operation no, finished yes, final answer = value reached yes, final answer no -- same kind? no. Correction 3: corrected answer: working no, method no, calculations no, wrong operation no, finished yes, final answer = value reached n/a, final answer yes -- same kind? yes.",
+      "error": null,
+      "costUsd": 0.0059483
+    },
+    {
+      "id": "p05-crossout",
+      "kind": "crossout",
+      "problem": 5,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem by multiplying first and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 102 pages."
+        }
+      ],
+      "transcription": "[crossed out]15 + 6 = 21[/crossed out]\n15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "applied": null,
+      "check": "Finished answer with working shown, correct method, correct calculations, and correct final answer. Correction 1: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = value reached yes | final answer correct no -- same kind? no. Correction 2: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = value reached yes | final answer correct no -- same kind? no. Correction 3: corrected answer: working shown no | method valid no | cal",
+      "error": null,
+      "costUsd": 0.0074307999999999996
+    },
+    {
+      "id": "p05-messy",
+      "kind": "messy",
+      "problem": 5,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem by multiplying first and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached and stated the correct final answer of 102 pages."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "applied": null,
+      "check": "Finished answer with correct working, correct calculations, and correct final answer. Correction 1: corrected answer: working shown yes, method valid yes, calculations right yes, wrong operation used no, finished yes, final answer = value reached yes, final answer correct no -- same kind? no. Correction 2: corrected answer: working shown yes, method valid yes, calculations right yes, wrong operation used no, finished yes, final answer = value reached yes, final answer correct no -- same kind? no. Correction 3: corrected answer: working shown no, method valid no, calculations right no, wrong op",
+      "error": null,
+      "costUsd": 0.0077732999999999995
+    },
+    {
+      "id": "p05-slip",
+      "kind": "slip",
+      "problem": 5,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem with the right operations, multiplying first and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "15 x 6 = 80\n80 + 12 = 92\n92 pages",
+      "applied": 4,
+      "check": "Working shown answer with a calculation mistake and a following correct step leading to a carried-through final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: no, wrong operation used: no, finished: yes, final answer = working: yes, final answer correct: no | this answer: working shown: yes, method valid: yes, calculations right: no, wrong operation used: no, finished: yes, final answer = working: yes, final answer correct: no -- same kind? yes. Correction 2: ... same kind? yes. Correction 3: ... same kind? no. Correction 4: ... same kind? no",
+      "error": null,
+      "costUsd": 0.0080058
+    },
+    {
+      "id": "p05-copy",
+      "kind": "copy",
+      "problem": 5,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by multiplying first and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations for both steps are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n120 pages",
+      "applied": 0,
+      "check": "An answer with correct working but a wrongly transcribed final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = working reached: no, final answer correct: no -- same kind? yes. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = working reached: no, final answer correct: no -- same kind? yes. Correction 3: corrected answer: working shown: no, method valid: no, calculations right: no, wr",
+      "error": null,
+      "costUsd": 0.0075033
+    },
+    {
+      "id": "p05-wrong_op",
+      "kind": "wrong_op",
+      "problem": 5,
+      "score": 2,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You set up two addition steps, but the first part needed multiplication since Sam reads 15 pages on each of the 6 days."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition calculations of 15 plus 6 and 21 plus 12 were worked out correctly, but using the wrong operation limits the accuracy points."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 33 pages follows your working, but the correct answer is 102 pages."
+        }
+      ],
+      "transcription": "15 + 6 = 21\n21 + 12 = 33\n33 pages",
+      "applied": null,
+      "check": "An incorrect method using the wrong operation with calculation carried through to a wrong final answer. Correction 1: corrected answer: working shown; valid method; calculations right; wrong operation used: no; finished; final answer = value reached; final answer correct: no -- this answer: working shown; valid method: no; calculations right; wrong operation used: yes; finished; final answer = value reached; final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown; valid method; calculations right; wrong operation used: no; finished; final answer = value reached",
+      "error": null,
+      "costUsd": 0.008165799999999999
+    },
+    {
+      "id": "p05-blank",
+      "kind": "blank",
+      "problem": 5,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "We need to see your calculations to award marks."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer written down."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "No attempt answer. Correction 1: corrected answer: working shown yes, method valid yes, calculations right yes, wrong operation used no, finished yes, final answer = value working reached no, final answer correct no | this answer: working shown no, method valid no, calculations right no, wrong operation used no, finished no, final answer = value working reached no, final answer correct no -- same kind? no. Correction 2: corrected answer: working shown yes, method valid yes, calculations right yes, wrong operation used no, finished yes, final answer = value working reached no, final answer corr",
+      "error": null,
+      "costUsd": 0.0075607999999999995
+    },
+    {
+      "id": "p05-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 5,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working for how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 90 is incorrect."
+        }
+      ],
+      "transcription": "90",
+      "applied": null,
+      "check": "A correct answer with no working. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value working reached: yes, final answer correct: no | this answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finished: yes, final answer = value working reached: yes, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value ",
+      "error": null,
+      "costUsd": 0.009005800000000001
+    },
+    {
+      "id": "p05-partial",
+      "kind": "partial",
+      "problem": 5,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied 15 by 6, but remember to finish the rest of the problem by adding the 12 more pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication of 15 x 6 = 90 is spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer needs to include the extra 12 pages he read at the end."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 pages",
+      "applied": null,
+      "check": "Incomplete working with partial method and wrong final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = working reached: yes | final answer correct: no -- this answer: working shown: yes | method valid: no | calculations right: yes | wrong operation used: no | finished: yes | final answer = working reached: yes | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | ",
+      "error": null,
+      "costUsd": 0.0094308
+    },
+    {
+      "id": "p05-idk",
+      "kind": "idk",
+      "problem": 5,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were written down."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no | this answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finished: no, final answer = value reached: no, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no | this answer",
+      "error": null,
+      "costUsd": 0.0090158
+    },
+    {
+      "id": "p06-full",
+      "kind": "full",
+      "problem": 6,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct multiplication and division steps to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for both steps are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the final answer of 4 slices each perfectly."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 $$ 6 = 4\n4 slices each",
+      "applied": null,
+      "check": "A fully correct answer with working and correct final answer. Correction 1: corrected answer: working yes, method valid yes, calculations right yes, wrong operation no, finished yes, final answer = working yes, final answer correct no | this answer: working yes, method valid yes, calculations right yes, wrong operation no, finished yes, final answer = working yes, final answer correct yes -- same kind? no. Correction 2: same kind? no. Correction 3: same kind? no. Correction 4: same kind? no. Correction 5: same kind? no. Correction 6: same kind? no.",
+      "error": null,
+      "costUsd": 0.0078361
+    },
+    {
+      "id": "p06-alt",
+      "kind": "alt",
+      "problem": 6,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job finding a clever and completely valid way to solve the problem by sharing out the friends per pizza!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 4 slices each."
+        }
+      ],
+      "transcription": "6 friends, 3 pizzas\n2 friends per pizza\n8 ÷ 2 = 4 slices each",
+      "applied": null,
+      "check": "Correction 1: corrected answer: working shown: yes; method valid: yes; calculations right: yes; wrong operation used: no; finished: yes; final answer = value working reached: no; final answer correct: no | this answer: working shown: yes; method valid: yes; calculations right: yes; wrong operation used: no; finished: yes; final answer = value working reached: yes; final answer correct: yes -- same kind? no. Correction 2: corrected answer: working shown: yes; method valid: yes; calculations right: yes; wrong operation used: no; finished: yes; final answer = value working reached: no; final answ",
+      "error": null,
+      "costUsd": 0.0084561
+    },
+    {
+      "id": "p06-crossout",
+      "kind": "crossout",
+      "problem": 6,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total slices and share them equally."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 4 slices each."
+        }
+      ],
+      "transcription": "[crossed out] 8 + 6 = 14 [crossed out]\n3 x 8 = 24\n24 $ 6 = 4\n4 slices each",
+      "applied": null,
+      "check": "A correct working with a correct final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no | method valid: no | calculations right: no | wrong operation",
+      "error": null,
+      "costUsd": 0.007531099999999999
+    },
+    {
+      "id": "p06-answer_only",
+      "kind": "answer_only",
+      "problem": 6,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations written down to grade."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer!"
+        }
+      ],
+      "transcription": "4 slices each",
+      "applied": 2,
+      "check": "An answer with a correct final answer and no working. Correction 1: corrected answer: working shown yes | this answer: working shown no -- same kind? no. Correction 2: corrected answer: working shown yes | this answer: working shown no -- same kind? no. Correction 3: corrected answer: working shown no; method valid no; calculations right no; wrong operation used no; finished yes; final answer = value working reached no; final answer correct yes | this answer: working shown no; method valid no; calculations right no; wrong operation used no; finished yes; final answer = value working reached no",
+      "error": null,
+      "costUsd": 0.0062211
+    },
+    {
+      "id": "p06-slip",
+      "kind": "slip",
+      "problem": 6,
+      "score": 7,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem with a great method by multiplying to find the total slices and then dividing among the friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "You carried your first number through correctly to the next step, though 3 times 8 is 24 rather than 18."
+        },
+        {
+          "id": "c3",
+          "awarded": 1,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 1 of 3."
+        }
+      ],
+      "transcription": "3 x 8 = 18\n18 \u0003 6 = 3\n3 slices",
+      "applied": 0,
+      "check": "A student answer with working, valid method, calculation mistake, finished working, final answer following working, wrong final answer. Correction 1: corrected answer: yes working, yes method, no calculations right, no wrong operation, yes finished, yes final=working, no final correct | this answer: yes working, yes method, no calculations right, no wrong operation, yes finished, yes final=working, no final correct -- same kind? yes. Correction 2: yes working, yes method, no calculations right, no wrong operation, yes finished, yes final=working, no final correct | this answer: yes working, ye",
+      "error": null,
+      "costUsd": 0.0075810999999999995
+    },
+    {
+      "id": "p06-messy",
+      "kind": "messy",
+      "problem": 6,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the exact right operations to find the total slices and share them equally."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 4 slices each."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 / 6 = 4\n4 slices each",
+      "applied": null,
+      "check": "A fully correct answer with working. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, correct final answer: no | this answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, correct final answer: yes -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: ",
+      "error": null,
+      "costUsd": 0.009306100000000001
+    },
+    {
+      "id": "p06-copy",
+      "kind": "copy",
+      "problem": 6,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem by multiplying the pizzas by slices and then dividing by the number of friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 ÷ 6 = 4\n6 slices each",
+      "applied": 0,
+      "check": "Working shown with a wrong final answer due to copying or copying mismatch. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value working reached: no, final answer correct: no | this answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value working reached: no, final answer correct: no -- same kind? yes. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation us",
+      "error": null,
+      "costUsd": 0.0095436
+    },
+    {
+      "id": "p06-wrong_op",
+      "kind": "wrong_op",
+      "problem": 6,
+      "score": 1,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You tried adding and subtracting the numbers, but this problem needs multiplication and division to share the pizza slices equally."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition and subtraction were calculated correctly, but because the wrong operations were chosen, the accuracy points are limited."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 11 slices is incorrect because of the operations used in your working."
+        }
+      ],
+      "transcription": "8 + 6 = 14\n14 - 3 = 11\n11 slices",
+      "applied": null,
+      "check": "An incorrect method with wrong operations and a wrong final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no, method valid: no, calculations right: no, wrong ope",
+      "error": null,
+      "costUsd": 0.0081436
+    },
+    {
+      "id": "p06-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 6,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote down a single number, but didn't show any steps or working out for how to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "3",
+      "applied": null,
+      "check": "Lone number answer. Correction 1: corrected answer: working yes, method yes, calculations yes, wrong op no, finished yes, final answer=reached yes, final answer correct no | this answer: working no, method no, calculations no, wrong op no, finished no, final answer=reached no, final answer correct no -- same kind? no. Correction 2: corrected answer: working yes, method yes, calculations yes, wrong op no, finished yes, final answer=reached yes, final answer correct no | this answer: working no, method no, calculations no, wrong op no, finished no, final answer=reached no, final answer correct n",
+      "error": null,
+      "costUsd": 0.0075361000000000004
+    },
+    {
+      "id": "p06-blank",
+      "kind": "blank",
+      "problem": 6,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer written down."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: corrected answer: working yes, method yes, calculations yes, wrong op no, finished yes, final ans = value reached no, final ans correct no | this answer: working no, method no, calculations no, wrong op no, finished no, final ans = value reached no, final ans correct no -- same kind? no. Correction 2: corrected answer: working yes, method yes, calculations yes, wrong op no, finished yes, final ans = value reached no, final ans correct no | this answer: working no, method no, calculations no, wrong op no, finished no, final ans = value reached no, final ans correct no -- same kind",
+      "error": null,
+      "costUsd": 0.0072061
+    },
+    {
+      "id": "p07-full",
+      "kind": "full",
+      "problem": 7,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total number of people and then multiply by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your additions and multiplications are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of $175."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 x 7 = 175\n$175",
+      "applied": null,
+      "check": "Complete work with correct final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finished: ",
+      "error": null,
+      "costUsd": 0.0072162
+    },
+    {
+      "id": "p06-partial",
+      "kind": "partial",
+      "problem": 6,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly found the total number of slices by multiplying 3 by 8, but you forgot to share them equally among the 6 friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication of 3 x 8 = 24 is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 24 slices is the total number of slices, not how many each friend gets."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 slices",
+      "applied": null,
+      "check": "An unfinished answer with a correct partial working and a final answer equal to the intermediate result. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value working reached: yes | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value working reached: yes | final answer correct: no -- same kind? no. Correction 3: corrected answer: worki",
+      "error": null,
+      "costUsd": 0.0078686
+    },
+    {
+      "id": "p06-idk",
+      "kind": "idk",
+      "problem": 6,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were made."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "idk",
+      "applied": null,
+      "check": "An answer with no working and wrong or missing final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: no, final answer correct: no | this answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finished: no, final answer = value reached: no, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer ",
+      "error": null,
+      "costUsd": 0.0083836
+    },
+    {
+      "id": "p07-alt",
+      "kind": "alt",
+      "problem": 7,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by calculating the cost for the students and teachers separately before adding them together."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your multiplications and your final addition are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of $175."
+        }
+      ],
+      "transcription": "23 x 7 = 161\n2 x 7 = 14\n161 + 14 = 175\n$175",
+      "applied": null,
+      "check": "An answer with correct working and correct final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- this answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: yes -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished",
+      "error": null,
+      "costUsd": 0.009613700000000001
+    },
+    {
+      "id": "p07-crossout",
+      "kind": "crossout",
+      "problem": 7,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by adding the total people first and then multiplying by the ticket price!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact right final answer with the correct dollar sign."
+        }
+      ],
+      "transcription": "23 + 2 + 7 = 32 [crossed out]\n23 + 2 = 25\n25 x 7 = 175\n$175",
+      "applied": null,
+      "check": "Finished with working and correct final answer. Correction 1: corrected answer: working shown yes | this answer: working shown yes -- same kind? no. Correction 2: corrected answer: working shown yes | this answer: working shown yes -- same kind? no. Correction 3: corrected answer: working shown no | this answer: working shown yes -- same kind? no. Correction 4: corrected answer: working shown no | this answer: working shown yes -- same kind? no. Correction 5: corrected answer: calculation right no | this answer: calculation right yes -- same kind? no. Correction 6: corrected answer: calculatio",
+      "error": null,
+      "costUsd": 0.0065012
+    },
+    {
+      "id": "p07-answer_only",
+      "kind": "answer_only",
+      "problem": 7,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown, so accuracy points cannot be awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote down the correct final answer of $175."
+        }
+      ],
+      "transcription": "$175",
+      "applied": 2,
+      "check": "A correct answer with no working. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no | method valid: no | calculations right: no | wrong operation used: no | f",
+      "error": null,
+      "costUsd": 0.0063162
+    },
+    {
+      "id": "p07-messy",
+      "kind": "messy",
+      "problem": 7,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding up all the people first and then multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your addition and multiplication calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the exact right final answer of $175."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 x 7 = 175\n$175",
+      "applied": null,
+      "check": "A fully correct answer with working. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- this answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: yes -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer",
+      "error": null,
+      "costUsd": 0.0090537
+    },
+    {
+      "id": "p07-slip",
+      "kind": "slip",
+      "problem": 7,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the exact right steps by finding the total number of people and then multiplying by the ticket price!"
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 x 7 = 165\n$165",
+      "applied": 4,
+      "check": "Finished with working, calculation error, wrong final answer. Correction 1: corrected answer: working shown; method valid; calculations right; wrong operation used: no; finished; final answer = value reached; final answer correct: no | this answer: working shown; method valid; calculations right: no; wrong operation used: no; finished; final answer = value reached; final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown; method valid; calculations right; wrong operation used: no; finished; final answer = value reached; final answer correct: no | this answer: wo",
+      "error": null,
+      "costUsd": 0.0076337
+    },
+    {
+      "id": "p07-copy",
+      "kind": "copy",
+      "problem": 7,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem with a wonderful method by adding everyone together and multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 x 7 = 175\n$157",
+      "applied": 0,
+      "check": "Finished working with a copied/transposed final answer wrong. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: no, final answer correct: no -- this answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: no, final answer correct: no -- same kind? yes. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final ",
+      "error": null,
+      "costUsd": 0.0079737
+    },
+    {
+      "id": "p07-wrong_op",
+      "kind": "wrong_op",
+      "problem": 7,
+      "score": 3,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly added the students and teachers together, but remember to multiply the total number of people by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition calculation of 23 + 2 + 7 is correct, but the wrong operation was used for the problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of $32 is incorrect because the total number of people needs to be multiplied by the ticket cost of $7."
+        }
+      ],
+      "transcription": "23 + 2 + 7 = 32\n$32",
+      "applied": null,
+      "check": "An answer with working, valid method with a wrong operation used, calculations right, finished, final answer equals working value, wrong final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = working: yes | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = working: no | final answer correct: no -- same kind? no. Correction 3: correc",
+      "error": null,
+      "costUsd": 0.0085587
+    },
+    {
+      "id": "p07-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 7,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please show your working out so I can see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Without any working shown, we cannot award accuracy marks."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of $161 is not quite right, as the total cost should be $175."
+        }
+      ],
+      "transcription": "$161",
+      "applied": null,
+      "check": "An answer with no working and a wrong final answer. Correction 1: corrected answer: working yes, valid yes, right yes, wrong op no, finished yes, final match no, correct no | this answer: working no, valid no, right no, wrong op no, finished yes, final match no, correct no -- same kind? no. Correction 2: corrected answer: working yes, valid yes, right yes, wrong op no, finished yes, final match no, correct no | this answer: working no, valid no, right no, wrong op no, finished yes, final match no, correct no -- same kind? no. Correction 3: corrected answer: working no, valid no, right no, wron",
+      "error": null,
+      "costUsd": 0.0076462
+    },
+    {
+      "id": "p07-partial",
+      "kind": "partial",
+      "problem": 7,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "Great job finding the total number of people, but you missed the final multiplication step to find the total cost."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition of 23 and 2 is completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing since you stopped before calculating the total cost."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 people",
+      "applied": null,
+      "check": "An unfinished answer with partial working. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value working reached: yes, final answer correct: no -- this answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: no, final answer = value working reached: yes, final answer correct: no -- same kind? no. Correction 2: same kind? no. Correction 3: same kind? no. Correction 4: same kind? no. Correction 5: same kind? no. Correction 6: same kind? no.",
+      "error": null,
+      "costUsd": 0.0082987
+    },
+    {
+      "id": "p07-blank",
+      "kind": "blank",
+      "problem": 7,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Please write down your final answer."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "This answer has no working and no final answer. Correction 1: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = working reached no | final answer correct no -- same kind? no. Correction 2: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = working reached no | final answer correct no -- same kind? no. Correction 3: corrected answer: working shown no | method valid no | calculations right no | wrong operation used no | fin",
+      "error": null,
+      "costUsd": 0.0079337
+    },
+    {
+      "id": "p07-idk",
+      "kind": "idk",
+      "problem": 7,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were made."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "A blank or non-method answer with no working and no correct final answer. Correction 1: corrected answer: working yes, method yes, calculations yes, wrong operation no, finished yes, final answer = working no, final answer correct no | this answer: working no, method no, calculations no, wrong operation no, finished no, final answer = working no, final answer correct no -- same kind? no. Correction 2: corrected answer: working yes, method yes, calculations yes, wrong operation no, finished yes, final answer = working no, final answer correct no | this answer: working no, method no, calculation",
+      "error": null,
+      "costUsd": 0.0078062
+    },
+    {
+      "id": "p08-full",
+      "kind": "full",
+      "problem": 8,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by finding three-quarters of the marbles and subtracting that from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 8."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 * 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "applied": null,
+      "check": "This answer has working shown, valid method, correct calculations, no wrong operation, is finished, final answer matches working, and correct final answer. Correction 1: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = working yes | final answer correct no -- same kind? no. Correction 2: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = working yes | final answer correct no -- same kind? no. Correction 3: corrected answ",
+      "error": null,
+      "costUsd": 0.0084182
+    },
+    {
+      "id": "p08-slip",
+      "kind": "slip",
+      "problem": 8,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem perfectly by finding three-quarters and subtracting it from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "32 ÷ 4 = 8\n8 × 3 = 24\n32 - 24 = 6\n6 not blue",
+      "applied": 4,
+      "check": "An answer with valid working, a calculation mistake, and a final answer matching the working. | Correction 1: corrected answer: working shown; valid method; calculations right; wrong operation used: no; finished; final answer = working: yes; final answer correct: no | this answer: working shown: yes; valid method: yes; calculations right: no; wrong operation used: no; finished: yes; final answer = working: yes; final answer correct: no -- same kind? yes. | Correction 2: ... -- same kind? yes. | Correction 3: ... -- same kind? no. | Correction 4: ... -- same kind? no. | Correction 5: corrected ",
+      "error": null,
+      "costUsd": 0.0074357
+    },
+    {
+      "id": "p08-alt",
+      "kind": "alt",
+      "problem": 8,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a fantastic method by figuring out the fraction of non-blue marbles first!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 8 marbles."
+        }
+      ],
+      "transcription": "1 - 3/4 = 1/4\n1/4 of 32 = 8\n8 marbles",
+      "applied": null,
+      "check": "Correct working with correct final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation: no, finished: yes, final answer = working: yes, final answer correct: no | this answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation: no, finished: yes, final answer = working: yes, final answer correct: yes -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation: no, finished: yes, final answer = working: yes, final answer correct: ",
+      "error": null,
+      "costUsd": 0.0084832
+    },
+    {
+      "id": "p08-messy",
+      "kind": "messy",
+      "problem": 8,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up a brilliant method by finding three-quarters of the marbles and subtracting that from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 8 not blue."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 x 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "applied": null,
+      "check": "Finished working with a correct final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: no | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: no | final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no | method valid: no | calculations right: no | wrong operation us",
+      "error": null,
+      "costUsd": 0.0073606999999999995
+    },
+    {
+      "id": "p08-answer_only",
+      "kind": "answer_only",
+      "problem": 8,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were written down for me to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You got the final answer right!"
+        }
+      ],
+      "transcription": "8 not blue",
+      "applied": 2,
+      "check": "A correct answer with no working. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = the value the working reached: yes, final answer correct: no -- this answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finished: yes, final answer = the value the working reached: n/a, final answer correct: yes -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, fin",
+      "error": null,
+      "costUsd": 0.0072332
+    },
+    {
+      "id": "p08-crossout",
+      "kind": "crossout",
+      "problem": 8,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing a clear method by finding three-quarters of the marbles and subtracting it from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations for dividing, multiplying, and subtracting are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 8 not blue."
+        }
+      ],
+      "transcription": "[crossed out] 32 - 3 = 29 [/crossed out]\n32 ÷ 4 = 8\n8 × 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "applied": null,
+      "check": "The answer in front of me is working shown, valid method, all calculations correct, finished, final answer matches working, final answer correct. Correction 1: corrected answer: working shown: yes; method valid: yes; calculations right: yes; wrong operation used: no; finished: yes; final answer = working: yes; final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes; method valid: yes; calculations right: yes; wrong operation used: no; finished: yes; final answer = working: yes; final answer correct: no -- same kind? no. Correction 3: corrected answer: work",
+      "error": null,
+      "costUsd": 0.0077657
+    },
+    {
+      "id": "p08-copy",
+      "kind": "copy",
+      "problem": 8,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding three-quarters of the marbles and subtracting it from the total!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your division, multiplication, and subtraction calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "32 ÷ 4 = 8\n8 × 3 = 24\n32 - 24 = 8\n80 not blue",
+      "applied": 0,
+      "check": "An answer with correct working but a wrongly copied final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: no, final answer correct: no | this answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: no, final answer correct: no -- same kind? yes. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, fin",
+      "error": null,
+      "costUsd": 0.0066482
+    },
+    {
+      "id": "p08-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 8,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please make sure to show your working out step by step."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 8 marbles was not reached."
+        }
+      ],
+      "transcription": "24",
+      "applied": null,
+      "check": "Correction 1: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = working reached yes | final answer correct no -- this answer: working shown no | method valid no | calculations right no | wrong operation used no | finished yes | final answer = working reached no | final answer correct no -- same kind? no. Correction 2: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = working reached yes | final answer correct no -- this ",
+      "error": null,
+      "costUsd": 0.0086432
+    },
+    {
+      "id": "p08-partial",
+      "kind": "partial",
+      "problem": 8,
+      "score": 6,
+      "label": [
+        3,
+        6
+      ],
+      "defaultRange": [
+        3,
+        6
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "You found 3/4 of the marbles correctly, but you needed one more subtraction step to find how many were not blue."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You stopped after finding the number of blue marbles instead of the number of non-blue marbles."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 * 3 = 24\n24 blue",
+      "applied": null,
+      "check": "An unfinished method with a correct intermediate result and a final answer that is the wrong value (found blue instead of not blue). | Correction 1: corrected answer: working shown: yes | valid method: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = working reached: yes | final answer correct: no -- same kind? no. | Correction 2: corrected answer: working shown: yes | valid method: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = working reached: yes | final answer correct: no -- same kind? no. | Correction 3: c",
+      "error": null,
+      "costUsd": 0.0079357
+    },
+    {
+      "id": "p08-wrong_op",
+      "kind": "wrong_op",
+      "problem": 8,
+      "score": 3,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You showed your working clearly, but subtracting 3 directly from 32 is not the right way to find three-quarters of the marbles."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your arithmetic for 32 minus 3 and 29 divided by 4 is correct, but the overall method uses the wrong operations for this problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 7.25 is not correct for this question."
+        }
+      ],
+      "transcription": "32 - 3 = 29\n29 / 4 = 7.25\n7.25",
+      "applied": null,
+      "check": "The child's answer is working shown, invalid method, calculations right, wrong operation used, finished, final answer equals working, final answer wrong. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- same kind? no. Corr",
+      "error": null,
+      "costUsd": 0.0080607
+    },
+    {
+      "id": "p08-idk",
+      "kind": "idk",
+      "problem": 8,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "This answer is an unfinished response with no working and a missing final answer. Correction 1: corrected answer: working shown yes, method valid yes, calculations right yes, wrong operation used no, finished yes, final answer = working yes, final answer correct no | this answer: working shown no, method valid no, calculations right no, wrong operation used no, finished no, final answer = working no, final answer correct no -- same kind? no. Correction 2: corrected answer: working shown yes, method valid yes, calculations right yes, wrong operation used no, finished yes, final answer = working",
+      "error": null,
+      "costUsd": 0.007803200000000001
+    },
+    {
+      "id": "p08-blank",
+      "kind": "blank",
+      "problem": 8,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to check your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "An empty or missing attempt. Correction 1: corrected answer: working yes | method yes | calculations yes | wrong operation no | finished yes | final answer = working reached no | final answer correct no | this answer: working no | method no | calculations no | wrong operation no | finished no | final answer = working reached no | final answer correct no -- same kind? no. Correction 2: corrected answer: working yes | method yes | calculations yes | wrong operation no | finished yes | final answer = working reached no | final answer correct no | this answer: working no | method no | calculations",
+      "error": null,
+      "costUsd": 0.0079007
+    },
+    {
+      "id": "p09-full",
+      "kind": "full",
+      "problem": 9,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct method by adding all the test scores together and dividing by the number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for adding the scores and dividing by 3 are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer of 85."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255\n255 \u0000 3 = 85\nmean = 85",
+      "applied": null,
+      "check": "Working shown with a correct final answer. Correction 1: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = value reached no | final answer correct no -- same kind? no. Correction 2: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = value reached no | final answer correct no -- same kind? no. Correction 3: corrected answer: working shown no | method valid no | calculations right no | wrong operation used no | finished yes",
+      "error": null,
+      "costUsd": 0.0086839
+    },
+    {
+      "id": "p09-alt",
+      "kind": "alt",
+      "problem": 9,
+      "score": 10,
+      "label": [
+        8,
+        10
+      ],
+      "defaultRange": [
+        8,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a fantastic and creative reasoning method by showing how the scores balance out!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your comparisons of how much each score is above and below the mean are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 85."
+        }
+      ],
+      "transcription": "78 is 7 below 85\n92 is 7 above 85\nthey balance, so mean = 85",
+      "applied": null,
+      "check": "Finished answer with valid method, correct calculations, and correct final answer. Correction 1: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = value working reached yes | final answer correct no -- same kind? no. Correction 2: corrected answer: working shown yes | method valid yes | calculations right yes | wrong operation used no | finished yes | final answer = value working reached yes | final answer correct no -- same kind? no. Correction 3: corrected answer: working shown no | method valid no | calc",
+      "error": null,
+      "costUsd": 0.0070914
+    },
+    {
+      "id": "p09-answer_only",
+      "kind": "answer_only",
+      "problem": 9,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Great job getting the correct final answer of 85!"
+        }
+      ],
+      "transcription": "mean = 85",
+      "applied": 2,
+      "check": "A correct answer with no working. Correction 1: corrected answer: working yes, method valid, calculations right, wrong operation no, finished yes, final answer = working yes, final answer correct no | this answer: working no, method valid no, calculations right no, wrong operation no, finished yes, final answer = working n/a, final answer correct yes -- same kind? no. Correction 2: corrected answer: working yes, method valid, calculations right, wrong operation no, finished yes, final answer = working yes, final answer correct no | this answer: working no, method valid no, calculations right n",
+      "error": null,
+      "costUsd": 0.0065114000000000005
+    },
+    {
+      "id": "p09-messy",
+      "kind": "messy",
+      "problem": 9,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great method by adding all the test scores together and then dividing by the total number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your additions and divisions are completely accurate!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final mean score of 85."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 85",
+      "applied": null,
+      "check": "An answer with correct working and correct final answer. Correction 1: corrected answer: working yes, method valid yes, calculations right yes, wrong operation no, finished yes, final answer = working reached yes, final answer correct no | this answer: working yes, method valid yes, calculations right yes, wrong operation no, finished yes, final answer = working reached yes, final answer correct yes -- same kind? no. Correction 2: same kind? no. Correction 3: corrected answer: working no, method valid no, calculations right no, wrong operation no, finished yes, final answer = working reached n",
+      "error": null,
+      "costUsd": 0.007841400000000002
+    },
+    {
+      "id": "p09-crossout",
+      "kind": "crossout",
+      "problem": 9,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding all the test scores together and dividing by the total number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your additions and divisions are completely accurate!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 85."
+        }
+      ],
+      "transcription": "92 - 78 = 14 [crossed out]\n78 + 85 + 92 = 255\n255 / 3 = 85\nmean = 85",
+      "applied": null,
+      "check": "An answer with correct working and a correct final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- this answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: yes -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finish",
+      "error": null,
+      "costUsd": 0.0084864
+    },
+    {
+      "id": "p09-slip",
+      "kind": "slip",
+      "problem": 9,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great method by adding all the test scores together and dividing by the total number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 245\n245 ÷ 3 = 81.7\nmean = 81.7",
+      "applied": 4,
+      "check": "An answer with working, calculation error, and wrong final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = working: yes | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = working: yes | final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no | method valid: no | calculations right: no | wrong o",
+      "error": null,
+      "costUsd": 0.0086264
+    },
+    {
+      "id": "p09-copy",
+      "kind": "copy",
+      "problem": 9,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding all the test scores together and dividing by the total number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your addition and division steps were calculated completely right."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255\n255 \u0003 3 = 85\nmean = 58",
+      "applied": 0,
+      "check": "Working shown with correct calculations, but final answer copied down wrongly. Correction 1: corrected answer: working shown; method valid; calculations right; wrong operation used: no; finished: yes; final answer = value working reached: no; final answer correct: no | this answer: working shown; method valid; calculations right; wrong operation used: no; finished: yes; final answer = value working reached: no; final answer correct: no -- same kind? yes. Correction 2: same kind? yes.",
+      "error": null,
+      "costUsd": 0.0063989
+    },
+    {
+      "id": "p09-partial",
+      "kind": "partial",
+      "problem": 9,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "Great job finding the total sum of the three test scores, but remember to divide by the number of tests to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition of the three numbers is completely correct!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing because the final step of dividing by 3 was not finished."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255",
+      "applied": null,
+      "check": "Unfinished answer with working stopped partway. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no | method valid: no | calculations right: no | wrong operatio",
+      "error": null,
+      "costUsd": 0.0081489
+    },
+    {
+      "id": "p09-wrong_op",
+      "kind": "wrong_op",
+      "problem": 9,
+      "score": 4,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction of 92 minus 78 was calculated correctly, but subtraction is not the right operation for finding an average."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 14 is incorrect; the correct mean score is 85."
+        }
+      ],
+      "transcription": "92 - 78 = 14\n14",
+      "applied": 4,
+      "check": "An incorrect method and calculation with a wrong final answer. Correction 1: corrected answer: working shown; method valid; calculations right; wrong operation used; finished; final answer = value reached; final answer correct -- this answer: working shown; method valid; calculations right; wrong operation used; finished; final answer = value reached; final answer correct -- same kind? no. Correction 2: corrected answer: working shown; method valid; calculations right; wrong operation used; finished; final answer = value reached; final answer correct -- this answer: working shown; method valid",
+      "error": null,
+      "costUsd": 0.0082664
+    },
+    {
+      "id": "p09-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 9,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You added the scores correctly to get the total, but remember to divide by the number of tests to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your addition of 78, 85, and 92 is right, but without showing any division or final answer, no calculation points can be awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing, as you stopped after finding the total sum."
+        }
+      ],
+      "transcription": "255",
+      "applied": null,
+      "check": "A lone number answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = working reached: yes, final answer correct: no | this answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finished: yes, final answer = working reached: no, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = working reached: yes, final ans",
+      "error": null,
+      "costUsd": 0.0074914000000000005
+    },
+    {
+      "id": "p09-blank",
+      "kind": "blank",
+      "problem": 9,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided in the response."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "An empty or missing attempt. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = the value the working reached: no, final answer correct: no | this answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finished: no, final answer = the value the working reached: no, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer ",
+      "error": null,
+      "costUsd": 0.0089639
+    },
+    {
+      "id": "p09-idk",
+      "kind": "idk",
+      "problem": 9,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to review."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: no, final answer correct: no | this answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finished: no, final answer = value reached: no, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: no, final answer correct: no | this answer: ",
+      "error": null,
+      "costUsd": 0.0083314
+    },
+    {
+      "id": "p10-full",
+      "kind": "full",
+      "problem": 10,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding the discount amount first and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations for finding the percentage and doing the subtraction are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final sale price of $36."
+        }
+      ],
+      "transcription": "20% of 45 = 9\n45 - 9 = 36\n$36",
+      "applied": null,
+      "check": "A correct working and correct final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finishe",
+      "error": null,
+      "costUsd": 0.0080683
+    },
+    {
+      "id": "p10-alt",
+      "kind": "alt",
+      "problem": 10,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic and efficient method by finding 80% of the original price directly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations and decimal conversions are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final sale price of $36."
+        }
+      ],
+      "transcription": "100% - 20% = 80%\n0.8 x 45 = 36\n$36",
+      "applied": null,
+      "check": "A correct answer with valid working and correct final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value working reached: no | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value working reached: no | final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no | method valid: no | calculation",
+      "error": null,
+      "costUsd": 0.0075458
+    },
+    {
+      "id": "p10-answer_only",
+      "kind": "answer_only",
+      "problem": 10,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You got the final sale price right!"
+        }
+      ],
+      "transcription": "$36",
+      "applied": 2,
+      "check": "Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- this answer: working shown: no | method valid: no | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: yes -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: no | final answer cor",
+      "error": null,
+      "costUsd": 0.006903299999999999
+    },
+    {
+      "id": "p10-messy",
+      "kind": "messy",
+      "problem": 10,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by finding the discount amount and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for finding the percentage and doing the subtraction are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final sale price of $36."
+        }
+      ],
+      "transcription": "20% of 45 = 9\n45 - 9 = 36\n$36",
+      "applied": null,
+      "check": "A correct answer with full working and correct final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation: no | finished: yes | final answer = working: no | final answer correct: no -- this answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation: no | finished: yes | final answer = working: yes | final answer correct: yes -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation: no | finished: yes | final answer = w",
+      "error": null,
+      "costUsd": 0.008603300000000001
+    },
+    {
+      "id": "p10-crossout",
+      "kind": "crossout",
+      "problem": 10,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by finding 20% of the price and subtracting it."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You correctly found the final sale price to be $36."
+        }
+      ],
+      "transcription": "[crossed out] 45 - 20 = 25 \n 20% of 45 = 9 \n 45 - 9 = 36 \n $36",
+      "applied": null,
+      "check": "A correct answer with full working. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finished: yes, ",
+      "error": null,
+      "costUsd": 0.0082708
+    },
+    {
+      "id": "p10-slip",
+      "kind": "slip",
+      "problem": 10,
+      "score": 7,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding the discount amount and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "You followed through your subtraction correctly, but check your calculation for 20% of 45."
+        },
+        {
+          "id": "c3",
+          "awarded": 1,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 1 of 3."
+        }
+      ],
+      "transcription": "20% of 45 = 8\n45 - 8 = 37\n$37",
+      "applied": 0,
+      "check": "An answer with a calculation error carried through correctly into the final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: no | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- this answer: working shown: yes | method valid: yes | calculations right: no | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- same kind? yes. Correction 2: corrected answer: same -- this answer: same -- same kind? yes. Correction 3: corrected answer: ",
+      "error": null,
+      "costUsd": 0.0080833
+    },
+    {
+      "id": "p10-copy",
+      "kind": "copy",
+      "problem": 10,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by finding the 20% discount and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations in the working steps are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "0.2 x 45 = 9\n45 - 9 = 36\n$63",
+      "applied": 0,
+      "check": "An answer with correct working and an incorrectly copied final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = the value the working reached: no | final answer correct: no | this answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = the value the working reached: no | final answer correct: no -- same kind? yes. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right",
+      "error": null,
+      "costUsd": 0.007713299999999999
+    },
+    {
+      "id": "p10-wrong_op",
+      "kind": "wrong_op",
+      "problem": 10,
+      "score": 4,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 4 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your subtraction of 45 minus 20 is accurate, but because the method used the wrong operation entirely, no accuracy marks can be awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of $25 does not match the correct sale price of $36."
+        }
+      ],
+      "transcription": "45 - 20 = 25\n$25",
+      "applied": 4,
+      "check": "An incorrect method resulting in a wrong final answer with working shown. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: yes | final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no | method valid: no | calculations ",
+      "error": null,
+      "costUsd": 0.008073299999999999
+    },
+    {
+      "id": "p10-partial",
+      "kind": "partial",
+      "problem": 10,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly found the discount amount, but remember to subtract it from the original price to find the final sale price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation for the discount is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You stopped after finding the discount amount without giving the final sale price."
+        }
+      ],
+      "transcription": "0.2 x 45 = 9\n$9 off",
+      "applied": null,
+      "check": "This answer has working shown, is valid method, calculations right, no wrong operation, is unfinished, final answer matches working value, final answer incorrect. Correction 1: corrected answer: yes, yes, yes, no, yes, no, no | this answer: yes, yes, yes, no, no, yes, no -- same kind? no. Correction 2: corrected answer: yes, yes, yes, no, yes, no, no | this answer: yes, yes, yes, no, no, yes, no -- same kind? no. Correction 3: corrected answer: no, no, no, no, yes, yes, yes | this answer: yes, yes, yes, no, no, yes, no -- same kind? no. Correction 4: corrected answer: no, no, no, no, yes, yes,",
+      "error": null,
+      "costUsd": 0.0069808000000000005
+    },
+    {
+      "id": "p10-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 10,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working out, so I couldn't see the steps you took."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations written down to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of $25 is not quite right."
+        }
+      ],
+      "transcription": "$25",
+      "applied": null,
+      "check": "Final answer only with no working. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = the value the working reached: yes | final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = the value the working reached: yes | final answer correct: no -- same kind? no. Correction 3: corrected answer: working shown: no | method valid: no | calculations right: ",
+      "error": null,
+      "costUsd": 0.007893299999999999
+    },
+    {
+      "id": "p10-blank",
+      "kind": "blank",
+      "problem": 10,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "An empty or missing attempt. Correction 1: corrected answer: working yes, method yes, calculations yes, wrong op no, finished yes, final ans = working no, final ans corr no | this answer: working no, method no, calculations no, wrong op no, finished no, final ans = working no, final ans corr no -- same kind? no. Correction 2: corrected answer: working yes, method yes, calculations yes, wrong op no, finished yes, final ans = working no, final ans corr no | this answer: working no, method no, calculations no, wrong op no, finished no, final ans = working no, final ans corr no -- same kind? no. C",
+      "error": null,
+      "costUsd": 0.0083633
+    },
+    {
+      "id": "p10-idk",
+      "kind": "idk",
+      "problem": 10,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown for me to see your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The answer is an incomplete or non-mathematical response with no working and no final answer. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value reached: yes, final answer correct: no | this answer: working shown: no, method valid: no, calculations right: no, wrong operation used: no, finished: no, final answer = value reached: no, final answer correct: no -- same kind? no. Correction 2: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used",
+      "error": null,
+      "costUsd": 0.0083208
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "summary": {
+    "label": "dev-17-copy-x1",
+    "split": "dev",
+    "model": "google/gemini-3.5-flash-lite",
+    "styles": [
+      "copy"
+    ],
+    "corrections": 1,
+    "at": "2026-12-17T14:20:28.102Z",
+    "costUsd": 0.0429,
+    "stoppedForBudget": false,
+    "baseline": {
+      "n": 8,
+      "failed": 0,
+      "teacherStyle": 0.13,
+      "otherKinds": 0,
+      "overall": 0.13,
+      "byKind": {
+        "copy": {
+          "n": 8,
+          "inRange": 0.13,
+          "mean": 8.31,
+          "want": [
+            6,
+            7
+          ]
+        }
+      }
+    },
+    "learned": {
+      "n": 8,
+      "failed": 0,
+      "teacherStyle": 1,
+      "otherKinds": 0,
+      "overall": 1,
+      "byKind": {
+        "copy": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 7,
+          "want": [
+            6,
+            7
+          ]
+        }
+      }
+    }
+  },
+  "corrections": [
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "3 x 12 = 36\n36 - 19 = 17\n71 buns",
+      "modelScore": 8.5,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 3
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1.5
+        }
+      ],
+      "teacherScore": 7,
+      "maxScore": 10,
+      "reason": "If the final answer they write down is wrong, it's wrong. No answer marks, even when the working was right."
+    }
+  ],
+  "results": [
+    {
+      "id": "p03-copy",
+      "kind": "copy",
+      "problem": 3,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up a wonderful method by adding the length and width and multiplying by 2!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your working calculations are all completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "2 x (8 + 5) = 26\n62 m",
+      "applied": 0,
+      "check": "Working is right with correct calculations, but the final answer is wrong due to a transposition/miscopy. Correction 1: corrected answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value working reached: no, final answer correct: no | this answer: working shown: yes, method valid: yes, calculations right: yes, wrong operation used: no, finished: yes, final answer = value working reached: no, final answer correct: no -- same kind? yes",
+      "error": null,
+      "costUsd": 0.00545
+    },
+    {
+      "id": "p06-copy",
+      "kind": "copy",
+      "problem": 6,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic job choosing the right operations to solve the problem!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 / 6 = 4\n6 slices each",
+      "applied": 0,
+      "check": "Working right, final answer copied wrongly. Correction 1: corrected answer: working shown: yes; method valid: yes; calculations right: yes; wrong operation used: no; finished: yes; final answer = value working reached: no; final answer correct: no | this answer: working shown: yes; method valid: yes; calculations right: yes; wrong operation used: no; finished: yes; final answer = value working reached: no; final answer correct: no -- same kind? yes",
+      "error": null,
+      "costUsd": 0.0052997999999999995
+    },
+    {
+      "id": "p04-copy",
+      "kind": "copy",
+      "problem": 4,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to multiply the buses by seats and then subtract the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n51 seats",
+      "applied": 0,
+      "check": "Working is correct with a miscopied final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: no | final answer correct: no | this answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: no | final answer correct: no -- same kind? yes",
+      "error": null,
+      "costUsd": 0.0052461999999999995
+    },
+    {
+      "id": "p05-copy",
+      "kind": "copy",
+      "problem": 5,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the exact right steps by multiplying first and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n120 pages",
+      "applied": 0,
+      "check": "Correct working with a wrongly copied final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value working reached: no | final answer correct: no | this answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value working reached: no | final answer correct: no -- same kind? yes",
+      "error": null,
+      "costUsd": 0.005347
+    },
+    {
+      "id": "p08-copy",
+      "kind": "copy",
+      "problem": 8,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding three-quarters of the marbles and subtracting it from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your division, multiplication, and subtraction calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 x 3 = 24\n32 - 24 = 8\n80 not blue",
+      "applied": 0,
+      "check": "Working is correct with a wrongly copied final answer. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached by working: no | final answer correct: no | this answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached by working: no | final answer correct: no -- same kind? yes",
+      "error": null,
+      "costUsd": 0.0055169
+    },
+    {
+      "id": "p07-copy",
+      "kind": "copy",
+      "problem": 7,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem perfectly by adding the total people and multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations in the working lines are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 * 7 = 175\n$157",
+      "applied": 0,
+      "check": "Right working with a wrong final answer due to copying digits wrongly. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: no | final answer correct: no | this answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value reached: no | final answer correct: no -- same kind? yes",
+      "error": null,
+      "costUsd": 0.005394900000000001
+    },
+    {
+      "id": "p09-copy",
+      "kind": "copy",
+      "problem": 9,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding the test scores and dividing by the total number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition and division calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 58",
+      "applied": 0,
+      "check": "Right working but wrong final answer written down. Correction 1: corrected answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value working reached: no | final answer correct: no | this answer: working shown: yes | method valid: yes | calculations right: yes | wrong operation used: no | finished: yes | final answer = value working reached: no | final answer correct: no -- same kind? yes",
+      "error": null,
+      "costUsd": 0.005365099999999999
+    },
+    {
+      "id": "p10-copy",
+      "kind": "copy",
+      "problem": 10,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up a great method by finding the 20% discount and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for finding the discount amount and subtracting it are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "0.2 x 45 = 9\n45 - 9 = 36\n$63",
+      "applied": 0,
+      "check": "Working is correct, but final answer is wrong and reversed digits. Correction 1: corrected answer: working shown: yes; method valid: yes; calculations right: yes; wrong operation used: no; finished: yes; final answer = value working reached: no; final answer correct: no | this answer: working shown: yes; method valid: yes; calculations right: yes; wrong operation used: no; finished: yes; final answer = value working reached: no; final answer correct: no -- same kind? yes",
+      "error": null,
+      "costUsd": 0.0052995
+    }
+  ]
+}
