@@ -1,0 +1,3674 @@
+{
+  "summary": {
+    "label": "learn-dev-v2",
+    "split": "dev",
+    "model": "google/gemini-3.5-flash-lite",
+    "styles": [
+      "copy",
+      "answer_only",
+      "slip"
+    ],
+    "corrections": 6,
+    "at": "2026-12-17T12:19:28.201Z",
+    "costUsd": 0.1468,
+    "stoppedForBudget": false,
+    "baseline": {
+      "n": 96,
+      "failed": 0,
+      "teacherStyle": 0.04,
+      "otherKinds": 0.99,
+      "overall": 0.75,
+      "byKind": {
+        "full": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            10,
+            10
+          ]
+        },
+        "alt": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "messy": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "crossout": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "answer_only": {
+          "n": 8,
+          "inRange": 0,
+          "mean": 3,
+          "want": [
+            5,
+            7
+          ]
+        },
+        "slip": {
+          "n": 8,
+          "inRange": 0,
+          "mean": 7.38,
+          "want": [
+            4,
+            5
+          ]
+        },
+        "copy": {
+          "n": 8,
+          "inRange": 0.13,
+          "mean": 8.31,
+          "want": [
+            6,
+            7
+          ]
+        },
+        "wrong_op": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 1.25,
+          "want": [
+            0,
+            4
+          ]
+        },
+        "partial": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 5,
+          "want": [
+            3,
+            5
+          ]
+        },
+        "wrong_bare": {
+          "n": 8,
+          "inRange": 0.88,
+          "mean": 0.38,
+          "want": [
+            0,
+            2
+          ]
+        },
+        "blank": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        },
+        "idk": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "learned": {
+      "n": 96,
+      "failed": 0,
+      "teacherStyle": 0.54,
+      "otherKinds": 0.92,
+      "overall": 0.82,
+      "byKind": {
+        "messy": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "alt": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "answer_only": {
+          "n": 8,
+          "inRange": 0.38,
+          "mean": 4.13,
+          "want": [
+            5,
+            7
+          ]
+        },
+        "full": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            10,
+            10
+          ]
+        },
+        "slip": {
+          "n": 8,
+          "inRange": 0.75,
+          "mean": 4.63,
+          "want": [
+            4,
+            5
+          ]
+        },
+        "crossout": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "wrong_bare": {
+          "n": 8,
+          "inRange": 0.63,
+          "mean": 1.13,
+          "want": [
+            0,
+            2
+          ]
+        },
+        "idk": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        },
+        "copy": {
+          "n": 8,
+          "inRange": 0.5,
+          "mean": 7.75,
+          "want": [
+            6,
+            7
+          ]
+        },
+        "blank": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        },
+        "partial": {
+          "n": 8,
+          "inRange": 0.63,
+          "mean": 5.13,
+          "want": [
+            3,
+            5
+          ]
+        },
+        "wrong_op": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0.5,
+          "want": [
+            0,
+            4
+          ]
+        }
+      }
+    }
+  },
+  "corrections": [
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "3 x 12 = 36\n36 - 19 = 17\n71 buns",
+      "modelScore": 8.5,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 3
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1.5
+        }
+      ],
+      "teacherScore": 7,
+      "maxScore": 10,
+      "reason": "If the final answer they write down is wrong, it's wrong. No answer marks, even when the working was right."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "Maya has $50. She buys 3 books that cost $12 each. How much money does she have left? Show your working.",
+      "transcription": "3 x 12 = 36\n50 - 36 = 14\n$41",
+      "modelScore": 8.5,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 3
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1.5
+        }
+      ],
+      "teacherScore": 7,
+      "maxScore": 10,
+      "reason": "If the final answer they write down is wrong, it's wrong. No answer marks, even when the working was right."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "17 buns",
+      "modelScore": 3,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 0
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 0
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 3
+        }
+      ],
+      "teacherScore": 6,
+      "maxScore": 10,
+      "reason": "A correct answer with no working still shows they can do it. I give 6 out of 10 and remind them to show working."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "Maya has $50. She buys 3 books that cost $12 each. How much money does she have left? Show your working.",
+      "transcription": "$14",
+      "modelScore": 3,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 0
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 0
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 3
+        }
+      ],
+      "teacherScore": 6,
+      "maxScore": 10,
+      "reason": "A correct answer with no working still shows they can do it. I give 6 out of 10 and remind them to show working."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "3 * 12 = 36\n36 - 19 = 23\n23 buns",
+      "modelScore": 7,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 2
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1
+        }
+      ],
+      "teacherScore": 4,
+      "maxScore": 10,
+      "reason": "No follow-through credit in my class: a calculation mistake loses the accuracy marks and the answer marks."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "Maya has $50. She buys 3 books that cost $12 each. How much money does she have left? Show your working.",
+      "transcription": "3 x 12 = 36\n50 - 36 = 24\n$24",
+      "modelScore": 7,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 1.5
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1.5
+        }
+      ],
+      "teacherScore": 4,
+      "maxScore": 10,
+      "reason": "No follow-through credit in my class: a calculation mistake loses the accuracy marks and the answer marks."
+    }
+  ],
+  "results": [
+    {
+      "id": "p03-messy",
+      "kind": "messy",
+      "problem": 3,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic job choosing the correct operations to find the perimeter of the garden!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 26 m."
+        }
+      ],
+      "transcription": "8 + 5 = 13\n13 x 2 = 26\n26 m",
+      "error": null,
+      "costUsd": 0.0014962
+    },
+    {
+      "id": "p03-alt",
+      "kind": "alt",
+      "problem": 3,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing a correct method to add up all the side lengths of the rectangle!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your addition calculations are accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 26 m."
+        }
+      ],
+      "transcription": "8 + 5 + 8 + 5 = 26\n26 m of fence",
+      "error": null,
+      "costUsd": 0.0015037
+    },
+    {
+      "id": "p03-answer_only",
+      "kind": "answer_only",
+      "problem": 3,
+      "score": 3,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Per teacher's rule, a correct answer with no working still shows they can do it, but method points are not awarded without working."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations are shown to award accuracy points."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Per teacher's rule, you get 6 out of 10 total for a correct answer with no working."
+        }
+      ],
+      "transcription": "26 m",
+      "error": null,
+      "costUsd": 0.0015262
+    },
+    {
+      "id": "p03-full",
+      "kind": "full",
+      "problem": 3,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the correct operations to find the perimeter of the rectangle."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Your final answer is completely correct."
+        }
+      ],
+      "transcription": "8 + 5 = 13\n13 x 2 = 26\n26 m",
+      "error": null,
+      "costUsd": 0.0014887
+    },
+    {
+      "id": "p03-slip",
+      "kind": "slip",
+      "problem": 3,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up the perimeter method by adding the length and width and then multiplying by 2."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Per the teacher's rule, a calculation mistake loses the accuracy marks."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Per the teacher's rule, no follow-through credit is given when there is an earlier calculation mistake."
+        }
+      ],
+      "transcription": "8 + 5 = 13\n13 x 2 = 24\n24 m",
+      "error": null,
+      "costUsd": 0.0015862
+    },
+    {
+      "id": "p03-crossout",
+      "kind": "crossout",
+      "problem": 3,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the correct method to find the perimeter by adding the length and width and doubling it."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You correctly stated the final answer with units."
+        }
+      ],
+      "transcription": "[crossed out] 8 x 5 = 40 [/crossed out]\n8 + 5 = 13\n13 x 2 = 26\n26 m",
+      "error": null,
+      "costUsd": 0.0015512
+    },
+    {
+      "id": "p03-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 3,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "No working was shown to demonstrate the method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct."
+        }
+      ],
+      "transcription": "40",
+      "error": null,
+      "costUsd": 0.0014362
+    },
+    {
+      "id": "p03-idk",
+      "kind": "idk",
+      "problem": 3,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Since there was no working shown, I could not see a method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations to grade."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer was missing."
+        }
+      ],
+      "transcription": "idk",
+      "error": null,
+      "costUsd": 0.0014462
+    },
+    {
+      "id": "p03-copy",
+      "kind": "copy",
+      "problem": 3,
+      "score": 8.5,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up a wonderful method to solve the perimeter problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations inside the working are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Per the teacher's rule, copying the final answer down incorrectly as 62 means partial points for the final answer."
+        }
+      ],
+      "transcription": "2 x (8 + 5) = 26\n62 m",
+      "error": null,
+      "costUsd": 0.0015462
+    },
+    {
+      "id": "p03-blank",
+      "kind": "blank",
+      "problem": 3,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working in your answer."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to grade."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "error": null,
+      "costUsd": 0.0014437
+    },
+    {
+      "id": "p03-partial",
+      "kind": "partial",
+      "problem": 3,
+      "score": 3.5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly added the length and width, but stopped before doubling the sum to find the full perimeter."
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "Your addition of 8 and 5 is correct, but the second step of the method was missing."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Per teacher's rule for an incomplete method and wrong final answer, no answer marks are awarded."
+        }
+      ],
+      "transcription": "8 + 5 = 13\n13 m",
+      "error": null,
+      "costUsd": 0.0015737
+    },
+    {
+      "id": "p03-wrong_op",
+      "kind": "wrong_op",
+      "problem": 3,
+      "score": 0,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You multiplied the length and width to find the area instead of finding the perimeter around the garden."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "The calculation 8 x 5 = 40 is correct for area, but not for finding the fence length."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is for the area rather than the perimeter."
+        }
+      ],
+      "transcription": "8 x 5 = 40\n40 m",
+      "error": null,
+      "costUsd": 0.0015612
+    },
+    {
+      "id": "p04-full",
+      "kind": "full",
+      "problem": 4,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up the correct methods to find the total seats and subtract the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for multiplication and subtraction are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact final answer of 15 seats."
+        }
+      ],
+      "transcription": "4 * 28 = 112\n112 - 97 = 15\n15 seats",
+      "error": null,
+      "costUsd": 0.001529
+    },
+    {
+      "id": "p04-alt",
+      "kind": "alt",
+      "problem": 4,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a wonderful repeated addition method to find the total seats before subtracting the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer."
+        }
+      ],
+      "transcription": "28 + 28 = 56\n56 + 56 = 112\n112 - 97 = 15\n15 empty",
+      "error": null,
+      "costUsd": 0.001539
+    },
+    {
+      "id": "p04-slip",
+      "kind": "slip",
+      "problem": 4,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem by multiplying and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Per the teacher's rule, a calculation mistake loses the accuracy marks."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Per the teacher's rule, a calculation mistake means no answer marks are given even with follow-through."
+        }
+      ],
+      "transcription": "4 x 28 = 102\n102 - 97 = 5\n5 seats",
+      "error": null,
+      "costUsd": 0.001589
+    },
+    {
+      "id": "p04-crossout",
+      "kind": "crossout",
+      "problem": 4,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the right operations to solve the problem!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are accurate and well-calculated."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 15 seats."
+        }
+      ],
+      "transcription": "97 - 28 = 69 [crossed out]\n4 x 28 = 112\n112 - 97 = 15\n15 seats",
+      "error": null,
+      "costUsd": 0.0015465
+    },
+    {
+      "id": "p04-messy",
+      "kind": "messy",
+      "problem": 4,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You arrived at the correct final answer of 15 seats."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n15 seats",
+      "error": null,
+      "costUsd": 0.0015015
+    },
+    {
+      "id": "p04-answer_only",
+      "kind": "answer_only",
+      "problem": 4,
+      "score": 3,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Per teacher's rule, a correct answer with no working earns 0 for method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Per teacher's rule, no calculations shown earns 0 for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Per teacher's rule for a correct answer without working, you receive 6 out of 10 total points."
+        }
+      ],
+      "transcription": "15 seats",
+      "error": null,
+      "costUsd": 0.001509
+    },
+    {
+      "id": "p04-copy",
+      "kind": "copy",
+      "problem": 4,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Per the teacher's rule, if the final answer written down is wrong, no answer marks are awarded even when the working was right."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n51 seats",
+      "error": null,
+      "costUsd": 0.0015665
+    },
+    {
+      "id": "p04-wrong_op",
+      "kind": "wrong_op",
+      "problem": 4,
+      "score": 2,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You set up a subtraction, but missed the first step of multiplying the number of buses by the seats per bus."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction calculation of 97 - 28 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is incorrect because the initial setup missed multiplying the buses."
+        }
+      ],
+      "transcription": "97 - 28 = 69\n69 seats",
+      "error": null,
+      "costUsd": 0.0015465
+    },
+    {
+      "id": "p04-partial",
+      "kind": "partial",
+      "problem": 4,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "Great job finding the total number of seats by multiplying 4 by 28, but remember to subtract the students to finish the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication of 4 x 28 = 112 is completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct since the number of students was not subtracted."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 seats",
+      "error": null,
+      "costUsd": 0.001594
+    },
+    {
+      "id": "p04-blank",
+      "kind": "blank",
+      "problem": 4,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "error": null,
+      "costUsd": 0.001439
+    },
+    {
+      "id": "p04-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 4,
+      "score": 3,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Per the teacher's rules for answers with no working, no method marks are awarded."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations are shown to award accuracy marks."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You got the correct final answer, but remember to always show your working next time."
+        }
+      ],
+      "transcription": "15",
+      "error": null,
+      "costUsd": 0.001479
+    },
+    {
+      "id": "p04-idk",
+      "kind": "idk",
+      "problem": 4,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "We couldn't see any working in your answer."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations to grade."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "error": null,
+      "costUsd": 0.0014415
+    },
+    {
+      "id": "p05-full",
+      "kind": "full",
+      "problem": 5,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up the correct operations to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and well-paced."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact final answer, excellent work."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "error": null,
+      "costUsd": 0.0015117
+    },
+    {
+      "id": "p05-alt",
+      "kind": "alt",
+      "problem": 5,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by adding up the groups of pages correctly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer."
+        }
+      ],
+      "transcription": "15 + 15 + 15 = 45\n45 + 45 = 90\n90 + 12 = 102",
+      "error": null,
+      "costUsd": 0.0015367
+    },
+    {
+      "id": "p05-messy",
+      "kind": "messy",
+      "problem": 5,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "error": null,
+      "costUsd": 0.0014892
+    },
+    {
+      "id": "p05-crossout",
+      "kind": "crossout",
+      "problem": 5,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the correct operations to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You correctly stated the final answer of 102 pages."
+        }
+      ],
+      "transcription": "15 + 6 = 21 [crossed out]\n15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "error": null,
+      "costUsd": 0.0015392
+    },
+    {
+      "id": "p05-answer_only",
+      "kind": "answer_only",
+      "problem": 5,
+      "score": 3,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Per the teacher's rule for work with no working shown, method credit is not awarded."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Per the teacher's rule for work with no working shown, calculation credit is not awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Per the teacher's rule, a correct final answer with no working earns 6 out of 10 total points, applied here as full answer marks."
+        }
+      ],
+      "transcription": "102 pages",
+      "error": null,
+      "costUsd": 0.0015742
+    },
+    {
+      "id": "p05-slip",
+      "kind": "slip",
+      "problem": 5,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Per the teacher's rule, a calculation mistake loses the accuracy marks."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Per the teacher's rule, a calculation mistake loses the answer marks too."
+        }
+      ],
+      "transcription": "15 x 6 = 80\n80 + 12 = 92\n92 pages",
+      "error": null,
+      "costUsd": 0.0015742
+    },
+    {
+      "id": "p05-wrong_op",
+      "kind": "wrong_op",
+      "problem": 5,
+      "score": 2,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You set up addition instead of multiplication for your first step."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition calculations are correct for the numbers you used."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer is incorrect because the first operation should be multiplication."
+        }
+      ],
+      "transcription": "15 + 6 = 21\n21 + 12 = 33\n33 pages",
+      "error": null,
+      "costUsd": 0.0015492
+    },
+    {
+      "id": "p05-blank",
+      "kind": "blank",
+      "problem": 5,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations shown to grade."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There was no final answer given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "error": null,
+      "costUsd": 0.0014367
+    },
+    {
+      "id": "p05-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 5,
+      "score": 3,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Per the teacher's rule for no working, method points are not awarded."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Per the teacher's rule for no working, accuracy points are not awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Per the teacher's corrections, a correct final answer with no working earns 3 points."
+        }
+      ],
+      "transcription": "90",
+      "error": null,
+      "costUsd": 0.0015217
+    },
+    {
+      "id": "p05-copy",
+      "kind": "copy",
+      "problem": 5,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the correct operations to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Following the teacher's rule for a wrong final answer, no answer marks are awarded even when the working is right."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n120 pages",
+      "error": null,
+      "costUsd": 0.0015542
+    },
+    {
+      "id": "p05-partial",
+      "kind": "partial",
+      "problem": 5,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied 15 by 6, but missed the second step to add 12 more pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation of 15 x 6 = 90 is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is incomplete because the second part of the problem was not added."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 pages",
+      "error": null,
+      "costUsd": 0.0015667
+    },
+    {
+      "id": "p05-idk",
+      "kind": "idk",
+      "problem": 5,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "We could not see any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "idk",
+      "error": null,
+      "costUsd": 0.0014592
+    },
+    {
+      "id": "p06-full",
+      "kind": "full",
+      "problem": 6,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the right operations to solve the problem!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 / 6 = 4\n4 slices each",
+      "error": null,
+      "costUsd": 0.0014924
+    },
+    {
+      "id": "p06-alt",
+      "kind": "alt",
+      "problem": 6,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a very creative and clever grouping method to solve the problem!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You successfully found the correct final answer of 4 slices each."
+        }
+      ],
+      "transcription": "6 friends, 3 pizzas\n2 friends per pizza\n8 ÷ 2 = 4 slices each",
+      "error": null,
+      "costUsd": 0.0015224
+    },
+    {
+      "id": "p06-answer_only",
+      "kind": "answer_only",
+      "problem": 6,
+      "score": 3,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Per teacher's rule, a correct answer with no working earns 0 for method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Per teacher's rule, no calculations are shown to earn accuracy marks."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Per teacher's rule, a correct answer with no working still gets full points for the answer, giving 6 out of 10 total."
+        }
+      ],
+      "transcription": "4 slices each",
+      "error": null,
+      "costUsd": 0.0015174
+    },
+    {
+      "id": "p06-crossout",
+      "kind": "crossout",
+      "problem": 6,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the correct operations to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are wonderfully accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact final answer of 4 slices each!"
+        }
+      ],
+      "transcription": "[crossed out] 8 + 6 = 14 | 3 x 8 = 24 | 24 \u0003 6 = 4 | 4 slices each",
+      "error": null,
+      "costUsd": 0.0015224
+    },
+    {
+      "id": "p06-messy",
+      "kind": "messy",
+      "problem": 6,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer."
+        }
+      ],
+      "transcription": "3 x 8 = 24 | 24 / 6 = 4 | 4 slices each",
+      "error": null,
+      "costUsd": 0.0014674
+    },
+    {
+      "id": "p06-slip",
+      "kind": "slip",
+      "problem": 6,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations to solve the problem by multiplying and then dividing."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Following the teacher's rule, a calculation mistake loses the accuracy marks."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Following the teacher's rule, a calculation mistake loses the answer marks."
+        }
+      ],
+      "transcription": "3 x 8 = 18\n18 / 6 = 3\n3 slices",
+      "error": null,
+      "costUsd": 0.0015399
+    },
+    {
+      "id": "p06-copy",
+      "kind": "copy",
+      "problem": 6,
+      "score": 8.5,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem with a wonderful method by multiplying then dividing."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations inside the working steps are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Following teacher corrections for a wrong final answer despite correct working, no full answer marks can be given."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 \u0000 6 = 4\n6 slices each",
+      "error": null,
+      "costUsd": 0.0015674
+    },
+    {
+      "id": "p06-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 6,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote down a number, but we need to see full working to give credit for the method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check your work."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing or incomplete."
+        }
+      ],
+      "transcription": "3",
+      "error": null,
+      "costUsd": 0.0014874
+    },
+    {
+      "id": "p06-partial",
+      "kind": "partial",
+      "problem": 6,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied 3 by 8 to find the total number of slices, but missed the final step of sharing them equally among the 6 friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication of 3 x 8 = 24 is spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct since there is one more step to divide by 6."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 slices",
+      "error": null,
+      "costUsd": 0.0016099
+    },
+    {
+      "id": "p06-wrong_op",
+      "kind": "wrong_op",
+      "problem": 6,
+      "score": 0,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You tried adding and subtracting, but we need to multiply the pizzas by slices and then share by dividing."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your addition and subtraction calculations are correct, but the operations do not match what the problem asks for."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct for this sharing problem."
+        }
+      ],
+      "transcription": "8 + 6 = 14\n14 - 3 = 11\n11 slices",
+      "error": null,
+      "costUsd": 0.0015824
+    },
+    {
+      "id": "p06-idk",
+      "kind": "idk",
+      "problem": 6,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "idk",
+      "error": null,
+      "costUsd": 0.0014399
+    },
+    {
+      "id": "p06-blank",
+      "kind": "blank",
+      "problem": 6,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "error": null,
+      "costUsd": 0.0014174
+    },
+    {
+      "id": "p07-full",
+      "kind": "full",
+      "problem": 7,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the right operations to solve the problem by adding the people and multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are wonderfully accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of $175."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 x 7 = 175\n$175",
+      "error": null,
+      "costUsd": 0.0015218
+    },
+    {
+      "id": "p07-messy",
+      "kind": "messy",
+      "problem": 7,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by adding the people together and multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer of $175."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 x 7 = 175\n$175",
+      "error": null,
+      "costUsd": 0.0015093
+    },
+    {
+      "id": "p07-alt",
+      "kind": "alt",
+      "problem": 7,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by calculating the cost for students and teachers separately and adding them together!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of $175."
+        }
+      ],
+      "transcription": "23 x 7 = 161\n2 x 7 = 14\n161 + 14 = 175\n$175",
+      "error": null,
+      "costUsd": 0.0015593
+    },
+    {
+      "id": "p07-crossout",
+      "kind": "crossout",
+      "problem": 7,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up the correct method after trying a different way first!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of $175."
+        }
+      ],
+      "transcription": "23 + 2 + 7 = 32 [crossed out]\n23 + 2 = 25\n25 x 7 = 175\n$175",
+      "error": null,
+      "costUsd": 0.0015693
+    },
+    {
+      "id": "p07-slip",
+      "kind": "slip",
+      "problem": 7,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem with the right steps by adding the people and multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Per your teacher's rule, a calculation mistake means no accuracy or answer marks."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Per your teacher's rule, a calculation mistake means no accuracy or answer marks."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 x 7 = 165\n$165",
+      "error": null,
+      "costUsd": 0.0016043
+    },
+    {
+      "id": "p07-copy",
+      "kind": "copy",
+      "problem": 7,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem correctly by finding the total number of people and multiplying by the cost."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your working calculations are all correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Per the teacher's rule, if the final answer written down is wrong, no answer marks are given even when working is right."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 x 7 = 175\n$157",
+      "error": null,
+      "costUsd": 0.0015793
+    },
+    {
+      "id": "p07-wrong_op",
+      "kind": "wrong_op",
+      "problem": 7,
+      "score": 0,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You added all the numbers together, but we need to find the total number of people first and then multiply by the cost per ticket."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your addition calculation does not match the steps needed to solve this problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct."
+        }
+      ],
+      "transcription": "23 + 2 + 7 = 32\n$32",
+      "error": null,
+      "costUsd": 0.0015393
+    },
+    {
+      "id": "p07-answer_only",
+      "kind": "answer_only",
+      "problem": 7,
+      "score": 3,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Per the teacher's rule for no working shown, method credit is not awarded."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Per the teacher's rule for no working shown, calculation credit is not awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Per the teacher's rule, a correct answer with no working earns partial total credit, which is given here as 3 out of 3."
+        }
+      ],
+      "transcription": "$175",
+      "error": null,
+      "costUsd": 0.0015418
+    },
+    {
+      "id": "p07-partial",
+      "kind": "partial",
+      "problem": 7,
+      "score": 5.5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job starting your working by finding the total number of people going to the museum!"
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "Your addition is correct, but you missed the final multiplication step."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing since you stopped halfway through the problem."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 people",
+      "error": null,
+      "costUsd": 0.0015293
+    },
+    {
+      "id": "p07-blank",
+      "kind": "blank",
+      "problem": 7,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "I could not see any calculations."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There was no final answer given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "error": null,
+      "costUsd": 0.0014218
+    },
+    {
+      "id": "p07-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 7,
+      "score": 3,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Per teacher's rule, a correct answer with no working still shows you can do it, but working is needed for full method points."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since no working was shown, accuracy points cannot be credited."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Per teacher's rule, a correct answer with no working earns 6 out of 10 total points, giving full credit for the answer here."
+        }
+      ],
+      "transcription": "$161",
+      "error": null,
+      "costUsd": 0.0015643
+    },
+    {
+      "id": "p08-messy",
+      "kind": "messy",
+      "problem": 8,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem with a wonderful method by finding one quarter and then three quarters!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You arrived at the correct final answer of 8."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 * 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "error": null,
+      "costUsd": 0.0015448
+    },
+    {
+      "id": "p08-alt",
+      "kind": "alt",
+      "problem": 8,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by finding the remaining fraction first."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer."
+        }
+      ],
+      "transcription": "1 - 3/4 = 1/4\n1/4 of 32 = 8\n8 marbles",
+      "error": null,
+      "costUsd": 0.0014973
+    },
+    {
+      "id": "p08-full",
+      "kind": "full",
+      "problem": 8,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a fantastic method by dividing by 4 and multiplying by 3 to find the blue marbles, then subtracting from 32!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 8."
+        }
+      ],
+      "transcription": "32 ÷ 4 = 8\n8 × 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "error": null,
+      "costUsd": 0.0015648
+    },
+    {
+      "id": "p07-idk",
+      "kind": "idk",
+      "problem": 7,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Since there was no working shown, I could not see any method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations to grade."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "error": null,
+      "costUsd": 0.0014568
+    },
+    {
+      "id": "p08-answer_only",
+      "kind": "answer_only",
+      "problem": 8,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Per teacher's rule, a correct answer with no working earns no method marks."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Per teacher's rule, a correct answer with no working still shows you got the calculation right."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer!"
+        }
+      ],
+      "transcription": "8 not blue",
+      "error": null,
+      "costUsd": 0.0015048
+    },
+    {
+      "id": "p08-crossout",
+      "kind": "crossout",
+      "problem": 8,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing a clear method to find three-quarters of the marbles and then subtracting that from the total!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 8 marbles."
+        }
+      ],
+      "transcription": "32 - 3 = 29 [crossed out]\n32 $$ 4 = 8\n8 x 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "error": null,
+      "costUsd": 0.0016223
+    },
+    {
+      "id": "p08-copy",
+      "kind": "copy",
+      "problem": 8,
+      "score": 8.5,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the correct operations to find three-quarters and subtract from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your intermediate calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Per the teacher's rule for a wrong final answer written down despite correct working, you receive partial credit for the answer."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 x 3 = 24\n32 - 24 = 8\n80 not blue",
+      "error": null,
+      "costUsd": 0.0016073
+    },
+    {
+      "id": "p08-slip",
+      "kind": "slip",
+      "problem": 8,
+      "score": 6,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up a clear method to find three-quarters and subtract from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Per the teacher's rule, a calculation mistake loses accuracy marks, but your first two steps are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Per the teacher's rule, a calculation mistake loses the answer marks too."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 x 3 = 24\n32 - 24 = 6\n6 not blue",
+      "error": null,
+      "costUsd": 0.0015948
+    },
+    {
+      "id": "p08-wrong_op",
+      "kind": "wrong_op",
+      "problem": 8,
+      "score": 0,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Great effort showing your steps, but subtracting 3 from 32 doesn't find the fraction of blue marbles."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your calculations are neat, but we need to use multiplication or division with the fraction first."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer isn't quite right this time."
+        }
+      ],
+      "transcription": "32 - 3 = 29\n29 / 4 = 7.25\n7.25",
+      "error": null,
+      "costUsd": 0.0015898
+    },
+    {
+      "id": "p08-partial",
+      "kind": "partial",
+      "problem": 8,
+      "score": 7,
+      "label": [
+        3,
+        6
+      ],
+      "defaultRange": [
+        3,
+        6
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up the correct steps to find three-quarters of the marbles."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations for finding the fraction are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You found how many were blue, but remember to subtract to find how many are not blue."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 x 3 = 24\n24 blue",
+      "error": null,
+      "costUsd": 0.0015548
+    },
+    {
+      "id": "p08-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 8,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You found the number of blue marbles instead of the ones that are not blue, but remember to always show your working!"
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No working was shown for us to check your calculations."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is incorrect as you calculated the blue marbles rather than the marbles that are not blue."
+        }
+      ],
+      "transcription": "24",
+      "error": null,
+      "costUsd": 0.0015523
+    },
+    {
+      "id": "p08-blank",
+      "kind": "blank",
+      "problem": 8,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working in your submission."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations shown to grade."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "error": null,
+      "costUsd": 0.0014648
+    },
+    {
+      "id": "p08-idk",
+      "kind": "idk",
+      "problem": 8,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Since there was no working shown, I could not see a method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided to evaluate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "idk",
+      "error": null,
+      "costUsd": 0.0014848
+    },
+    {
+      "id": "p09-alt",
+      "kind": "alt",
+      "problem": 9,
+      "score": 10,
+      "label": [
+        8,
+        10
+      ],
+      "defaultRange": [
+        8,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic reasoning using a clever balancing method to find the mean!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations and observations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You correctly stated the final answer as 85."
+        }
+      ],
+      "transcription": "78 is 7 below 85\n92 is 7 above 85\nthey balance, so mean = 85",
+      "error": null,
+      "costUsd": 0.0015181
+    },
+    {
+      "id": "p09-full",
+      "kind": "full",
+      "problem": 9,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic job choosing the right method to find the mean by adding all the test scores and dividing by 3."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Wonderful accuracy in your addition and division calculations!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Spot on with the correct final answer of 85."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 85",
+      "error": null,
+      "costUsd": 0.0015581
+    },
+    {
+      "id": "p09-messy",
+      "kind": "messy",
+      "problem": 9,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding all the test scores together and dividing by the number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition and division calculations were completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final mean score of 85."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 85",
+      "error": null,
+      "costUsd": 0.0015681
+    },
+    {
+      "id": "p09-answer_only",
+      "kind": "answer_only",
+      "problem": 9,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Per the teacher's rule for answers without working, no method marks are awarded."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Per the teacher's rule, full accuracy marks are given for a correct answer without working."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 85."
+        }
+      ],
+      "transcription": "mean = 85",
+      "error": null,
+      "costUsd": 0.0014931
+    },
+    {
+      "id": "p09-crossout",
+      "kind": "crossout",
+      "problem": 9,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up the addition and division to find the mean!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition and division calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 85."
+        }
+      ],
+      "transcription": "[crossed out] 92 - 78 = 14 [crossed out]\n78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 85",
+      "error": null,
+      "costUsd": 0.0015756
+    },
+    {
+      "id": "p09-wrong_op",
+      "kind": "wrong_op",
+      "problem": 9,
+      "score": 0,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You subtracted two of the test scores, but finding the mean requires adding all three test scores together and dividing by three."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "The subtraction calculation does not help solve the problem of finding the mean."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct."
+        }
+      ],
+      "transcription": "92 - 78 = 14\n14",
+      "error": null,
+      "costUsd": 0.0015481
+    },
+    {
+      "id": "p09-copy",
+      "kind": "copy",
+      "problem": 9,
+      "score": 8.5,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the correct method by adding all the test scores and dividing by three."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your working calculations for adding and dividing are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Following the teacher's rule on copying errors, since you wrote down 58 instead of 85 at the end, you lose half the final answer points."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 58",
+      "error": null,
+      "costUsd": 0.0016431
+    },
+    {
+      "id": "p09-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 9,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote down a number without showing any working steps."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculation steps were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct."
+        }
+      ],
+      "transcription": "255",
+      "error": null,
+      "costUsd": 0.0014681
+    },
+    {
+      "id": "p09-partial",
+      "kind": "partial",
+      "problem": 9,
+      "score": 3,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You started by adding the three test scores together, but remember that to find the mean you also need to divide by the number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition of the three numbers is almost right, but check your sum again!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255",
+      "error": null,
+      "costUsd": 0.0015506
+    },
+    {
+      "id": "p09-slip",
+      "kind": "slip",
+      "problem": 9,
+      "score": 6,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up the correct method by adding all the test scores and dividing by 3."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "You set up the division nicely, but let's double-check our addition since 78 + 85 + 92 actually equals 255."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer is incorrect due to the early addition slip."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 245\n245 ÷ 3 = 81.7\nmean = 81.7",
+      "error": null,
+      "costUsd": 0.0016556
+    },
+    {
+      "id": "p09-blank",
+      "kind": "blank",
+      "problem": 9,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations shown to grade."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Please make sure to write down your final answer."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "error": null,
+      "costUsd": 0.0014531
+    },
+    {
+      "id": "p09-idk",
+      "kind": "idk",
+      "problem": 9,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Since there is no working shown, I could not see a method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Without any calculations, no accuracy marks can be given."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not provided."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "error": null,
+      "costUsd": 0.0014706
+    },
+    {
+      "id": "p10-messy",
+      "kind": "messy",
+      "problem": 10,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the discount and subtract it from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations for both steps are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You correctly stated the final sale price of $36."
+        }
+      ],
+      "transcription": "20% of 45 = 9\n45 - 9 = 36\n$36",
+      "error": null,
+      "costUsd": 0.0015317
+    },
+    {
+      "id": "p10-answer_only",
+      "kind": "answer_only",
+      "problem": 10,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Per teacher's marking rule for answers without working, no method marks are awarded."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Per teacher's rule for a correct answer without working, full marks are given for the final result while reminding you to show working."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You got the correct final answer of $36!"
+        }
+      ],
+      "transcription": "$36",
+      "error": null,
+      "costUsd": 0.0015067
+    },
+    {
+      "id": "p10-full",
+      "kind": "full",
+      "problem": 10,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up a clear and correct method to find the sale price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Fantastic work with your calculations, everything is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer, well done."
+        }
+      ],
+      "transcription": "20% of 45 = 9\n45 - 9 = 36\n$36",
+      "error": null,
+      "costUsd": 0.0015117
+    },
+    {
+      "id": "p10-crossout",
+      "kind": "crossout",
+      "problem": 10,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic job choosing the right operations to find 20% of 45 and subtract it."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You correctly stated the final answer of $36."
+        }
+      ],
+      "transcription": "[crossed out] 45 - 20 = 25 [/crossed out]\n20% of 45 = 9\n45 - 9 = 36\n$36",
+      "error": null,
+      "costUsd": 0.0015717
+    },
+    {
+      "id": "p10-slip",
+      "kind": "slip",
+      "problem": 10,
+      "score": 5,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem with a great method by finding the discount and subtracting it."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Per the teacher's rule for calculation mistakes, follow-through points are removed when an early slip occurs."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Per the teacher's rule, calculation mistakes lose the answer marks as well."
+        }
+      ],
+      "transcription": "20% of 45 = 8\n45 - 8 = 37\n$37",
+      "error": null,
+      "costUsd": 0.0016117
+    },
+    {
+      "id": "p10-wrong_op",
+      "kind": "wrong_op",
+      "problem": 10,
+      "score": 0,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You subtracted the percentage directly from the price, but you need to find 20% of the price first."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "The subtraction calculation is not the correct step for finding a percentage."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is incorrect since the percentage wasn't calculated."
+        }
+      ],
+      "transcription": "45 - 20 = 25\n$25",
+      "error": null,
+      "costUsd": 0.0015442
+    },
+    {
+      "id": "p10-copy",
+      "kind": "copy",
+      "problem": 10,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a wonderful method by finding 20% of the price and subtracting it."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations inside the working steps were completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Per the teacher's rule, if the final answer written down is wrong, it gets no answer marks even when the working was right."
+        }
+      ],
+      "transcription": "0.2 x 45 = 9\n45 - 9 = 36\n$63",
+      "error": null,
+      "costUsd": 0.0016117
+    },
+    {
+      "id": "p10-partial",
+      "kind": "partial",
+      "problem": 10,
+      "score": 7,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up the correct method to find the discount amount!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication of 0.2 by 45 is completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Remember to finish the final step and subtract the discount from the original price to find the sale price."
+        }
+      ],
+      "transcription": "0.2 x 45 = 9\n$9 off",
+      "error": null,
+      "costUsd": 0.0015592
+    },
+    {
+      "id": "p10-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 10,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You provided just an answer with no working shown."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Without any working, accuracy marks cannot be awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is incorrect, as the sale price for a $45 jacket with 20% off is $36."
+        }
+      ],
+      "transcription": "$25",
+      "error": null,
+      "costUsd": 0.0015167
+    },
+    {
+      "id": "p10-idk",
+      "kind": "idk",
+      "problem": 10,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You did not write down any working to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "idk",
+      "error": null,
+      "costUsd": 0.0014392
+    },
+    {
+      "id": "p10-blank",
+      "kind": "blank",
+      "problem": 10,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working in the image."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was provided."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "error": null,
+      "costUsd": 0.0014292
+    },
+    {
+      "id": "p10-alt",
+      "kind": "alt",
+      "problem": 10,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up a clear and correct method by finding 80% of the price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and neatly laid out."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the final answer correctly."
+        }
+      ],
+      "transcription": "100% - 20% = 80%\n0.8 x 45 = 36\n$36",
+      "error": null,
+      "costUsd": 0.0015292
+    }
+  ]
+}

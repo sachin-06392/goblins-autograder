@@ -188,6 +188,37 @@ over a minute.
 
 ---
 
+## 5b. Learning the teacher's style, without training anything
+
+Teachers disagree with each other about partial credit far more than with a
+sensible grader, so a grader tuned to "the conventions most teachers use" will
+always be wrong for some teacher. The override already captured each
+disagreement; the cheap step was to use it.
+
+- **Prompt-time, not fine-tuning.** A correction is stored with the override
+  (what the grader read, what it gave, the teacher's score and reason) and shown
+  to later grades in the same class. It works from the first correction, costs
+  ~120 tokens each, and is undone by unticking a box. Fine-tuning per teacher
+  would need hundreds of examples, a training pipeline, and a model per class.
+- **The model classifies; code does the arithmetic.** The grader must name the
+  correction that matches before it grades. Measured on the dev split, the
+  model named the right correction and then gave its habitual total about a
+  third of the time, so when it names one, code sets the teacher's total. Same
+  principle as clamping (§1): never trust the model's arithmetic.
+- **Scoped to one assignment**, because there is no teacher identity to scope it
+  further, and a rule for one class is not necessarily a rule for every class.
+- **Re-marking is explicit and low-priority.** Grades already given stay until
+  the teacher asks; re-marks queue behind live submissions, only re-grade what
+  was marked before the latest correction, and restore the old grade if they
+  fail. A teacher fixing marks mid-lesson must never slow down a student.
+- **Students never see whose correction applied** (the feedback they receive is
+  filtered), only that the grade followed their teacher's marking.
+
+Measured: 1% → 93% graded the teacher's way on held-out problems, other answers
+97% → 96% ([`ACCURACY.md`](ACCURACY.md#learning-a-teachers-style-added-2026-12-17)).
+
+---
+
 ## 6. What is not proven
 
 Stated plainly, because a take-home that overclaims is worse than one with gaps.
@@ -226,6 +257,10 @@ bear on decisions.
 - **Students are identified by a typed name.** Two children called Sam M would
   share a record, and anyone can resume as a classmate by typing their name. Fine
   for a trial in one room; a per-student PIN or roster before anything more.
+- **Teacher-style learning is measured against a simulated teacher.** The three
+  house rules were written by the developer; real teachers' corrections are less
+  consistent and sometimes contradict each other, and the grader has no way yet
+  to notice two corrections that disagree.
 - **The teacher link is a bearer token in a URL.** It leaks through shared screens,
   browser history, and copy-paste. Real auth before real student data.
 

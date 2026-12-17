@@ -9,9 +9,33 @@ type Submission = {
   id: string; student_id: string; problem_id: string; position: number;
   status: "queued" | "grading" | "graded" | "failed";
   score: string | null; max_score: string | null;
-  feedback: { summary?: string; criteria?: Array<{ id: string; awarded: number; note: string }> } | null;
+  feedback: Feedback | null;
   attempts: number; error: string | null; grader_mode: string | null;
+  queued_at?: string | null;
+  finished_at?: string | null;
 };
+
+type Feedback = {
+  summary?: string;
+  criteria?: Array<{ id: string; awarded: number; note: string }>;
+  transcription?: string | null;
+  teacherOverride?: {
+    modelScore: number | null;
+    previousScore: number | null;
+    reason: string | null;
+    teach: boolean;
+    at: string;
+  };
+  remark?: { previousScore: number | string; at: string };
+  learning?: {
+    used: number;
+    applied: { id: string | null; studentName: string | null; position: number | null } | null;
+    check: string | null;
+  } | null;
+};
+
+const fmtScore = (n: number | string | null | undefined) =>
+  n === null || n === undefined ? "—" : String(Math.round(Number(n) * 100) / 100);
 
 const AVATAR_COLORS = ["#6c47ff", "#f0603f", "#12a46f", "#e08a00", "#0ea5e9", "#d946ef", "#14968c", "#e5484d"];
 function avatarColor(name: string) {
@@ -29,6 +53,7 @@ type Payload = {
   problems: Problem[];
   report: { students: Student[]; submissions: Submission[] };
   queue: { queued: number; grading: number };
+  mode?: string;
 };
 
 const POLL_IDLE_MS = 10_000;
@@ -126,6 +151,24 @@ export function TeacherDashboard({ token }: { token: string }) {
           <button role="tab" aria-selected={tab === "rubrics"} onClick={() => setTab("rubrics")}>
             Rubrics
           </button>
+        </div>
+        <div className="row" style={{ gap: 8 }}>
+          <a
+            className="btn ghost"
+            href={`/api/assignments/${token}/export?format=gradebook`}
+            download
+            title="One row per student, one column per question — opens in Excel, Google Sheets or your gradebook"
+          >
+            ⬇ Grades (CSV)
+          </a>
+          <a
+            className="btn ghost"
+            href={`/api/assignments/${token}/export?format=detailed`}
+            download
+            title="Every answer on its own row, with criteria, feedback and what the grader read"
+          >
+            ⬇ Every answer
+          </a>
         </div>
         {(data.queue.queued > 0 || data.queue.grading > 0) && (
           <span className="pill mid">
@@ -232,7 +275,161 @@ function ScoreCell({ sub, onOpen }: { sub: Submission | undefined; onOpen: (id: 
     <button className={`pill ${cls} pill-btn`} onClick={() => onOpen(sub.id)} title="Open this student's work">
       {score}/{max}
       {sub.grader_mode === "teacher" && <span aria-label="marked by you"> ✓</span>}
+      {sub.feedback?.learning?.applied && <span title="Marked the way you mark (followed one of your corrections)"> 🍎</span>}
+      <RemarkDelta sub={sub} />
     </button>
+  );
+}
+
+/** "was 8.5" marker on a score a re-mark changed. */
+function RemarkDelta({ sub }: { sub: Submission }) {
+  const r = sub.feedback?.remark;
+  if (!r || sub.status !== "graded") return null;
+  const before = Number(r.previousScore);
+  const now = Number(sub.score ?? 0);
+  if (before === now) return null;
+  return (
+    <span className={`delta ${now < before ? "down" : "up"}`} title={`Re-marked with your corrections: was ${fmtScore(before)}`}>
+      {now < before ? "▼" : "▲"}
+      <span className="visually-hidden"> was {fmtScore(before)}</span>
+    </span>
+  );
+}
+
+/**
+ * Where the teacher sees what the grader has learned from them, switches a
+ * correction off, and re-marks what was marked before they corrected it.
+ */
+function TeachingPanel({ data, token, onChanged }: { data: Payload; token: string; onChanged: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [started, setStarted] = useState<number | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const names = new Map(data.report.students.map((s) => [s.id, s.display_name]));
+  const subs = data.report.submissions;
+
+  const corrections = subs
+    .filter((s) => s.grader_mode === "teacher" && s.feedback?.teacherOverride && s.feedback.teacherOverride.modelScore !== null)
+    .sort((a, b) => (b.feedback!.teacherOverride!.at ?? "").localeCompare(a.feedback!.teacherOverride!.at ?? ""));
+  const teaching = corrections.filter((s) => s.feedback!.teacherOverride!.teach);
+  // Same rule as the server (lib/learning.ts, remarkAssignment): only grades
+  // made before the latest correction have something new to learn.
+  const latest = teaching.reduce((m, s) => (s.feedback!.teacherOverride!.at > m ? s.feedback!.teacherOverride!.at : m), "");
+  const eligible = latest
+    ? subs.filter(
+        (s) => s.status === "graded" && s.grader_mode !== "teacher" && s.finished_at && new Date(s.finished_at) < new Date(latest),
+      ).length
+    : 0;
+  const pending = subs.filter((s) => s.queued_at && (s.status === "queued" || s.status === "grading")).length;
+  const remarked = subs.filter((s) => s.feedback?.remark && s.status === "graded");
+  const changed = remarked.filter((s) => Number(s.feedback!.remark!.previousScore) !== Number(s.score));
+  const followed = subs.filter((s) => s.feedback?.learning?.applied).length;
+
+  async function remark() {
+    setBusy(true);
+    setMsg(null);
+    try {
+      const res = await fetch(`/api/assignments/${token}/remark`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json?.error ?? "Couldn't start the re-mark.");
+      setStarted(json.requeued);
+      onChanged();
+    } catch (e: any) {
+      setMsg(e?.message ?? "Couldn't start the re-mark.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function toggle(id: string, teach: boolean) {
+    await fetch(`/api/assignments/${token}/submissions/${id}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ teach }),
+    }).catch(() => {});
+    onChanged();
+  }
+
+  return (
+    <div className="card teach">
+      <div className="spread" style={{ marginBottom: 6 }}>
+        <h2 style={{ margin: 0 }}>🧠 Teaching the grader</h2>
+        <span className={`pill ${teaching.length ? "brand" : "idle"}`}>
+          {teaching.length ? `learning from ${teaching.length} correction${teaching.length === 1 ? "" : "s"}` : "nothing to learn yet"}
+        </span>
+      </div>
+      <p className="muted" style={{ marginTop: 0 }}>
+        When you change a score, the grader remembers what it gave, what you gave, and your reason. Every answer it
+        marks in this class after that is checked against your corrections, and marked your way when it&rsquo;s the
+        same kind of answer.
+        {followed > 0 && (
+          <>
+            {" "}
+            So far <strong>{followed}</strong> answer{followed === 1 ? " was" : "s were"} marked your way 🍎.
+          </>
+        )}
+      </p>
+      {data.mode && data.mode !== "real" && (
+        <div className="banner warn" style={{ marginBottom: 12 }}>
+          <span aria-hidden>🧪</span>
+          <span>
+            This deployment uses the simulated grader, which can&rsquo;t learn. Corrections are saved and are used once
+            real grading is on.
+          </span>
+        </div>
+      )}
+
+      {corrections.length > 0 && (
+        <div className="corrections">
+          {corrections.map((s) => {
+            const o = s.feedback!.teacherOverride!;
+            const name = names.get(s.student_id) ?? "Student";
+            return (
+              <div className={`correction ${o.teach ? "" : "off"}`} key={s.id}>
+                <span className="who">
+                  <span className="avatar" style={{ background: avatarColor(name) }} aria-hidden>
+                    {initials(name)}
+                  </span>
+                  {name} · Q{s.position}
+                </span>
+                <span className="change">
+                  <s>{fmtScore(o.modelScore)}</s> → <b>{fmtScore(s.score)}</b>
+                </span>
+                <span className="why">{o.reason ? `“${o.reason}”` : <span className="muted">no reason given</span>}</span>
+                <button className="ghost small" onClick={() => toggle(s.id, !o.teach)}>
+                  {o.teach ? "Stop using" : "Use again"}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="row" style={{ marginTop: 14, alignItems: "center" }}>
+        <button onClick={remark} disabled={busy || pending > 0 || eligible === 0}>
+          {busy ? "Starting…" : eligible > 0 ? `Re-mark ${eligible} answer${eligible === 1 ? "" : "s"} my way` : "Nothing new to re-mark"}
+        </button>
+        {pending > 0 ? (
+          <span className="pill mid">
+            <span className="spinner" style={{ width: 11, height: 11, borderWidth: 2 }} /> re-marking… {pending} left
+          </span>
+        ) : remarked.length > 0 ? (
+          <span className="muted" aria-live="polite">
+            {started !== null ? "Done — " : "Last re-mark: "}
+            {remarked.length} answer{remarked.length === 1 ? "" : "s"} re-marked, <strong>{changed.length} changed</strong>
+            {changed.length > 0 && " (▲▼ in the table)"}.
+          </span>
+        ) : (
+          <span className="muted">
+            {teaching.length === 0
+              ? "Change a score and say why — then you can re-mark the class your way."
+              : eligible > 0
+                ? "Answers marked before your latest correction keep their old score until you re-mark."
+                : "Every answer was marked with all of your corrections in front of the grader."}
+          </span>
+        )}
+      </div>
+      {msg && <div className="banner err" style={{ marginTop: 10 }}>{msg}</div>}
+    </div>
   );
 }
 
@@ -346,6 +543,8 @@ function Report({
         />
       )}
 
+      <TeachingPanel data={data} token={token} onChanged={onChanged} />
+
       <div className="card">
         <div className="spread" style={{ marginBottom: 14 }}>
           <h2 style={{ margin: 0 }}>Where the class struggled</h2>
@@ -393,11 +592,7 @@ function Report({
 
 type Detail = {
   id: string; status: string; score: string | null; max_score: string | null;
-  feedback: {
-    summary?: string;
-    criteria?: Array<{ id: string; awarded: number; note: string }>;
-    transcription?: string | null;
-  } | null;
+  feedback: Feedback | null;
   error: string | null; image_data_url: string | null; work_text: string | null;
   grader_mode: string | null; student_name: string; position: number; prompt: string;
   rubric: Criterion[]; max_points: string | number;
@@ -419,6 +614,9 @@ function SubmissionDetail({
   const [d, setD] = useState<Detail | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [score, setScore] = useState("");
+  const [reason, setReason] = useState("");
+  const [teach, setTeach] = useState(true);
+  const [learned, setLearned] = useState<boolean | null>(null);
   const [state, setState] = useState<"idle" | "saving" | "saved">("idle");
   const ref = useRef<HTMLDivElement | null>(null);
 
@@ -429,6 +627,7 @@ function SubmissionDetail({
       const json = (await res.json()) as Detail;
       setD(json);
       setScore(json.score === null ? "" : String(Number(json.score)));
+      setReason(json.feedback?.teacherOverride?.reason ?? "");
     } catch {
       setErr("Couldn't load this piece of work.");
     }
@@ -450,10 +649,11 @@ function SubmissionDetail({
       const res = await fetch(`/api/assignments/${token}/submissions/${id}`, {
         method: "PATCH",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ score: Number(score) }),
+        body: JSON.stringify({ score: Number(score), reason, teach }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json?.error ?? "Couldn't save.");
+      setLearned(Boolean(json.teach));
       setState("saved");
       await fetchDetail();
       onChanged();
@@ -521,6 +721,37 @@ function SubmissionDetail({
 
         <div>
           <label>How it was marked{d.grader_mode === "teacher" ? " (by you)" : ""}</label>
+          {d.grader_mode === "teacher" && d.feedback?.teacherOverride?.modelScore != null && (
+            <p className="learn-note">
+              ✏️ You changed this from <s>{fmtScore(d.feedback.teacherOverride.modelScore)}</s> to{" "}
+              <b>{fmtScore(d.score)}</b>.{" "}
+              {d.feedback.teacherOverride.teach
+                ? "The grader is learning from this."
+                : "The grader is not using this correction."}
+            </p>
+          )}
+          {d.grader_mode !== "teacher" && d.feedback?.learning?.applied && (
+            <p className="learn-note">
+              🍎 Marked your way: followed your correction on{" "}
+              <b>
+                {d.feedback.learning.applied.studentName ?? "another answer"}
+                {d.feedback.learning.applied.position ? `’s Q${d.feedback.learning.applied.position}` : ""}
+              </b>
+              .
+              {d.feedback.learning.check && <span className="muted"> {d.feedback.learning.check}</span>}
+            </p>
+          )}
+          {d.grader_mode !== "teacher" && d.feedback?.learning && !d.feedback.learning.applied && (
+            <p className="muted" style={{ marginTop: 0, fontSize: 14 }}>
+              Checked against your {d.feedback.learning.used} correction{d.feedback.learning.used === 1 ? "" : "s"} — none
+              was about this kind of answer, so it was marked as usual.
+            </p>
+          )}
+          {d.grader_mode !== "teacher" && d.feedback?.remark && Number(d.feedback.remark.previousScore) !== Number(d.score) && (
+            <p className="muted" style={{ marginTop: 0, fontSize: 14 }}>
+              Re-marked with your corrections — it was {fmtScore(d.feedback.remark.previousScore)} before.
+            </p>
+          )}
           {d.feedback?.summary && <p style={{ marginTop: 0 }}>{d.feedback.summary}</p>}
           {!failed &&
             d.rubric.map((c) => {
@@ -557,6 +788,31 @@ function SubmissionDetail({
                 {state === "saving" ? "Saving…" : state === "saved" ? "Saved" : "Save score"}
               </button>
             </div>
+            {!failed && (
+              <>
+                <label htmlFor="reason" style={{ marginTop: 12 }}>
+                  Why? <span className="muted">(optional — the grader learns from this)</span>
+                </label>
+                <textarea
+                  id="reason"
+                  value={reason}
+                  onChange={(e) => setReason(e.target.value)}
+                  placeholder="e.g. Copying the answer down wrong still loses the answer marks in my class."
+                  style={{ minHeight: 56 }}
+                  maxLength={500}
+                />
+                <label className="check" htmlFor="teach">
+                  <input id="teach" type="checkbox" checked={teach} onChange={(e) => setTeach(e.target.checked)} />
+                  Teach the grader to mark answers like this one my way
+                </label>
+              </>
+            )}
+            {state === "saved" && learned && (
+              <p className="learn-note" role="status" style={{ marginBottom: 0 }}>
+                🧠 Got it. New answers in this class that are like this one will be marked your way. To re-mark the ones
+                already marked, use <b>Teaching the grader</b> below.
+              </p>
+            )}
             {err && <p style={{ color: "var(--bad)", fontSize: 14, marginBottom: 0 }}>{err}</p>}
           </div>
         </div>

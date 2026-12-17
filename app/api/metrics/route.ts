@@ -64,7 +64,7 @@ export async function GET(req: NextRequest) {
       [since, MAX_ATTEMPTS, scope],
     ),
     one<{ age_ms: string | null }>(
-      `SELECT round(EXTRACT(EPOCH FROM (now() - min(created_at))) * 1000) AS age_ms
+      `SELECT round(EXTRACT(EPOCH FROM (now() - min(COALESCE(queued_at, created_at)))) * 1000) AS age_ms
          FROM submissions WHERE status IN ('queued','grading') AND ${scoped(1)}`,
       [scope],
     ),

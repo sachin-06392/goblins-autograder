@@ -2,6 +2,7 @@ import { after, NextRequest, NextResponse } from "next/server";
 import { query, one } from "@/lib/db";
 import { getStudentByToken } from "@/lib/assignments";
 import { kickWorker, STALE_AFTER_MS } from "@/lib/kick";
+import { feedbackForStudent } from "@/lib/learning";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -80,6 +81,7 @@ export async function POST(req: NextRequest) {
            attempts       = 0,
            score = NULL, max_score = NULL, feedback = NULL, error = NULL,
            lease_until = NULL, started_at = NULL, finished_at = NULL,
+           queued_at = NULL, prev_score = NULL,
            created_at = now()
      RETURNING id, status`,
     [problemId, student.id, imageDataUrl, workText],
@@ -104,7 +106,7 @@ export async function GET(req: NextRequest) {
   const row = await one<any>(
     `SELECT id, status, score, max_score, feedback, attempts, error,
             queue_wait_ms, grade_ms, created_at, finished_at,
-            (status = 'queued'  AND created_at  < now() - ($2 || ' milliseconds')::interval) AS stale_queued,
+            (status = 'queued'  AND COALESCE(queued_at, created_at) < now() - ($2 || ' milliseconds')::interval) AS stale_queued,
             (status = 'grading' AND lease_until < now())                                    AS lease_expired
        FROM submissions WHERE id = $1`,
     [id, STALE_AFTER_MS],
@@ -120,5 +122,8 @@ export async function GET(req: NextRequest) {
     after(() => kickWorker(origin, "recover"));
   }
 
-  return NextResponse.json(body, { headers: { "cache-control": "no-store" } });
+  return NextResponse.json(
+    { ...body, feedback: feedbackForStudent(body.feedback) },
+    { headers: { "cache-control": "no-store" } },
+  );
 }

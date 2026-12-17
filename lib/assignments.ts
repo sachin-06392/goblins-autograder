@@ -180,7 +180,7 @@ export async function classReport(assignmentId: string) {
   const subs = await query(
     `SELECT s.id, s.student_id, s.problem_id, p.position, s.status, s.score, s.max_score,
             s.feedback, s.attempts, s.error, s.grader_mode, s.queue_wait_ms, s.grade_ms, s.created_at,
-            s.finished_at
+            s.finished_at, s.queued_at
        FROM submissions s
        JOIN problems p ON p.id = s.problem_id
       WHERE p.assignment_id = $1

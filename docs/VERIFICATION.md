@@ -34,6 +34,11 @@ the section below this one records each step as it happened. As of now:
 | 2026-12-17 | `npm run calibrate` with the new model | 20/20 ok, p50 1.31s, p90 1.63s, max 1.76s; the sample answer scored 10/10 every time. `db/latency-profile.json` replaced |
 | 2026-12-17 | `npm test`, `npm run build` after the grader change | 38/38 passing against Neon (one test added), build clean |
 | 2026-12-17 | redesign (themes, mascot, score reveal, teacher stats) | typecheck clean, 20/20 unit tests, build clean. `npm run test:e2e` passed against the local dev server (mock mode, Neon): every step, no console errors, no failed requests. The e2e now stages its "needs review" row with node-postgres instead of the `psql` binary, which this machine does not have. Every page was screenshotted in all three themes at 1280px, in dark mode, and at 390px (phone) with no console errors |
+| 2026-12-17 | teacher-style learning, measured | `npm run accuracy:learn`: a simulated teacher with three house rules, six corrections, held-out problems: graded the teacher's way 1% → 93%, other kinds 97% → 96%. Tuned over five versions on the dev split first; $1.09. Details in [`ACCURACY.md`](ACCURACY.md#learning-a-teachers-style-added-2026-12-17) |
+| 2026-12-17 | teacher-style learning, live end to end | local server with `GRADER_MODE=real`, real model, Neon: a teacher corrected one copy slip (8.5 → 7, with a reason); a classmate's copy slip **on a different problem** was then graded 7 and showed which correction it followed and why; fully correct work stayed 10/10; the student-facing payload did not contain the classmate's name; the CSV export matched the report. The first run found two bugs, both fixed and covered by tests: re-marking also re-rolled grades that had already seen the correction (one flipped back to 8.5), and a followed correction could leave the model's "half points" note beside 0/3 |
+| 2026-12-17 | `npm test` | 56/56 passing against Neon (load model 10, unit 35, queue 11; 18 added for learning and CSV export) |
+| 2026-12-17 | `npm run test:e2e` | passed (mock mode, Neon), now including: a score change with a reason teaches the grader, the class is re-marked, and grades download as CSV (gradebook and every answer). No console errors, no failed requests |
+| 2026-12-17 | local burst, 60 submissions, mock | 60/60 graded, 0 failed, end-to-end p95 5.8s. Accept p95 1.36s failed its 800 ms budget **on a laptop dev server talking to Neon over the internet**; the same test against the previous commit in the same setup measured 2.0s median accepts, so this is the setup, not the change (production measured 244 ms). Not re-run on Vercel: that needs the deployment switched to mock mode |
 
 Everything below was run for real, but on a *harness*: the app's actual route
 handlers, queue, graders, and React components, executed under a plain Node HTTP
@@ -53,9 +58,9 @@ scaffolding, not product. What it means in practice:
 model calls (above). What remains unverified is everything that only happens on
 Vercel.
 
-## Tests (38, all passing)
+## Tests (56, all passing)
 
-**Queue, against real Postgres — `lib/queue.test.ts` (8).** These depend on row
+**Queue, against real Postgres — `lib/queue.test.ts` (11).** These depend on row
 locking, so the database is not mocked.
 
 - every queued submission is graded exactly once
@@ -67,8 +72,15 @@ locking, so the database is not mocked.
 - a permanent failure (e.g. budget exhausted) is not retried at all
 - a worker that dies holding jobs: its live lease is respected, and once it
   expires the jobs are re-graded on a second attempt
+- a teacher's correction reaches every later grade in the class; a switched-off
+  correction does not; re-marking re-grades only the grader's own grades made
+  before the latest correction, never the teacher's, and records the old score
+  and which correction was followed
+- re-marks are claimed after live submissions, one slot at a time
+- a re-mark that fails restores the grade the student already had, instead of
+  turning a marked answer into "needs review"
 
-**Real grader, against a stand-in gateway — `lib/grader/real.test.ts` (12).**
+**Real grader, against a stand-in gateway — `lib/grader/real.test.ts` (17).**
 These prove our side of the wire, not the gateway's: the request matches the
 documented shape (bearer auth, `json_schema` structured output, image as an
 `image_url` data URL); a model that awards 99/4, a negative score, or an invented
@@ -77,6 +89,21 @@ criterion is clamped, zeroed, and dropped; 408/429/5xx are retryable while
 rather than crashes; a hung upstream times out; every grading request asks for a
 read-first `transcription` before any score, and the transcription is returned
 with the grade (added 2026-12-17, see `ACCURACY.md`).
+Five of them are for learning: with no corrections the prompt and schema are exactly the
+measured ones; corrections reach the prompt (never the classmate's name) and the
+grader must name the one it follows before grading; a named correction's total
+is applied by code, and an out-of-range one is ignored; the follow-through
+arithmetic stays within each criterion and never leaves a contradicting note.
+
+**Learning — `lib/learning.test.ts` (4).** Only an override with something to
+learn from teaches (a changed score or a reason, and a grade to correct); a
+stored override becomes what the grader sees; a switched-off one does not;
+students' feedback never includes whose correction their grade followed.
+
+**Grade export — `lib/csv.test.ts` (6).** Quoting; a student name such as
+`=HYPERLINK(...)` cannot become a spreadsheet formula; UTF-8 BOM for Excel; the
+gradebook leaves unmarked answers blank (not zero) and says why; the detailed
+export carries criteria, feedback and what the grader read.
 
 **Mock grader — `lib/grader/mock.test.ts` (8).** Sampled latency reproduces its
 profile; scores never exceed the rubric; identical input gives identical scores;

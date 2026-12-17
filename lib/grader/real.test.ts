@@ -213,3 +213,103 @@ test("returns what the grader read, so a teacher can see it", async () => {
   const r = await grader.grade(req);
   assert.equal(r.transcription, "3 x 12 = 36\n36 - 19 = 17");
 });
+
+// ------------------------------------------------------------ teacher learning
+
+const correction = {
+  id: "sub-1",
+  studentName: "Ava",
+  position: 1,
+  sameProblem: true,
+  problemPrompt: req.prompt,
+  transcription: "3 x 12 = 36\n36 - 19 = 17\n71 buns",
+  modelScore: 8.5,
+  modelCriteria: [
+    { criterion: "Method", awarded: 4, points: 4 },
+    { criterion: "Answer", awarded: 1.5, points: 3 },
+    { criterion: "Working shown", awarded: 3, points: 3 },
+  ],
+  teacherScore: 7,
+  maxScore: 10,
+  reason: "A wrong final answer is wrong.",
+};
+
+test("with no corrections, the prompt and schema are exactly the measured ones", async () => {
+  next = { content: JSON.stringify({ transcription: "x", criteria: [], summary: "ok" }) };
+  await grader.grade({ ...req, corrections: [] });
+  const { body } = lastRequest!;
+  const text = body.messages[1].content[0].text;
+  assert.ok(!text.includes("CORRECTIONS"));
+  assert.ok(!("applied_correction" in body.response_format.json_schema.schema.properties));
+});
+
+test("corrections reach the prompt, and the grader must name the one it follows before grading", async () => {
+  next = { content: JSON.stringify({ transcription: "x", correction_check: "none", applied_correction: 0, criteria: [], summary: "ok" }) };
+  await grader.grade({ ...req, corrections: [correction] });
+  const { body } = lastRequest!;
+  const text = body.messages[1].content[0].text;
+  assert.ok(text.includes("THIS TEACHER'S CORRECTIONS"));
+  assert.ok(text.includes("3 x 12 = 36 | 36 - 19 = 17 | 71 buns"), "transcription, flattened to one line");
+  assert.ok(text.includes("You gave 8.5/10 (Method 4/4, Answer 1.5/3, Working shown 3/3). The teacher changed it to 7/10."));
+  assert.ok(text.includes('"A wrong final answer is wrong."'));
+  assert.ok(!text.includes("Ava"), "the classmate's name never goes to the model");
+  const props = Object.keys(body.response_format.json_schema.schema.properties);
+  assert.deepEqual(props.slice(0, 3), ["transcription", "correction_check", "applied_correction"]);
+});
+
+test("a followed correction sets the total by code, not by the model", async () => {
+  next = {
+    content: JSON.stringify({
+      transcription: "3 x 12 = 36 | 36 - 19 = 17 | 71",
+      correction_check: "same kind as correction 1",
+      applied_correction: 1,
+      // The model names the correction, then lands on its habitual 8.5 anyway.
+      criteria: [
+        { id: "c1", awarded: 4, note: "good method" },
+        { id: "c2", awarded: 1.5, note: "copied wrong" },
+        { id: "c3", awarded: 3, note: "all shown" },
+      ],
+      summary: "ok",
+    }),
+  };
+  const r = await grader.grade({ ...req, corrections: [correction] });
+  assert.equal(r.score, 7, "the teacher's 7/10");
+  assert.equal(r.appliedCorrection, 0);
+  assert.equal(r.correctionCheck, "same kind as correction 1");
+  assert.deepEqual(r.criteria.map((c) => c.awarded), [4, 0, 3], "marks come off where the grader already docked some");
+  assert.equal(r.criteria[1].note, "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3.", "no note that contradicts its number");
+  assert.equal(r.criteria[0].note, "good method", "untouched criteria keep the grader's note");
+});
+
+test("an out-of-range or zero applied_correction means none was followed", async () => {
+  for (const applied of [0, 2, -1]) {
+    next = {
+      content: JSON.stringify({ transcription: "x", correction_check: "", applied_correction: applied, criteria: [{ id: "c1", awarded: 4, note: "" }], summary: "" }),
+    };
+    const r = await grader.grade({ ...req, corrections: [correction] });
+    assert.equal(r.appliedCorrection, undefined, `applied_correction=${applied}`);
+    assert.equal(r.score, 4);
+  }
+});
+
+test("followCorrection: removes from the end, adds from the start, never past a criterion's points", async () => {
+  const { followCorrection, targetScore } = await import("./real");
+  const rubric = req.rubric;
+  const base = [
+    { id: "c1", awarded: 4, note: "" },
+    { id: "c2", awarded: 2, note: "" },
+    { id: "c3", awarded: 1, note: "" },
+  ];
+  assert.deepEqual(followCorrection(base, rubric, 4).map((c) => c.awarded), [4, 0, 0], "docked criteria first, last first");
+  assert.deepEqual(
+    followCorrection([{ id: "c1", awarded: 4, note: "" }, { id: "c2", awarded: 3, note: "" }, { id: "c3", awarded: 3, note: "" }], rubric, 8).map((c) => c.awarded),
+    [4, 3, 1],
+    "nothing docked: from the end",
+  );
+  assert.deepEqual(followCorrection([{ id: "c3", awarded: 3, note: "" }], rubric, 6).map((c) => c.awarded), [3, 0, 3]);
+  assert.deepEqual(followCorrection(base, rubric, 99).map((c) => c.awarded), [4, 3, 3], "capped at the rubric");
+  assert.deepEqual(followCorrection(base, rubric, 7).map((c) => c.note), ["", "", ""], "nothing changed, no note");
+  assert.equal(targetScore(7, 10, 5), 3.5, "scaled to this rubric");
+  assert.equal(targetScore(2, 3, 10), 6.5, "to the half point");
+  assert.equal(targetScore(5, 0, 10), 0);
+});
