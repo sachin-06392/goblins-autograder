@@ -254,7 +254,7 @@ test("corrections reach the prompt, and the grader must name the one it follows 
   assert.ok(text.includes('"A wrong final answer is wrong."'));
   assert.ok(!text.includes("Ava"), "the classmate's name never goes to the model");
   const props = Object.keys(body.response_format.json_schema.schema.properties);
-  assert.deepEqual(props.slice(0, 3), ["transcription", "correction_check", "applied_correction"]);
+  assert.deepEqual(props.slice(0, 4), ["transcription", "answer_check", "correction_check", "applied_correction"]);
 });
 
 test("a followed correction sets the total by code, not by the model", async () => {

@@ -64,6 +64,16 @@ export const STYLES: Record<string, { range: [number, number]; teacherScore: num
     reason: "No follow-through credit in my class: a calculation mistake loses the accuracy marks and the answer marks.",
   },
 };
+// A fourth rule, added after real-model load tests (docs/LOAD-RESULTS.md): the
+// only answers the grader ever put out of range under load were wrong-operation
+// answers scored 5 -- partial method credit plus full credit for correct
+// arithmetic, which is a fair reading of the rubric but not every teacher's.
+// Not in the default set, so the published three-rule results stay comparable.
+STYLES.wrong_op = {
+  range: [0, 2],
+  teacherScore: 1,
+  reason: "If they used the wrong operation, the working doesn't count, even when the arithmetic is right. One mark for having a go.",
+};
 const EXAMPLE_PROBLEMS = [1, 2]; // corrections come from these; they are never graded below
 
 for (const s of styleNames) if (!STYLES[s]) throw new Error(`unknown style ${s}`);

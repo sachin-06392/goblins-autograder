@@ -44,6 +44,8 @@ the section below this one records each step as it happened. As of now:
 | 2026-12-17 | zero-cost platform probe | 150 refused submissions (made-up student token: one query, nothing graded) against production, four ways: from idle, warm, tiny body, with 150 students polling. Accept p95 124–769 ms, 0–15 cold starts. Shows the remaining cold starts under real load come from grading running alongside, not from accepting |
 | 2026-12-17 | `npm test` / `npm run test:e2e` after the load fixes | 57/57 (one new queue test: a drain blocked by the ceiling yields); e2e passed, now starting with `e2e/accept.mjs`: 13 checks on who may submit (own class by header and cookie; another class's token, cookie or token-under-this-cookie-name, no token, made-up token: 401; unknown or malformed problem: 404; re-submit replaces; Server-Timing present) |
 | 2026-12-17 | tried and reverted: worker answers before draining | in development it started 311 drains for 150 submissions and end-to-end p95 rose from 9.6s to 30.9s; not shipped |
+| 2026-12-17 | learning, version 7 (held out) | three rules: graded the teacher's way 1% → 100%, other kinds 97% → 98% (was 93% / 96%); one correction: 90% (was 80%); a fourth rule for wrong-operation answers, found by the load tests: 50% → 80%, other kinds 95% → 97%. Tuned on dev first (versions 6 and 7), each held-out run once. `docs/ACCURACY.md` |
+| 2026-12-17 | `npm test`, `npm run test:e2e`, build, after learning v7 | 57/57; e2e passed (13 request checks, then the full flow); build clean |
 
 Everything below was run for real, but on a *harness*: the app's actual route
 handlers, queue, graders, and React components, executed under a plain Node HTTP
