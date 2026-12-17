@@ -15,12 +15,13 @@ import test, { after, before } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
 import type { AddressInfo } from "node:net";
-import { RealGrader } from "./real";
+import { RealGrader, majorityVote } from "./real";
 import { PermanentGraderError, RetryableGraderError, type GradeRequest } from "./types";
 
 type Reply = { status?: number; content?: string; raw?: string; delayMs?: number };
 let next: Reply = {};
 let lastRequest: { headers: http.IncomingHttpHeaders; body: any } | null = null;
+let requests: Array<{ headers: http.IncomingHttpHeaders; body: any }> = [];
 let server: http.Server;
 
 const completion = (content: string) =>
@@ -37,6 +38,7 @@ before(async () => {
     req.on("data", (c) => chunks.push(c));
     req.on("end", () => {
       lastRequest = { headers: req.headers, body: JSON.parse(Buffer.concat(chunks).toString() || "{}") };
+      requests.push(lastRequest);
       const r = next;
       setTimeout(() => {
         res.writeHead(r.status ?? 200, { "content-type": "application/json" });
@@ -243,18 +245,58 @@ test("with no corrections, the prompt and schema are exactly the measured ones",
   assert.ok(!("applied_correction" in body.response_format.json_schema.schema.properties));
 });
 
-test("corrections reach the prompt, and the grader must name the one it follows before grading", async () => {
-  next = { content: JSON.stringify({ transcription: "x", correction_check: "none", applied_correction: 0, criteria: [], summary: "ok" }) };
-  await grader.grade({ ...req, corrections: [correction] });
+test("the grader must write its checks before it awards any marks (v3)", async () => {
+  next = { content: JSON.stringify({ transcription: "x", answer_check: "Working shown: no. Limits: no working, so method and accuracy 0", criteria: [], summary: "ok" }) };
+  const result = await grader.grade(req);
   const { body } = lastRequest!;
+  const props = Object.keys(body.response_format.json_schema.schema.properties);
+  assert.deepEqual(props, ["transcription", "answer_check", "criteria", "summary"], "checks come after reading and before marks");
+  assert.deepEqual(body.response_format.json_schema.schema.required, props);
+  assert.ok(body.messages[0].content.includes("STEP 2 - CHECK"));
+  assert.ok(body.messages[0].content.includes("Limits:"), "the check ends with the limits it triggers");
+  assert.equal(result.answerCheck, "Working shown: no. Limits: no working, so method and accuracy 0", "kept for the teacher's view");
+});
+
+test("with corrections: the marks come from a call that never sees them, the match from a call that only matches", async () => {
+  next = { content: JSON.stringify({ transcription: "x", answer_check: "y", correction_check: "none", applied_correction: 0, criteria: [], summary: "ok" }) };
+  requests = [];
+  await grader.grade({ ...req, corrections: [correction] });
+  assert.equal(requests.length, 4, "the grade and three independent matches, made side by side");
+  const isMatch = (r: any) => r.body.response_format.json_schema.name === "match";
+  const grade = requests.find((r) => !isMatch(r))!;
+  const match = requests.find(isMatch)!;
+  assert.ok(!grade.body.messages[1].content[0].text.includes("CORRECTIONS"), "the grade is exactly the no-corrections grade");
+  assert.ok(!("applied_correction" in grade.body.response_format.json_schema.schema.properties));
+  assert.deepEqual(Object.keys(match.body.response_format.json_schema.schema.properties), [
+    "transcription",
+    "answer_check",
+    "correction_check",
+    "applied_correction",
+  ]);
+  assert.ok(!("criteria" in match.body.response_format.json_schema.schema.properties), "the matcher awards nothing");
+});
+
+test("a correction applies only when a majority of the matches choose it", () => {
+  assert.equal(majorityVote([1, 1, 0]), 1);
+  assert.equal(majorityVote([2, 0, 2]), 2);
+  assert.equal(majorityVote([1, 0, 0]), 0, "one match alone is not enough");
+  assert.equal(majorityVote([1, 2, 0]), 0, "no agreement means no correction");
+  assert.equal(majorityVote([3]), 3);
+  assert.equal(majorityVote([]), 0);
+});
+
+test("corrections reach the matcher's prompt, and it must name the one it follows", async () => {
+  next = { content: JSON.stringify({ transcription: "x", answer_check: "y", correction_check: "none", applied_correction: 0, criteria: [], summary: "ok" }) };
+  requests = [];
+  await grader.grade({ ...req, corrections: [correction] });
+  const { body } = requests.find((r) => r.body.response_format.json_schema.name === "match")!;
   const text = body.messages[1].content[0].text;
   assert.ok(text.includes("THIS TEACHER'S CORRECTIONS"));
-  assert.ok(text.includes("3 x 12 = 36 | 36 - 19 = 17 | 71 buns"), "transcription, flattened to one line");
-  assert.ok(text.includes("You gave 8.5/10 (Method 4/4, Answer 1.5/3, Working shown 3/3). The teacher changed it to 7/10."));
+  assert.ok(text.includes("3 x 12 = 36 | 36 - 19 = 17 | 71 buns"), "the corrected answer, flattened to one line");
+  assert.ok(text.includes("It was given 8.5/10 (Method 4/4, Answer 1.5/3, Working shown 3/3). The teacher changed it to 7/10."));
   assert.ok(text.includes('"A wrong final answer is wrong."'));
+  assert.ok(text.includes("would the teacher give this answer the\n  same mark?"), "the question is whether the same mark applies");
   assert.ok(!text.includes("Ava"), "the classmate's name never goes to the model");
-  const props = Object.keys(body.response_format.json_schema.schema.properties);
-  assert.deepEqual(props.slice(0, 4), ["transcription", "answer_check", "correction_check", "applied_correction"]);
 });
 
 test("a followed correction sets the total by code, not by the model", async () => {

@@ -1,0 +1,368 @@
+{
+  "summary": {
+    "label": "dev-13-copy-x1",
+    "split": "dev",
+    "model": "google/gemini-3.5-flash-lite",
+    "styles": [
+      "copy"
+    ],
+    "corrections": 1,
+    "at": "2026-12-17T14:05:19.584Z",
+    "costUsd": 0.0232,
+    "stoppedForBudget": false,
+    "baseline": {
+      "n": 8,
+      "failed": 0,
+      "teacherStyle": 0.13,
+      "otherKinds": 0,
+      "overall": 0.13,
+      "byKind": {
+        "copy": {
+          "n": 8,
+          "inRange": 0.13,
+          "mean": 8.31,
+          "want": [
+            6,
+            7
+          ]
+        }
+      }
+    },
+    "learned": {
+      "n": 8,
+      "failed": 0,
+      "teacherStyle": 1,
+      "otherKinds": 0,
+      "overall": 1,
+      "byKind": {
+        "copy": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 7,
+          "want": [
+            6,
+            7
+          ]
+        }
+      }
+    }
+  },
+  "corrections": [
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "3 x 12 = 36\n36 - 19 = 17\n71 buns",
+      "modelScore": 8.5,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 3
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1.5
+        }
+      ],
+      "teacherScore": 7,
+      "maxScore": 10,
+      "reason": "If the final answer they write down is wrong, it's wrong. No answer marks, even when the working was right."
+    }
+  ],
+  "results": [
+    {
+      "id": "p03-copy",
+      "kind": "copy",
+      "problem": 3,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the perimeter calculation brilliantly with addition and multiplication."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your number calculations in the working line are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "2 x (8 + 5) = 26\n62 m",
+      "applied": 0,
+      "check": "An answer with correct working leading to a correct intermediate result, but with a final answer that miscopies or reverses the digits (working reached 26, final answer written as 62). -- Correction 1: Correct working with a wrong final answer written down -- yes, because the student's working correctly reached 26, but they wrote down a wrong final answer (62 m) instead, exactly like the corrected example where the working was right (36 - 19 = 17) but a wrong final answer (71) was written down.",
+      "error": null,
+      "costUsd": 0.0027737
+    },
+    {
+      "id": "p05-copy",
+      "kind": "copy",
+      "problem": 5,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations in the working are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n120 pages",
+      "applied": 0,
+      "check": "Correct working with a wrong final answer. Correction 1: Correct working with a wrong final answer -- would the teacher give this answer the same mark? yes, because both have correct working and correct calculations but a wrong final answer written down at the end.",
+      "error": null,
+      "costUsd": 0.0027822000000000003
+    },
+    {
+      "id": "p04-copy",
+      "kind": "copy",
+      "problem": 4,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by multiplying to find the total seats and then subtracting the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n51 seats",
+      "applied": 0,
+      "check": "Correct working with final answer having digits transposed -- would the teacher give this answer the same mark? yes, because the working reached a correct result (15) but the final answer written down was wrong (51 instead of 15), matching the corrected answer's pattern of correct working and a wrong final answer due to digit transposition.",
+      "error": null,
+      "costUsd": 0.0028418000000000002
+    },
+    {
+      "id": "p07-copy",
+      "kind": "copy",
+      "problem": 7,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem correctly by adding the people together and multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations in the working steps are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 x 7 = 175\n$157",
+      "applied": 0,
+      "check": "Correct working with correct internal calculations, but the final answer was incorrectly transcribed or written down differently ($157 instead of 175). -- Correction 1: Correct working with correct internal calculations, but the final answer was written incorrectly (71 instead of 17) -- would the teacher give this answer the same mark? yes, because both have completely correct methods and accurate working, but the final answer was written down wrongly (transposed or incorrect final statement), leading to a loss of final answer marks according to the teacher's rule.",
+      "error": null,
+      "costUsd": 0.0030299
+    },
+    {
+      "id": "p06-copy",
+      "kind": "copy",
+      "problem": 6,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up a great method by multiplying the pizzas by the slices and then dividing by the number of friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 / 6 = 4\n6 slices each",
+      "applied": 0,
+      "check": "Correct working with a final answer that was written down wrongly compared to the value reached. Correction 1: Correct working with a final answer copied or written wrongly -- would the teacher give this answer the same mark? yes, because the student's working was right and reached 4, but the final answer was written down wrongly as 6 instead of 4.",
+      "error": null,
+      "costUsd": 0.0027836
+    },
+    {
+      "id": "p08-copy",
+      "kind": "copy",
+      "problem": 8,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by finding three-quarters of the marbles and subtracting it from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 x 3 = 24\n32 - 24 = 8\n80 not blue",
+      "applied": 0,
+      "check": "Correct working with a correct final value miscopied in the final answer line. -- Correction 1: Correct working with a wrong final answer due to a miscopied number -- would the teacher give this answer the same mark? yes, because the student had correct working but wrote down a wrong final answer (80 instead of 8), which matches the corrected answer's kind of mistake where working was correct but the final answer was wrong.",
+      "error": null,
+      "costUsd": 0.0030434
+    },
+    {
+      "id": "p09-copy",
+      "kind": "copy",
+      "problem": 9,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up and followed a fantastic method by adding all the test scores together and dividing by the number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations for adding the scores and dividing by 3 are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255\n255 $$$$$3 = 85\nmean = 58",
+      "applied": 0,
+      "check": "Correct working with correct intermediate calculations, but final answer written down incorrectly. -- Correction 1: Correct working with correct intermediate calculations, but final answer written down incorrectly -- would the teacher give this answer the same mark? yes, because the student's working correctly calculated 85, but then wrote down a wrong final answer (58), fitting the exact situation in Correction 1 where correct working leads to a result that is transcribed wrongly as the final answer.",
+      "error": null,
+      "costUsd": 0.0029925
+    },
+    {
+      "id": "p10-copy",
+      "kind": "copy",
+      "problem": 10,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding the 20% discount and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations for finding the discount and subtracting it are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "0.2 x 45 = 9\n45 - 9 = 36\n$63",
+      "applied": 0,
+      "check": "Correct working with a wrong final answer due to digit transposition. Correction 1: Correct working with a wrong final answer due to digit transposition -- would the teacher give this answer the same mark? yes, because both answers have correct working and accurate calculations, but the final answer written down is wrong (digits transposed from 36 to 63, just as 71 was transposed from 17).",
+      "error": null,
+      "costUsd": 0.0029222
+    }
+  ]
+}

@@ -257,6 +257,7 @@ export const PROBLEMS = [
     wrong_op: ["2/3 + 1/4 = 3/7"],
     partial: ["2/3 = 8/12", "1/4 = 3/12"],
     wrong_bare: ["3/7"],
+    answer: ["11/12"],
     override: { wrong_op: [0, 2], partial: [3, 6] },
   },
   {
@@ -269,6 +270,7 @@ export const PROBLEMS = [
     wrong_op: ["30 ÷ 3 = 10", "10 girls"],
     partial: ["2 + 3 = 5", "30 ÷ 5 = 6"],
     wrong_bare: ["12"],
+    answer: ["18 girls"],
   },
   {
     n: 18, prompt: "Solve 3x + 5 = 26. Show your working.",
@@ -305,20 +307,142 @@ export const PROBLEMS = [
     partial: ["4 × 3 = 12"],
     wrong_bare: ["12"],
   },
+  // ---------------------------------------------------------------------------
+  // Problems 21-30: the FRESH held-out split (added 2026-12-17). Written after
+  // problems 11-20 had been graded many times during tuning, so that a final
+  // score could be measured on work no instruction was ever tuned against.
+  // Never used for tuning; graded once per shipped version.
+  {
+    n: 21, prompt: "Leo buys 3 notebooks that cost $2.40 each. He pays with a $20 bill. How much change does he get? Show your working.",
+    key: "$12.80", method: "multiply 3 x 2.40, then subtract from 20",
+    full: ["3 × 2.40 = 7.20", "20 − 7.20 = 12.80", "$12.80"],
+    alt: ["2.40 + 2.40 + 2.40 = 7.20", "$20 − $7.20 = $12.80"],
+    slip: ["3 × 2.40 = 7.40", "20 − 7.40 = 12.60", "$12.60"],
+    copy: ["3 × 2.40 = 7.20", "20 − 7.20 = 12.80", "$21.80"],
+    wrong_op: ["3 + 2.40 = 5.40", "20 − 5.40 = 14.60", "$14.60"],
+    partial: ["3 × 2.40 = 7.20", "$7.20"],
+    wrong_bare: ["$7.20"],
+  },
+  {
+    n: 22, prompt: "A garden is 9 m long and 6 m wide. A fence goes all the way around it. How long is the fence? Show your working.",
+    key: "30 m", method: "perimeter = 2 x (length + width)",
+    full: ["P = 2 × (9 + 6)", "2 × 15 = 30", "30 m"],
+    alt: ["9 + 6 + 9 + 6 = 30", "30 m"],
+    slip: ["P = 2 × (9 + 6)", "2 × 15 = 25", "25 m"],
+    copy: ["P = 2 × (9 + 6)", "2 × 15 = 30", "fence = 20 m"],
+    wrong_op: ["9 × 6 = 54", "54 m"],
+    partial: ["9 + 6 = 15", "15 m"],
+    wrong_bare: ["54"],
+  },
+  {
+    n: 23, prompt: "Sam's book has 200 pages. He has read 32 pages. If he reads 24 pages a day, how many more days will it take him to finish? Show your working.",
+    key: "7 days", method: "subtract 32 from 200, then divide by 24",
+    full: ["200 − 32 = 168", "168 ÷ 24 = 7", "7 days"],
+    alt: ["24 × 7 = 168", "32 + 168 = 200", "7 days"],
+    slip: ["200 − 32 = 178", "178 ÷ 24 ≈ 7.4", "7.4 days"],
+    copy: ["200 − 32 = 168", "168 ÷ 24 = 7", "70 days"],
+    wrong_op: ["200 + 32 = 232", "232 ÷ 24 ≈ 9.7", "9.7 days"],
+    partial: ["200 − 32 = 168", "168 pages left"],
+    wrong_bare: ["168"],
+  },
+  {
+    n: 24, prompt: "Mia scored 18 out of 24 on a quiz. What percentage did she score? Show your working.",
+    key: "75%", method: "write 18/24 as a fraction or decimal, then convert to a percentage",
+    full: ["18/24 = 3/4", "3/4 = 75%", "75%"],
+    alt: ["18 ÷ 24 = 0.75", "0.75 × 100 = 75%"],
+    slip: ["18 ÷ 24 = 0.7", "0.7 × 100 = 70", "70%"],
+    copy: ["18/24 = 3/4", "3/4 = 75%", "57%"],
+    wrong_op: ["24 − 18 = 6", "6%"],
+    partial: ["18/24 = 3/4"],
+    wrong_bare: ["6%"],
+  },
+  {
+    n: 25, prompt: "Two angles of a triangle are 48° and 75°. What is the third angle? Show your working.",
+    key: "57°", method: "add the two angles, then subtract from 180",
+    full: ["48 + 75 = 123", "180 − 123 = 57", "57°"],
+    alt: ["180 − 48 = 132", "132 − 75 = 57", "57°"],
+    slip: ["48 + 75 = 113", "180 − 113 = 67", "67°"],
+    copy: ["48 + 75 = 123", "180 − 123 = 57", "75°"],
+    wrong_op: ["75 − 48 = 27", "27°"],
+    partial: ["48 + 75 = 123"],
+    wrong_bare: ["123°"],
+  },
+  {
+    n: 26, prompt: "Tom is 3 times as old as his sister. Their ages add up to 32. How old is Tom? Show your working.",
+    key: "24", method: "split 32 into 4 equal parts (1 for the sister, 3 for Tom), then take 3 parts",
+    full: ["sister = 1 part, Tom = 3 parts", "32 ÷ 4 = 8", "Tom = 3 × 8 = 24"],
+    alt: ["x + 3x = 32", "4x = 32, x = 8", "Tom = 24"],
+    slip: ["32 ÷ 4 = 9", "Tom = 3 × 9 = 27"],
+    copy: ["32 ÷ 4 = 8", "Tom = 3 × 8 = 24", "Tom is 42"],
+    wrong_op: ["32 ÷ 3 ≈ 10.7", "Tom is 10.7"],
+    partial: ["sister = 1 part, Tom = 3 parts", "32 ÷ 4 = 8"],
+    wrong_bare: ["8"],
+    answer: ["Tom is 24"],
+  },
+  {
+    n: 27, prompt: "A car uses 6 litres of fuel for every 100 km. How much fuel does it use on a 350 km trip? Show your working.",
+    key: "21 litres", method: "350 is 3.5 lots of 100 km, so multiply 6 by 3.5",
+    full: ["350 ÷ 100 = 3.5", "3.5 × 6 = 21", "21 litres"],
+    alt: ["300 km uses 18 L", "50 km uses 3 L", "18 + 3 = 21 litres"],
+    slip: ["350 ÷ 100 = 3.5", "3.5 × 6 = 24", "24 litres"],
+    copy: ["350 ÷ 100 = 3.5", "3.5 × 6 = 21", "12 litres"],
+    wrong_op: ["350 − 100 = 250", "250 ÷ 6 ≈ 41.7", "41.7 litres"],
+    partial: ["350 ÷ 100 = 3.5"],
+    wrong_bare: ["3.5"],
+  },
+  {
+    n: 28, prompt: "Work out 4 + 6 × 3 − 8 ÷ 2. Show your working.",
+    key: "18", method: "multiply and divide first (6 x 3 and 8 ÷ 2), then add and subtract",
+    full: ["6 × 3 = 18", "8 ÷ 2 = 4", "4 + 18 − 4 = 18"],
+    alt: ["4 + 18 − 4", "= 22 − 4 = 18"],
+    slip: ["6 × 3 = 18", "8 ÷ 2 = 4", "4 + 18 − 4 = 16"],
+    copy: ["6 × 3 = 18", "8 ÷ 2 = 4", "4 + 18 − 4 = 18", "answer: 81"],
+    wrong_op: ["4 + 6 = 10", "10 × 3 = 30", "30 − 8 = 22", "22 ÷ 2 = 11"],
+    partial: ["6 × 3 = 18", "8 ÷ 2 = 4"],
+    wrong_bare: ["11"],
+    answer: ["18"],
+  },
+  {
+    n: 29, prompt: "A rectangle has an area of 48 cm² and a width of 6 cm. What is its length? Show your working.",
+    key: "8 cm", method: "area = length x width, so divide 48 by 6",
+    full: ["A = l × w", "48 = l × 6", "l = 48 ÷ 6 = 8", "8 cm"],
+    alt: ["6 × 8 = 48", "so length = 8 cm"],
+    slip: ["48 = l × 6", "l = 48 ÷ 6 = 9", "9 cm"],
+    copy: ["48 = l × 6", "l = 48 ÷ 6 = 8", "length = 80 cm"],
+    wrong_op: ["48 − 6 = 42", "42 cm"],
+    partial: ["A = l × w", "48 = l × 6"],
+    wrong_bare: ["42"],
+  },
+  {
+    n: 30, prompt: "Kai saves $15 a week. He already has $40. How many weeks until he has $130? Show your working.",
+    key: "6 weeks", method: "subtract 40 from 130, then divide by 15",
+    full: ["130 − 40 = 90", "90 ÷ 15 = 6", "6 weeks"],
+    alt: ["40 + 15 × 6 = 40 + 90 = 130", "6 weeks"],
+    slip: ["130 − 40 = 80", "80 ÷ 15 ≈ 5.3", "5.3 weeks"],
+    copy: ["130 − 40 = 90", "90 ÷ 15 = 6", "9 weeks"],
+    wrong_op: ["130 + 40 = 170", "170 ÷ 15 ≈ 11.3", "11.3 weeks"],
+    partial: ["130 − 40 = 90", "$90 more"],
+    wrong_bare: ["90"],
+  },
 ];
 
-/** All 240 items, with the derived kinds filled in. */
+/** All 360 items, with the derived kinds filled in. */
 export function items() {
   const out = [];
   for (const p of PROBLEMS) {
-    const split = p.n <= 10 ? "dev" : "test";
+    const split = p.n <= 10 ? "dev" : p.n <= 20 ? "test" : "fresh";
     const lines = {
       full: p.full,
       alt: p.alt,
       messy: p.full,
       // A crossed-out wrong attempt, then the correct working.
       crossout: [{ text: p.wrong_op[0], strike: true }, ...p.full],
-      answer_only: [p.full[p.full.length - 1]],
+      // The final answer on its own. Taken from the last line of the full
+      // working unless the problem names it: for p16 and p17 that last line
+      // was itself working ("8/12 + 3/12 = 11/12", "3 × 6 = 18 girls"), so
+      // their "answer only" items showed working and were labelled 2-4.
+      // Found and fixed 2026-12-17; see docs/ACCURACY.md.
+      answer_only: p.answer ?? [p.full[p.full.length - 1]],
       slip: p.slip,
       copy: p.copy,
       wrong_op: p.wrong_op,

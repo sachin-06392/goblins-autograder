@@ -68,6 +68,8 @@ export type GradeResult = {
   appliedCorrection?: number;
   /** The grader's own account of whether any correction matched, and why. */
   correctionCheck?: string;
+  /** The facts the grader wrote down before awarding marks (prompt v3+). */
+  answerCheck?: string;
 };
 
 export type GraderMode = "real" | "mock" | "replay";

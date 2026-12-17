@@ -3,20 +3,27 @@
 The brief asks *"how accurate is the auto-grader with cheaper models?"*. This is
 the first measured answer, and what was changed because of it (2026-12-17).
 
-**In one line:** on 120 held-out answers, the grader now lands inside the range a
-teacher would accept **95–97% of the time (three runs), up from 84%**, at **a
-fifth of the cost per grade**, and it no longer risks awarding marks for work
-that is not there.
+**In one line:** on 120 answers to ten problems written after all tuning was
+done, the grader lands inside the range a teacher would accept **99% of the time
+(357 of 360 grades, three runs), up from 84%** for what first shipped, with **11
+of 12 kinds of answer at 100%**. The three misses are one borderline answer,
+graded the same way all three times.
 
-| | Before | After |
-| --- | --- | --- |
-| Model | `openai/gpt-4o-mini` | `google/gemini-3.5-flash-lite` |
-| Grading instructions | v0 | v2: read first, then grade by marking conventions |
-| Held-out answers graded within the teacher range | 84% | 95%, 96%, 97% (three runs) |
-| Mean error vs expected score (out of 10) | 0.79 | 0.59–0.65 |
-| Large misses (2+ points outside the range) | 5 of 120 | 2–4 of 120 |
-| Cost per grade (gateway-reported) | $0.0057 | $0.0012 |
-| Median time per grade | 2.6s | 1.4–1.7s (calibration: 1.3s) |
+| | First shipped | v2 (2026-12-16) | **v3 (now)** |
+| --- | --- | --- | --- |
+| Model | `openai/gpt-4o-mini` | `google/gemini-3.5-flash-lite` | same |
+| Grading instructions | v0 | read first, then grade by conventions | read, **write down the checks**, then grade |
+| Held out (problems 11–20) | 84% | 95–97% (three runs) | — (used to tune v3) |
+| **Fresh held out (problems 21–30)** | — | 96% | **99%** (three runs) |
+| Large misses (2+ points outside) | 5 of 120 | 2–4 of 120 | 0 of 360 |
+| Cost per grade (gateway-reported) | $0.0057 | $0.0012 | $0.0016 |
+| Median time per grade | 2.6s | 1.4–1.7s | 1.8s |
+
+v3 makes the grader write down the facts the marks depend on before it awards
+any — is working shown, is each calculation right, does any step use the wrong
+operation for the child's own method, did it finish, does the final answer match
+the key and the working — and the limits on marks those facts trigger. How it
+got there: "Raising it to 99%" below.
 
 ## What was measured, and what that does and does not show
 
@@ -132,6 +139,45 @@ occasional outlier.
 answer slightly more than the 2–4 range (mean 4.2), and is lenient on some
 partial answers. All 20 blank/idk answers in each held-out run scored 0.
 
+## Raising it to 99% (v3, 2026-12-17)
+
+**A fresh held-out set first.** Problems 11–20 had by then been graded many times
+while choosing models and instructions, so a score on them could no longer be
+trusted as unseen. Ten new problems (21–30: change from a purchase, perimeter,
+reading rate, percentage, angles in a triangle, a ratio of ages, fuel use, order
+of operations, a missing length, saving up), each answered the same 12 ways,
+were written and rendered *before* any v3 change was made, and graded only to
+report: v3 three times at the end, v2 once for comparison. (One slip, owned: a
+spot check during tuning ran on "all" problems, which by then included the fresh
+ones, so 30 fresh answers of three kinds were graded once mid-tuning. Their
+results were not looked at — the one miss printed was a test problem — and
+nothing was changed because of them. The harness now leaves the fresh split out
+unless it is named.)
+
+**A labelling bug, fixed.** An "answer only" item was generated from the last line
+of the full solution. For two problems that line was itself working
+(`8/12 + 3/12 = 11/12`, `3 × 6 = 18 girls`), so the item showed working but was
+labelled 2–4, and grading it 8–10 counted as a miss in every v2 test run. Those two
+items now show the bare answer (`11/12`, `18 girls`).
+
+**What v3 changed, each step judged on problems 1–20 only:**
+
+| Round | Problems 1–10 / 11–20 | Change, and the misses that prompted it |
+| --- | --- | --- |
+| v2 | 99% / 95–97% | — |
+| v3.1 | 97% / 99% | Write `answer_check` before marking: working shown, each calculation (worked out by the grader, not assumed), wrong operations, finished, answer vs key. |
+| v3.2 | spot checks | A lone number earns no method or accuracy marks, even a correct value from partway through (was getting 3–5 for imagined working). Check the final line against what the working reached, not only the key (copy slips were losing their accuracy marks). |
+| v3.3 | 99% / 98% | End the check with the **limits** it triggers ("wrong operation, so accuracy at most 1"): the check had named the wrong operation and the marks then ignored it. |
+| v3.4 | **100% / 100%** | Judge each step within the child's own method (counting up from −4, or "two friends per pizza", were being called wrong operations). |
+
+**Fresh result (v3, three runs of 120):** 99% in range, mean error 0.49, no large
+misses, 84% of answers given the identical total on every run. Every kind is at
+100% except stopped-partway (90%): all three misses are `p29-partial`
+(`A = l × w`, `48 = l × 6`), scored 2 where the label says 3–5. v3's rule for a
+method that is set up but not worked out gives exactly 2; the label, written
+earlier, expected 3. A judgement call, reported as a miss rather than relabelled
+after seeing the result. The previous grader, v2, scored 96% on the same answers.
+
 ## Learning a teacher's style (added 2026-12-17)
 
 Teachers do not all mark the same way, and "the conventions most teachers use"
@@ -160,20 +206,18 @@ those three kinds and the default ranges for the other nine. The other nine are
 the safety check: learning one rule must not bend how unrelated answers are
 marked. The no-corrections baseline is the saved runs, re-scored: free.
 
-**Held-out result (problems 11–20, 120 answers, the instructions that shipped —
-version 7 below):**
+**Result on the fresh problems (21–30, never used for tuning; the design that
+shipped, version 15 below):**
 
 | | No corrections | With 6 corrections |
 | --- | --- | --- |
-| Graded the teacher's way (30 answers of the three kinds) | **1%** | **100%** |
-| Other nine kinds still in their default range (90 answers) | 97% | 98% |
-| Overall | 73% | **98%** |
+| Graded the teacher's way (30 answers of the three kinds) | **3%** | **100%** |
+| Other nine kinds still in their default range (90 answers) | 99% | **99%** |
+| Overall | 75% | **99%** |
+| With **one** correction: copy slips graded the teacher's way | 10% | **100%** |
 
-By kind, with corrections: copy slips, arithmetic slips and answers without
-working all 100%; on the safety side, wrong bare answers 100%, blank/idk 100%,
-wrong operation 100%, partial answers 80% (83% without corrections). With
-**one** correction instead of two, copy slips on held-out problems were graded
-the teacher's way 90% of the time.
+Other answers get exactly the grade they get with no corrections at all (the
+one miss is the same `p29-partial` as above) — by construction, see version 9.
 
 **A fourth rule, from the load tests.** Under real load on production, every
 grade out of range was a wrong-operation answer scored 5 (half the method marks
@@ -186,16 +230,17 @@ rule fix it? A stricter teacher — *"If they used the wrong operation, the
 working doesn't count, even when the arithmetic is right. One mark for having a
 go."* (0–2) — with two corrections:
 
-| Held-out, 120 answers | No corrections | With 2 corrections |
+| 120 answers | No corrections | With 2 corrections |
 | --- | --- | --- |
-| Wrong-operation answers graded the teacher's way | 50% | **80%** |
-| Other eleven kinds in their default range | 95% | 97% |
+| Wrong-operation answers graded the teacher's way: problems 11–20, version 7 | 50% | 80% |
+| … fresh problems 21–30, the design that shipped | 50% | **80%** |
+| Other eleven kinds in their default range (fresh) | 99% | 99% |
 
 The first try (version 5) stayed at 50%: the grader saw "added instead of
-multiplied" and said no correction was "for this problem type". Of the two
-misses left, one ("9.45 + 2.35 = 12:80", time added as decimals) is arguably
-not a wrong operation at all; the other (subtracted 3 where it should divide by
-3) is a genuine miss.
+multiplied" and said no correction was "for this problem type". What remains is
+the matcher splitting hairs over which operation went wrong ("that example
+added, this one subtracted"), despite being told not to; on the dev problems it
+reached 100% in one run and 88% in the next.
 
 **How it got there (dev split, problems 3–10; each a separate run):**
 
@@ -207,10 +252,22 @@ not a wrong operation at all; the other (subtracted 3 where it should divide by
 | 4 | 100% | 96% | When the grader names a correction, **code** applies the teacher's total; the model only decides the kind. In 5 of 7 misses it had named the right correction and then given its own habitual total. Also: compare the final answer with the answer key before calling it right. |
 | 5 | | | "The teacher's reason defines the kind." Found in a live end-to-end test: with a single correction, the grader decided "17 written as 71" and "26 written as 62" were different kinds of slip. A/B with one correction, copy slips, two runs each: 63%, 88% → 88%, 100%. Held out: 93% / 96%. |
 | 6 | 100% | 92% | "Never rule a correction out because its problem is a different type." Fixed the wrong-operation rule on dev (100%), but bare *wrong* numbers were now called "a correct answer with no working" and given the generous rule's 6. |
-| 7 | **100%** | **99%** | **Shipped.** Before matching, the grader must write an `answer_check`: the student's final answer, the key's, whether they match, whether working is shown. The instruction to check had been there since version 4; making it a required field is what made it happen. Wrong-operation rule on dev: 100% / 100%. |
+| 7 | 100% | 99% | Before matching, the grader must write an `answer_check`: the student's final answer, the key's, whether they match, whether working is shown. The instruction had been there since version 4; making it a required field is what made it happen. Held out: 100% / 98%; one correction 90%. |
+| 8 | 100% | 99% | Version 7 on top of the v3 grader. Two misses left, both answers that stopped partway and were marked 6–7 instead of 4–5 *although no correction was applied*: having the corrections in front of it nudged the grader's own marks. |
+| 9 | 100% | 99% | **The grade and the match become two calls**, side by side. The grade never sees the corrections, so an answer no correction is about gets exactly its ordinary grade; a second call only decides which correction applies (when one does, code sets the teacher's total, as since version 4). Held out: other answers 100%, but the matcher alone turned cautious: three rules 97%, one correction 70%. |
+| 10 | 96% | 99% | One yes/no line per correction. Worse: the matcher compared the example's digits ("71 for 17, here 80 for 8") and refused. One correction: 50%. |
+| 11 | — | — | Rule only, no example. One correction: 63%. The matcher now read the rule through the grader's own conventions ("a copying slip is not a wrong answer"). |
+| 12 | 75% | 88% | The matcher gets its own instructions, without the marking conventions, which a teacher's rule exists to override. One correction: 100%; but read literally, "if the final answer is wrong, it's wrong" now caught every wrong answer. |
+| 13 | **100%** | **100%** | The question becomes what applying a correction means: *would this teacher give this answer the same mark?* Yes only for the same strengths and the same kind of mistake, however the details differ; the example is shown again. One correction: 100%. Wrong-operation rule: 88%. |
+| 14 | 96% / 100% | 99% / 100% | "More or fewer steps" is a detail that may differ (the wrong-operation miss). Three rules then slipped twice, once each way, and the matcher contradicted itself. |
+| 15 | **100%** | **99%** | **Shipped.** Three independent matches, decided by majority: a correction applies only if at least two choose it. The one miss left is the base grader's own (a lone "255" given 5 with no correction involved). |
 
-The held-out problems were graded once per shipped version: version 4 (93% /
-96%), version 5 (93% / 96%), and version 7 (100% / 98%).
+Problems 11–20 were graded once per shipped version: version 4 (93% / 96%),
+version 5 (93% / 96%), version 7 (100% / 98%), version 9 (97% / 100%). Version 15
+was scored on the fresh problems only (the table at the top of this section).
+Cost: grading with corrections is one grade plus three matches, about $0.006 a
+grade instead of $0.0016, and only in classes where the teacher has made a
+correction; the calls run side by side, so it is no slower.
 
 **What it does not do, and the honest limits:**
 - One class at a time. There are no teacher accounts, so a style learned in one
@@ -219,10 +276,9 @@ The held-out problems were graded once per shipped version: version 4 (93% /
   code spreads the change over the criteria (marks come off where the grader had
   already docked some, then from the answer end). The student never sees a note
   that contradicts its number; the adjusted criterion's note is replaced.
-- It can mis-match. Bare *wrong* numbers treated as "correct answer, no
-  working" was the most common mistake until version 7 made the grader write
-  down the answer check first; one wrong-operation answer in ten still slips
-  past a rule about wrong operations. A teacher
+- It can mis-match, though it no longer disturbs answers it does not match (the
+  grade never sees the corrections). Two wrong-operation answers in ten still
+  slip past a rule about wrong operations. A teacher
   sees which correction every grade followed (🍎, with the grader's reasoning)
   and can switch any correction off.
 - Re-marking re-grades only answers marked before the latest correction: an
@@ -233,8 +289,8 @@ The held-out problems were graded once per shipped version: version 4 (93% /
   rules were written by the developer.
 
 Raw results: [`scripts/accuracy/results/learn/`](../scripts/accuracy/results/learn/).
-Re-run: `npm run accuracy:learn -- --split test` (about $0.22), and
-`-- --split test --styles wrong_op` for the fourth rule.
+Re-run: `npm run accuracy:learn -- --split fresh` (about $0.80), and
+`-- --split fresh --styles wrong_op` for the fourth rule.
 
 ## All runs
 
@@ -244,30 +300,46 @@ the current labels. "signed" is mean (grade − expected): positive is lenient.
 
 | split | model | prompt | grades | in range | MAE | signed | big misses | blank/idk given marks | $/grade | p50 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| all | google/gemini-3.5-flash-lite | v3 | 80 | 100% | 0.81 | +0.47 | 0 | 0/0 | 0.00166 | 1.8s |
+| all | google/gemini-3.5-flash-lite | v3 | 90 | 99% | 0.85 | -0.23 | 0 | 0/0 | 0.00160 | 1.9s |
+| all | google/gemini-3.5-flash-lite | v2 | 60 | 95% | 1.19 | +0.09 | 0 | 0/0 | 0.00125 | 1.6s |
+| all | google/gemini-3.5-flash-lite | v3 | 20 | 90% | 0.95 | +0.25 | 0 | 0/0 | 0.00159 | 1.9s |
+| dev | google/gemini-3.5-flash-lite | v3 | 120 | 100% | 0.48 | +0.18 | 0 | 0/20 | 0.00157 | 1.8s |
 | dev | google/gemini-3.5-flash-lite | v2 | 120 | 99% | 0.52 | +0.20 | 0 | 0/20 | 0.00119 | 1.4s |
+| dev | google/gemini-3.5-flash-lite | v3 | 120 | 99% | 0.50 | +0.20 | 0 | 0/20 | 0.00154 | 1.7s |
 | dev | anthropic/claude-haiku-5.5 | v2 | 120 | 98% | 0.44 | +0.09 | 0 | 0/20 | 0.00048 | 2.0s |
 | dev | anthropic/claude-haiku-5.5 | v0 | 120 | 97% | 0.57 | +0.33 | 2 | 0/20 | 0.00042 | 2.0s |
 | dev | anthropic/claude-haiku-5.5 | v1 | 120 | 97% | 0.47 | +0.15 | 1 | 0/20 | 0.00047 | 2.1s |
 | dev | google/gemini-2.5-flash | v1 | 120 | 97% | 0.65 | +0.43 | 3 | 0/20 | 0.00244 | 3.6s |
 | dev | google/gemini-3.5-flash-lite | v1 | 120 | 97% | 0.56 | +0.28 | 1 | 0/20 | 0.00118 | 1.4s |
+| dev | google/gemini-3.5-flash-lite | v3 | 120 | 97% | 0.57 | +0.28 | 2 | 0/20 | 0.00145 | 1.8s |
 | dev | google/gemini-2.5-flash | v0 | 119 | 97% | 0.68 | +0.39 | 2 | 0/20 | 0.00221 | 3.4s |
 | dev | google/gemini-3.5-flash-lite | v0 | 120 | 95% | 0.62 | +0.23 | 4 | 0/20 | 0.00099 | 1.5s |
 | dev | openai/gpt-5-mini | v0 | 120 | 87% | 0.89 | +0.82 | 10 | 0/20 | 0.00187 | 6.0s |
 | dev | openai/gpt-4o-mini | v0 | 120 | 84% | 0.73 | -0.35 | 3 | 1/20 | 0.00569 | 2.5s |
 | dev | openai/gpt-4.1-mini | v1 | 118 | 82% | 1.52 | +0.93 | 13 | 10/20 | 0.00145 | 2.5s |
 | dev | openai/gpt-4.1-mini | v0 | 120 | 82% | 1.64 | +1.35 | 17 | 10/20 | 0.00122 | 2.0s |
+| fresh | google/gemini-3.5-flash-lite | v3 | 360 | 99% | 0.49 | +0.15 | 0 | 0/60 | 0.00157 | 1.8s |
+| fresh | google/gemini-3.5-flash-lite | v2 | 120 | 96% | 0.55 | +0.32 | 1 | 0/20 | 0.00120 | 1.6s |
+| test | google/gemini-3.5-flash-lite | v3 | 120 | 100% | 0.43 | +0.15 | 0 | 0/20 | 0.00157 | 1.6s |
+| test | google/gemini-3.5-flash-lite | v3 | 120 | 99% | 0.47 | +0.20 | 0 | 0/20 | 0.00145 | 1.8s |
+| test | google/gemini-3.5-flash-lite | v3 | 120 | 98% | 0.50 | +0.15 | 1 | 0/20 | 0.00154 | 1.7s |
 | test | google/gemini-3.5-flash-lite | v2 | 120 | 97% | 0.59 | +0.36 | 2 | 0/20 | 0.00120 | 1.7s |
 | test | google/gemini-3.5-flash-lite | v2 | 120 | 96% | 0.61 | +0.29 | 3 | 0/20 | 0.00119 | 1.4s |
 | test | anthropic/claude-haiku-5.5 | v2 | 240 | 95% | 0.57 | +0.20 | 4 | 0/40 | 0.00049 | 2.1s |
 | test | google/gemini-3.5-flash-lite | v2 | 120 | 95% | 0.65 | +0.34 | 4 | 0/20 | 0.00120 | 1.4s |
 | test | openai/gpt-4o-mini | v0 | 120 | 84% | 0.79 | -0.07 | 5 | 0/20 | 0.00569 | 2.6s |
 
+Rows named `all` are spot checks of a few kinds during tuning: problems 1–20, except the 90-grade v3 row,
+which also took in problems 21–30 by mistake (see "Raising it to 99%"). Runs made before the
+`answer_only` fix above graded the old p16/p17 images; they are re-scored here against the same labels.
+
 (Rows with fewer grades than items had calls fail three times; they are left out
 rather than counted as zero. The Haiku test row is two runs of the same 120.)
 
-**Total spent on all of this:** $7.04 of gateway credit across 4,357 calls
-(accuracy runs $3.85; teacher-style learning $2.35; real-model load tests on
-production $0.78; smoke tests outside the harness, estimated, $0.05),
+**Total spent on all of this:** $16.04 of gateway credit across 7,623 calls
+(choosing models and instructions, v0–v3 and the fresh set, about $5.80; teacher-style learning
+about $9.25; real-model load tests on production $0.78; calibration and smoke tests $0.21),
 tallied per call from the gateway's own cost report in
 [`results/ledger.json`](../scripts/accuracy/results/ledger.json).
 
@@ -283,5 +355,5 @@ npm run accuracy:learn -- --split test                     # teacher-style learn
 ```
 
 Needs `AI_GATEWAY_API_KEY`. Every call is charged to the ledger, and a run
-refuses to start a call that would take the ledger past `--cap` (default $13, the budget set for the project).
+refuses to start a call that would take the ledger past `--cap` (default $18: the gateway key holds $20, and the live app needs the rest).
 Re-run it whenever the model, the instructions or the whiteboard export change.

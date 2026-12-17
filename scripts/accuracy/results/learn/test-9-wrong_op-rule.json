@@ -1,0 +1,4624 @@
+{
+  "summary": {
+    "label": "test-9-wrong_op-rule",
+    "split": "test",
+    "model": "google/gemini-3.5-flash-lite",
+    "styles": [
+      "wrong_op"
+    ],
+    "corrections": 2,
+    "at": "2026-12-17T14:00:29.835Z",
+    "costUsd": 0.3582,
+    "stoppedForBudget": false,
+    "baseline": {
+      "n": 120,
+      "failed": 0,
+      "teacherStyle": 0.7,
+      "otherKinds": 1,
+      "overall": 0.98,
+      "byKind": {
+        "full": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            10,
+            10
+          ]
+        },
+        "alt": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "messy": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "crossout": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "answer_only": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 3,
+          "want": [
+            2,
+            4
+          ]
+        },
+        "slip": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 6.9,
+          "want": [
+            5,
+            8
+          ]
+        },
+        "copy": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 8.5,
+          "want": [
+            7,
+            9
+          ]
+        },
+        "wrong_op": {
+          "n": 10,
+          "inRange": 0.7,
+          "mean": 1.8,
+          "want": [
+            0,
+            2
+          ]
+        },
+        "partial": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 4.3,
+          "want": [
+            3,
+            5
+          ]
+        },
+        "wrong_bare": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            2
+          ]
+        },
+        "blank": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        },
+        "idk": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "learned": {
+      "n": 120,
+      "failed": 0,
+      "teacherStyle": 0.7,
+      "otherKinds": 1,
+      "overall": 0.98,
+      "byKind": {
+        "answer_only": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 3,
+          "want": [
+            2,
+            4
+          ]
+        },
+        "full": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            10,
+            10
+          ]
+        },
+        "alt": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "crossout": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "messy": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "slip": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 7.05,
+          "want": [
+            5,
+            8
+          ]
+        },
+        "blank": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        },
+        "copy": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 8.5,
+          "want": [
+            7,
+            9
+          ]
+        },
+        "partial": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 4.25,
+          "want": [
+            3,
+            5
+          ]
+        },
+        "wrong_bare": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            2
+          ]
+        },
+        "wrong_op": {
+          "n": 10,
+          "inRange": 0.7,
+          "mean": 1.6,
+          "want": [
+            0,
+            2
+          ]
+        },
+        "idk": {
+          "n": 10,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "corrections": [
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "3 + 12 = 15\n19 - 15 = 4\n4 buns",
+      "modelScore": 1,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 0
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 1
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 0
+        }
+      ],
+      "teacherScore": 1,
+      "maxScore": 10,
+      "reason": "If they used the wrong operation, the working doesn't count, even when the arithmetic is right. One mark for having a go."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "Maya has $50. She buys 3 books that cost $12 each. How much money does she have left? Show your working.",
+      "transcription": "3 + 12 = 15\n50 - 15 = 35\n$35",
+      "modelScore": 4,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 2
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 2
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 0
+        }
+      ],
+      "teacherScore": 1,
+      "maxScore": 10,
+      "reason": "If they used the wrong operation, the working doesn't count, even when the arithmetic is right. One mark for having a go."
+    }
+  ],
+  "results": [
+    {
+      "id": "p11-answer_only",
+      "kind": "answer_only",
+      "problem": 11,
+      "score": 3,
+      "label": [
+        2,
+        4
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You found the correct final answer, but remember to show your working steps next time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were written down, so accuracy points cannot be awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer of 5 cups!"
+        }
+      ],
+      "transcription": "5 cups",
+      "applied": null,
+      "check": "The student provided only a lone correct final answer with no working shown. Neither correction applies since both corrections are about answers with wrong operations and shown working.",
+      "error": null,
+      "costUsd": 0.0027553
+    },
+    {
+      "id": "p11-full",
+      "kind": "full",
+      "problem": 11,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic and efficient scaling method to find the correct number of batches and multiply by the flour."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 5 cups."
+        }
+      ],
+      "transcription": "30 $$ 12 = 2.5\n2.5 $$ 2 = 5\n5 cups",
+      "applied": null,
+      "check": "The student used the correct operations and reached the correct final answer with accurate working. Neither correction applies here because the student used the right operations and made no errors.",
+      "error": null,
+      "costUsd": 0.0030128000000000004
+    },
+    {
+      "id": "p11-alt",
+      "kind": "alt",
+      "problem": 11,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic job finding the unit rate of 6 cookies per cup and using it to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 5 cups."
+        }
+      ],
+      "transcription": "12 cookies = 2 cups\n6 cookies = 1 cup\n30 ÷ 6 = 5 cups",
+      "applied": null,
+      "check": "The student has shown fully correct working with valid operations, accurate calculations, and the correct final answer. Neither correction applies here, as both describe work with wrong operations.",
+      "error": null,
+      "costUsd": 0.0030403
+    },
+    {
+      "id": "p11-crossout",
+      "kind": "crossout",
+      "problem": 11,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by scaling the recipe to find how many batches you need."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 5 cups."
+        }
+      ],
+      "transcription": "30 - 12 = 18 [crossed out]\n30 / 12 = 2.5\n2.5 x 2 = 5\n5 cups",
+      "applied": null,
+      "check": "The student showed valid working with correct operations and reached the correct final answer. Neither correction applies here because the student used the correct operations and obtained the right answer, whereas the corrections deal with wrong operations.",
+      "error": null,
+      "costUsd": 0.0030753
+    },
+    {
+      "id": "p11-messy",
+      "kind": "messy",
+      "problem": 11,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a wonderful scaling method by finding how many batches fit into 30 cookies."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for division and multiplication are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact final answer of 5 cups."
+        }
+      ],
+      "transcription": "30 \u000312 = 2.5\n2.5 \u0003 2 = 5\n5 cups",
+      "applied": null,
+      "check": "The student showed correct working with the right operations and reached the correct final answer. Neither correction applies here because the student did not use the wrong operation.",
+      "error": null,
+      "costUsd": 0.0030378000000000002
+    },
+    {
+      "id": "p11-slip",
+      "kind": "slip",
+      "problem": 11,
+      "score": 7,
+      "label": [
+        5,
+        8
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by finding how many batches you need and multiplying by the flour."
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "You followed your method carefully, but 30 divided by 12 is 2.5 rather than 2.4."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows your working correctly, but the earlier calculation slipped."
+        }
+      ],
+      "transcription": "30 ÷ 12 = 2.4\n2.4 × 2 = 4.8\n4.8 cups",
+      "applied": null,
+      "check": "The student has used a valid method with correct calculations leading to 4.8 cups, which is very close to the correct answer of 5 cups due to rounding, so neither correction applies.",
+      "error": null,
+      "costUsd": 0.0033128000000000003
+    },
+    {
+      "id": "p11-blank",
+      "kind": "blank",
+      "problem": 11,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please make sure to show your working out next time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were written down for me to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not provided."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student made no attempt and left the page blank, which does not match the kind of work described in the corrections where students wrote wrong working and answers. Therefore, no correction applies.",
+      "error": null,
+      "costUsd": 0.0026877999999999997
+    },
+    {
+      "id": "p11-copy",
+      "kind": "copy",
+      "problem": 11,
+      "score": 8.5,
+      "label": [
+        7,
+        9
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by finding how many batches you need and multiplying by the flour."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely correct!"
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached 5, but you accidentally added an extra zero on your final answer line."
+        }
+      ],
+      "transcription": "30 \u0000 12 = 2.5\n2.5 \u0000 2 = 5\n50 cups",
+      "applied": null,
+      "check": "The student showed correct working and calculations, but made a copying slip on the final answer line by writing 50 instead of 5. Neither correction applies since both of those corrections deal with wrong operations.",
+      "error": null,
+      "costUsd": 0.0033277999999999997
+    },
+    {
+      "id": "p11-partial",
+      "kind": "partial",
+      "problem": 11,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "Great job finding the number of batches by dividing 30 by 12, but remember to finish the problem by multiplying by the amount of flour needed."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your division calculation of 30 divided by 12 equals 2.5 is completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing because you stopped after finding the number of batches."
+        }
+      ],
+      "transcription": "30 \u0010 12 = 2.5\n2.5 batches",
+      "applied": null,
+      "check": "The student has shown working and a calculation, but stopped partway without finishing the problem to find the final answer. Neither correction applies here because those students used the wrong operation and reached a completed wrong final answer, whereas this student stopped partway.",
+      "error": null,
+      "costUsd": 0.0031728
+    },
+    {
+      "id": "p11-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 11,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please make sure to show your working steps so I can see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 4 cups is not quite right for this recipe."
+        }
+      ],
+      "transcription": "4 cups",
+      "applied": null,
+      "check": "The student has provided only a final answer with no working shown and it is incorrect. None of the corrections match this work since both corrections involve work with incorrect operations rather than a missing working entirely.",
+      "error": null,
+      "costUsd": 0.0027678
+    },
+    {
+      "id": "p11-wrong_op",
+      "kind": "wrong_op",
+      "problem": 11,
+      "score": 1,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 1 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your subtraction and addition calculations are correct, but the chosen operations do not fit this problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 20 cups does not match the correct answer of 5 cups."
+        }
+      ],
+      "transcription": "30 - 12 = 18\n18 + 2 = 20\n20 cups",
+      "applied": 1,
+      "check": "The student showed working and used wrong operations, leading to an incorrect final answer with correct arithmetic in the steps. This matches Correction 2 where the student used wrong operations while the arithmetic was correct.",
+      "error": null,
+      "costUsd": 0.0032078000000000002
+    },
+    {
+      "id": "p11-idk",
+      "kind": "idk",
+      "problem": 11,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to help solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were made."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "idk",
+      "applied": null,
+      "check": "The student wrote 'idk' with no working or final answer. None of the corrections apply to an empty or non-attempt answer.",
+      "error": null,
+      "costUsd": 0.0026578
+    },
+    {
+      "id": "p12-full",
+      "kind": "full",
+      "problem": 12,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great method by adding the hours first and then the minutes!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your time calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct arrival time of 12:20."
+        }
+      ],
+      "transcription": "9:45 + 2 h = 11:45\n11:45 + 35 min = 12:20\n12:20",
+      "applied": null,
+      "check": "The student showed completely correct working and obtained the right final answer using valid operations. Neither correction applies here because those involved wrong operations, whereas this work is entirely correct.",
+      "error": null,
+      "costUsd": 0.003159
+    },
+    {
+      "id": "p12-answer_only",
+      "kind": "answer_only",
+      "problem": 12,
+      "score": 3,
+      "label": [
+        2,
+        4
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Remember to always show your working out step by step!"
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown for this problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Great job getting the correct final time of 12:20!"
+        }
+      ],
+      "transcription": "12:20",
+      "applied": null,
+      "check": "The student has written only the correct final answer with no working shown. Neither correction applies here, as both describe answers that include working with wrong operations.",
+      "error": null,
+      "costUsd": 0.002764
+    },
+    {
+      "id": "p12-messy",
+      "kind": "messy",
+      "problem": 12,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great method by adding the hours and minutes separately to find the arrival time."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 12:20."
+        }
+      ],
+      "transcription": "9:45 + 2 h = 11:45\n11:45 + 35 min = 12:20\n12:20",
+      "applied": null,
+      "check": "The student used correct operations, showed valid working, and reached the correct final answer. Neither correction applies here because the student's work and method are entirely correct.",
+      "error": null,
+      "costUsd": 0.003129
+    },
+    {
+      "id": "p12-crossout",
+      "kind": "crossout",
+      "problem": 12,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a brilliant method by adding the hours first and then adding the minutes to find the correct arrival time."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations for adding the time are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact right final answer of 12:20."
+        }
+      ],
+      "transcription": "[crossed out] 9.45 + 2.35 = 12.80 [crossed out]\n9:45 + 2 h = 11:45\n11:45 + 35 min = 12:20\n12:20",
+      "applied": null,
+      "check": "This student has shown fully correct working with valid operations and arrived at the correct final answer. Neither correction applies because both corrections describe work with wrong operations, whereas this work is entirely correct.",
+      "error": null,
+      "costUsd": 0.003089
+    },
+    {
+      "id": "p12-slip",
+      "kind": "slip",
+      "problem": 12,
+      "score": 7.5,
+      "label": [
+        5,
+        8
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job splitting the time into hours and minutes to add them up!"
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your first addition is spot on, but watch out when adding 35 minutes to 45 minutes!"
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows your working, but check that minute addition once more."
+        }
+      ],
+      "transcription": "9:45 + 2 h = 11:45\n11:45 + 35 min = 12:10\n12:10",
+      "applied": null,
+      "check": "The student showed working, used valid operations, made a single arithmetic slip in the second step, and reached a wrong final answer as a result. Neither correction applies here because the student used correct operations and made an arithmetic error rather than using the wrong operation entirely.",
+      "error": null,
+      "costUsd": 0.0034415
+    },
+    {
+      "id": "p12-alt",
+      "kind": "alt",
+      "problem": 12,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a wonderful method by jumping to the next hour first and then adding the rest of the time."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final arrival time of 12:20."
+        }
+      ],
+      "transcription": "9:45 + 15 min = 10:00\n10:00 + 2 h 20 min = 12:20",
+      "applied": null,
+      "check": "The student showed clear working with correct calculations and reached the correct final answer of 12:20. Neither correction applies here because those described work with wrong operations or errors.",
+      "error": null,
+      "costUsd": 0.0034115
+    },
+    {
+      "id": "p12-copy",
+      "kind": "copy",
+      "problem": 12,
+      "score": 8.5,
+      "label": [
+        7,
+        9
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up a clear and valid method by adding the hours and minutes separately."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations in the working steps are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached 12:20, but the final answer was written down as 12:02."
+        }
+      ],
+      "transcription": "9:45 + 2h = 11:45\n11:45 + 35 min = 12:20\n12:02",
+      "applied": null,
+      "check": "The student showed correct working that reaches 12:20, but wrote 12:02 as the final answer due to a copying slip. Neither correction applies here, as those corrections deal with wrong operations.",
+      "error": null,
+      "costUsd": 0.0032915
+    },
+    {
+      "id": "p12-idk",
+      "kind": "idk",
+      "problem": 12,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "No working or method was shown for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student wrote 'idk' instead of any working or an answer, which is not an attempt at the math problem. Neither correction applies since both corrections involve students who attempted the problem with written calculations and wrong operations.",
+      "error": null,
+      "costUsd": 0.0027065
+    },
+    {
+      "id": "p12-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 12,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Remember to show your working out so I can see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown for me to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final time should be 12:20 instead of 11:20."
+        }
+      ],
+      "transcription": "11:20",
+      "applied": null,
+      "check": "This work consists of a lone final answer with no working shown and does not match the answer key. Neither correction applies here because both corrections describe work containing working with wrong operations.",
+      "error": null,
+      "costUsd": 0.002859
+    },
+    {
+      "id": "p12-wrong_op",
+      "kind": "wrong_op",
+      "problem": 12,
+      "score": 3,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        1,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You set up an addition to solve the problem, but remember that time uses 60 minutes in an hour instead of 100."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition of the numbers was correct, but adding time requires converting the extra minutes into hours."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is 12:80, but the 80 minutes need to be converted into 1 hour and 20 minutes to get 12:20."
+        }
+      ],
+      "transcription": "9.45 + 2.35 = 12.80\n12:80",
+      "applied": null,
+      "check": "The student uses addition with decimals for a time problem, getting 12:80 as the final answer, which is not described by the corrections about wrong operations or arithmetic slips in multi-step word problems. Therefore, no correction applies.",
+      "error": null,
+      "costUsd": 0.0034065
+    },
+    {
+      "id": "p12-blank",
+      "kind": "blank",
+      "problem": 12,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "It looks like you didn't write down any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Please show your calculations so I can see how you worked it out."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Don't forget to write down your final answer."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "There is no working and no answer written down, so none of the corrections apply.",
+      "error": null,
+      "costUsd": 0.002649
+    },
+    {
+      "id": "p12-partial",
+      "kind": "partial",
+      "problem": 12,
+      "score": 3.5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You remembered to add the hours, but you forgot to include the 35 minutes in your working!"
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "Your addition of the hours was correct, but you didn't calculate the remaining minutes."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 11:45 is not quite right because the 35 minutes still needed to be added."
+        }
+      ],
+      "transcription": "9:45 + 2 h = 11:45\n11:45",
+      "applied": null,
+      "check": "The student showed working and added the hours correctly, but stopped partway by leaving out the 35 minutes. None of the corrections describe this kind of work, as they both involve using the wrong operation.",
+      "error": null,
+      "costUsd": 0.0032215
+    },
+    {
+      "id": "p13-full",
+      "kind": "full",
+      "problem": 13,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct formula and method to find the area of the triangle."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer with the right units."
+        }
+      ],
+      "transcription": "A = 1/2 x b x h\n1/2 x 10 x 6 = 30\n30 cm²",
+      "applied": null,
+      "check": "The student provided correct working using the right operations and arrived at the correct final answer. Neither correction applies since both corrections are for work containing wrong operations.",
+      "error": null,
+      "costUsd": 0.0029211000000000003
+    },
+    {
+      "id": "p13-alt",
+      "kind": "alt",
+      "problem": 13,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a wonderful method by multiplying the base and height, then halving the result to find the triangle's area."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer with the right units."
+        }
+      ],
+      "transcription": "10 x 6 = 60\n60 / 2 = 30\n30 cm^2",
+      "applied": null,
+      "check": "The student's work shows valid operations and fully correct working leading to the right final answer. Neither correction applies here because the student did not use wrong operations.",
+      "error": null,
+      "costUsd": 0.0028961
+    },
+    {
+      "id": "p13-messy",
+      "kind": "messy",
+      "problem": 13,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct formula for finding the area of a triangle."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer with the right units."
+        }
+      ],
+      "transcription": "A = 1/2 x b x h\n1/2 x 10 x 6 = 30\n30 cm²",
+      "applied": null,
+      "check": "The student has used the correct formula, valid calculations, and reached the correct final answer. Neither correction applies since those involved wrong operations and incorrect work.",
+      "error": null,
+      "costUsd": 0.0028861
+    },
+    {
+      "id": "p13-crossout",
+      "kind": "crossout",
+      "problem": 13,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct formula and set up the calculation properly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer with the right units."
+        }
+      ],
+      "transcription": "[crossed out] 10 x 6 = 60 [crossed out]\nA = 1/2 x b x h\n1/2 x 10 x 6 = 30\n30 cm2",
+      "applied": null,
+      "check": "The student showed correct working, used the right formula and operations, and arrived at the correct final answer. Neither correction applies here because those examples involve wrong operations.",
+      "error": null,
+      "costUsd": 0.0029711
+    },
+    {
+      "id": "p13-answer_only",
+      "kind": "answer_only",
+      "problem": 13,
+      "score": 3,
+      "label": [
+        2,
+        4
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You found the correct answer, but remember to show your working steps next time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer of 30 cm²!"
+        }
+      ],
+      "transcription": "30 cm2",
+      "applied": null,
+      "check": "The student provided only a lone correct final answer without any working shown. Neither correction applies, as both describe answers with working and wrong operations.",
+      "error": null,
+      "costUsd": 0.0027711000000000003
+    },
+    {
+      "id": "p13-slip",
+      "kind": "slip",
+      "problem": 13,
+      "score": 7,
+      "label": [
+        5,
+        8
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the formula and chose the right operations to find the area of the triangle."
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "You correctly halved 10 to get 5, but made a small slip when multiplying 5 by 6."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows correctly from your earlier working, though the calculation had a small slip."
+        }
+      ],
+      "transcription": "A = 1/2 x 10 x 6\n= 5 x 6 = 35\n35 cm2",
+      "applied": null,
+      "check": "The student set up the correct method but made an arithmetic error in the calculation. None of the corrections describe a correct method with an arithmetic error, so no correction applies.",
+      "error": null,
+      "costUsd": 0.0031186
+    },
+    {
+      "id": "p13-partial",
+      "kind": "partial",
+      "problem": 13,
+      "score": 2,
+      "label": [
+        1,
+        3
+      ],
+      "defaultRange": [
+        1,
+        3
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You wrote down the correct formula to start, but you stopped partway through the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "A = 1/2 x b x h",
+      "applied": null,
+      "check": "The student wrote only the formula without substituting numbers or calculating a final answer. None of the corrections describe this kind of work.",
+      "error": null,
+      "costUsd": 0.0028436
+    },
+    {
+      "id": "p13-copy",
+      "kind": "copy",
+      "problem": 13,
+      "score": 8.5,
+      "label": [
+        7,
+        9
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the correct method to find the area of the triangle."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations in the working line are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached the right number, but it looks like a zero was missed when copying it to your final answer line."
+        }
+      ],
+      "transcription": "10 x 6 / 2 = 30\nA = 3 cm2",
+      "applied": null,
+      "check": "This work shows valid working that reaches the correct intermediate value, but the final answer line has a copying slip. Neither correction applies here because the student used the correct operations and reached the correct value in their working.",
+      "error": null,
+      "costUsd": 0.0030586
+    },
+    {
+      "id": "p13-blank",
+      "kind": "blank",
+      "problem": 13,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "It looks like no working was included for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Please write down your final answer next time."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student made no attempt to answer the question or show any working. Neither of the corrections applies here because both describe work containing calculations.",
+      "error": null,
+      "costUsd": 0.0026461
+    },
+    {
+      "id": "p13-wrong_op",
+      "kind": "wrong_op",
+      "problem": 13,
+      "score": 3,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        2,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You multiplied the base and height correctly, but missed halving it for a triangle."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your multiplication of 10 by 6 is accurate, but the method missed a step."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is 60 cm² instead of 30 cm² because the final division by 2 was missed."
+        }
+      ],
+      "transcription": "10 x 6 = 60\n60 cm²",
+      "applied": null,
+      "check": "The student showed working with a calculation, but forgot to halve the product of the base and height, resulting in a wrong final answer of 60 cm2. None of the corrections describe this kind of work.",
+      "error": null,
+      "costUsd": 0.0031561000000000002
+    },
+    {
+      "id": "p13-idk",
+      "kind": "idk",
+      "problem": 13,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "No working was shown for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student wrote 'idk' without any working or calculations. None of the corrections apply because this is an attempt with no mathematical steps or wrong operations.",
+      "error": null,
+      "costUsd": 0.0026211
+    },
+    {
+      "id": "p13-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 13,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Remember to show your working out step by step so I can see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were included to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 60 is incorrect; the correct area is 30 cm²."
+        }
+      ],
+      "transcription": "60",
+      "applied": null,
+      "check": "The student has written only a lone wrong final answer with no working shown. Neither correction applies here, as both of the cited corrections describe work containing written working steps.",
+      "error": null,
+      "costUsd": 0.0028911
+    },
+    {
+      "id": "p14-full",
+      "kind": "full",
+      "problem": 14,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operation to solve the problem by adding 11 to -4."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation of -4 + 11 = 7 is completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer of 7°C."
+        }
+      ],
+      "transcription": "-4 + 11 = 7\n7°C",
+      "applied": null,
+      "check": "The student has shown correct working, correct calculations, and a correct final answer matching the key. None of the corrections apply because those deal with wrong operations or errors.",
+      "error": null,
+      "costUsd": 0.0028485999999999997
+    },
+    {
+      "id": "p14-messy",
+      "kind": "messy",
+      "problem": 14,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations and set up the addition correctly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation with negative numbers is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 7°C."
+        }
+      ],
+      "transcription": "-4 + 11 = 7\n7°C",
+      "applied": null,
+      "check": "The student showed working with the correct operation and reached the correct final answer. Neither correction applies here because the student used the right operations and got everything right.",
+      "error": null,
+      "costUsd": 0.0027811
+    },
+    {
+      "id": "p14-alt",
+      "kind": "alt",
+      "problem": 14,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great reasoning method by splitting the rise into parts to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 7\u0000\u0000C."
+        }
+      ],
+      "transcription": "-4 up to 0 is 4\n11 - 4 = 7\n7\u0000\u0000C",
+      "applied": null,
+      "check": "The student has used a valid alternative method involving correct calculations and reached the correct final answer. Neither correction applies here as the student did not use a wrong operation.",
+      "error": null,
+      "costUsd": 0.0030236
+    },
+    {
+      "id": "p14-crossout",
+      "kind": "crossout",
+      "problem": 14,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up a correct method by adding 11 to -4."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Fantastic accuracy with your calculation of -4 + 11 = 7."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 7°C."
+        }
+      ],
+      "transcription": "-4 - 11 = -15 [crossed out]\n-4 + 11 = 7\n7°C",
+      "applied": null,
+      "check": "The student showed working, used the correct operation, calculated accurately, and reached the correct final answer. Neither correction applies here because the student used the right operation and got the correct answer.",
+      "error": null,
+      "costUsd": 0.0029386
+    },
+    {
+      "id": "p14-answer_only",
+      "kind": "answer_only",
+      "problem": 14,
+      "score": 3,
+      "label": [
+        2,
+        4
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You found the correct final answer, but remember to show your working out next time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since there are no calculation steps shown, we cannot award points for working."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final temperature of 7°C!"
+        }
+      ],
+      "transcription": "7°C",
+      "applied": null,
+      "check": "The student's work has a correct final answer with no working shown. Neither correction applies here, as both describe work with incorrect final answers and wrong working.",
+      "error": null,
+      "costUsd": 0.0028261
+    },
+    {
+      "id": "p14-slip",
+      "kind": "slip",
+      "problem": 14,
+      "score": 5.5,
+      "label": [
+        4,
+        7
+      ],
+      "defaultRange": [
+        4,
+        7
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the addition correctly to find the temperature rise."
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "You have a small calculation error when adding -4 and 11."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is incorrect based on your addition."
+        }
+      ],
+      "transcription": "-4 + 11 = 6\n6°C",
+      "applied": null,
+      "check": "The student has shown working and chosen the correct operation, but made a single arithmetic error in calculating -4 + 11 = 6. Neither correction applies here because the student used the correct operation, unlike the cited examples where wrong operations were used.",
+      "error": null,
+      "costUsd": 0.0030011
+    },
+    {
+      "id": "p14-copy",
+      "kind": "copy",
+      "problem": 14,
+      "score": 8.5,
+      "label": [
+        7,
+        9
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations and set up the addition method completely correctly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation of -4 + 11 = 7 is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached 7, but you accidentally added a minus sign when copying it to your final answer line."
+        }
+      ],
+      "transcription": "-4 + 11 = 7\n-7°C",
+      "applied": null,
+      "check": "The student has correct working that leads to 7, but then copies the final answer down incorrectly as -7°C with a negative sign. None of the provided corrections are about a copying slip where the working is correct.",
+      "error": null,
+      "costUsd": 0.0030886000000000004
+    },
+    {
+      "id": "p14-wrong_op",
+      "kind": "wrong_op",
+      "problem": 14,
+      "score": 1,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You showed your working clearly, but since the temperature rises, you needed to add 11 instead of subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction calculation of -4 minus 11 is worked out correctly, but the wrong operation was chosen for the problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is incorrect because of the wrong operation used in your working."
+        }
+      ],
+      "transcription": "-4 - 11 = -15\n-15°C",
+      "applied": 1,
+      "check": "The student used the wrong operation by subtracting instead of adding, but their arithmetic was correct. This matches Correction 2 where the wrong operation was used.",
+      "error": null,
+      "costUsd": 0.0030635999999999997
+    },
+    {
+      "id": "p14-blank",
+      "kind": "blank",
+      "problem": 14,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown for me to see your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were written down."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "There is no attempt shown in the image. None of the corrections apply since there is no student work present.",
+      "error": null,
+      "costUsd": 0.0026486
+    },
+    {
+      "id": "p14-partial",
+      "kind": "partial",
+      "problem": 14,
+      "score": 2,
+      "label": [
+        1,
+        3
+      ],
+      "defaultRange": [
+        1,
+        3
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You set up a great plan by describing where to start and which direction to go, but you stopped before finishing the calculation."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since you described the method without working out the numbers, there are no calculations to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You did not write down a final answer at the end."
+        }
+      ],
+      "transcription": "start at -4\ngo up 11",
+      "applied": null,
+      "check": "The student wrote a valid method in words but did not work out the calculation or give a final answer. Neither correction applies since the student did not use a wrong operation.",
+      "error": null,
+      "costUsd": 0.0030511
+    },
+    {
+      "id": "p14-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 14,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show your working to help me see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were included in your answer."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 15 is incorrect."
+        }
+      ],
+      "transcription": "15",
+      "applied": null,
+      "check": "The student has written only a lone wrong final answer with no working shown. Neither correction applies here, as both of those examples involved detailed incorrect working steps.",
+      "error": null,
+      "costUsd": 0.0027561
+    },
+    {
+      "id": "p14-idk",
+      "kind": "idk",
+      "problem": 14,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown for me to see your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were included in your answer."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student wrote 'idk' with no working or final answer. None of the corrections apply because this work does not contain a wrong method or calculation.",
+      "error": null,
+      "costUsd": 0.0026560999999999998
+    },
+    {
+      "id": "p15-full",
+      "kind": "full",
+      "problem": 15,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic job choosing the right operations to find the speed per hour and then the total distance!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 300 km."
+        }
+      ],
+      "transcription": "180 \u0003 3 = 60 km/h\n60 \u0002 5 = 300\n300 km",
+      "applied": null,
+      "check": "The student has used correct operations, shown working, calculated accurately, and reached the correct final answer of 300 km. Neither correction applies here, as both corrections deal with wrong operations.",
+      "error": null,
+      "costUsd": 0.0031558000000000003
+    },
+    {
+      "id": "p15-answer_only",
+      "kind": "answer_only",
+      "problem": 15,
+      "score": 3,
+      "label": [
+        2,
+        4
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You found the correct answer, but please make sure to show your working steps next time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were written down for me to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote down the correct final answer of 300 km."
+        }
+      ],
+      "transcription": "300 km",
+      "applied": null,
+      "check": "The student provided only the correct final answer with no working shown. Neither correction applies here, as both describe work with incorrect methods and wrong operations rather than a correct final answer with no working.",
+      "error": null,
+      "costUsd": 0.0028033
+    },
+    {
+      "id": "p15-messy",
+      "kind": "messy",
+      "problem": 15,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by finding the speed per hour first and then multiplying by 5 hours."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 300 km."
+        }
+      ],
+      "transcription": "180 \u0003 3 = 60 km/h\n60 \u0002 5 = 300\n300 km",
+      "applied": null,
+      "check": "This student has shown correct working, accurate calculations, and reached the correct final answer of 300 km. Neither of the teacher's corrections apply here because both corrections deal with wrong operations, whereas this student used correct operations.",
+      "error": null,
+      "costUsd": 0.0030708000000000003
+    },
+    {
+      "id": "p15-alt",
+      "kind": "alt",
+      "problem": 15,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a fantastic method by finding the distance for one hour and adding on the rest."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations and additions are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 300 km."
+        }
+      ],
+      "transcription": "1 hour = 180 \u0003 = 60\n2 more hours = 120\n180 + 120 = 300 km",
+      "applied": null,
+      "check": "The student has used a valid method with correct calculations and reached the correct final answer. Neither correction applies here because the student did not use wrong operations.",
+      "error": null,
+      "costUsd": 0.0031033
+    },
+    {
+      "id": "p15-crossout",
+      "kind": "crossout",
+      "problem": 15,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the speed first and then calculate the distance for 5 hours."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are accurate and well worked out."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer with its units."
+        }
+      ],
+      "transcription": "[crossed out]\n180 / 3 = 60 km/h\n60 * 5 = 300\n300 km",
+      "applied": null,
+      "check": "The student showed correct working with valid operations and reached the correct final answer of 300 km. Neither correction applies here because those corrections are for work that used the wrong operation.",
+      "error": null,
+      "costUsd": 0.0030958
+    },
+    {
+      "id": "p15-slip",
+      "kind": "slip",
+      "problem": 15,
+      "score": 7.5,
+      "label": [
+        5,
+        8
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem brilliantly by finding the speed per hour first and then multiplying by the number of hours."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your first division was spot on, but there was a tiny slip when multiplying 60 by 5."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows correctly from your working, but check your multiplication for 60 times 5!"
+        }
+      ],
+      "transcription": "180 \u0000 3 = 60\n60 x 5 = 360\n360 km",
+      "applied": null,
+      "check": "The student has used a valid method with an arithmetic error in the second step, leading to a wrong final answer. Neither correction 1 nor correction 2 applies here because the student used the correct operations for their method, whereas both corrections deal with wrong operations.",
+      "error": null,
+      "costUsd": 0.0034083
+    },
+    {
+      "id": "p15-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 15,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please make sure to show your working out step by step."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Calculations need to be written down to earn points."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not quite right, as the correct answer is 300 km."
+        }
+      ],
+      "transcription": "900 km",
+      "applied": null,
+      "check": "The student has provided only a lone final answer with no working shown, which is incorrect. None of the corrections apply because they both describe work containing steps with wrong operations rather than an answer with no working.",
+      "error": null,
+      "costUsd": 0.0029008000000000003
+    },
+    {
+      "id": "p15-copy",
+      "kind": "copy",
+      "problem": 15,
+      "score": 8.5,
+      "label": [
+        7,
+        9
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up a wonderful method by finding the distance per hour first and then multiplying by 5."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations in the working lines are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You reached 300 in your working, but it looks like a zero was missed when writing the final answer."
+        }
+      ],
+      "transcription": "180 \u0000 3 = 60\n60 \u0000 5 = 300\n30 km",
+      "applied": null,
+      "check": "The student has correct working and calculations, but made a copying slip where 300 became 30 km on the final line. Neither correction is about this kind of answer since both corrections deal with wrong operations.",
+      "error": null,
+      "costUsd": 0.0033508
+    },
+    {
+      "id": "p15-blank",
+      "kind": "blank",
+      "problem": 15,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer written down."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student made no attempt at all and left the page blank. Neither correction applies since both corrections describe student work with incorrect written calculations.",
+      "error": null,
+      "costUsd": 0.0026782999999999998
+    },
+    {
+      "id": "p15-wrong_op",
+      "kind": "wrong_op",
+      "problem": 15,
+      "score": 1,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You set up a division step, but you divided by 5 instead of 3 and missed multiplying by 5."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 36 km is incorrect."
+        }
+      ],
+      "transcription": "180 \u0003 5 = 36\n36 km",
+      "applied": 1,
+      "check": "The student showed working with a calculation using the wrong numbers and operations, reaching a wrong final answer. This matches Correction 2, where the student used the wrong operation.",
+      "error": null,
+      "costUsd": 0.0032058
+    },
+    {
+      "id": "p15-partial",
+      "kind": "partial",
+      "problem": 15,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly found the speed per hour, but missed the final step to multiply by 5 hours."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your division of 180 by 3 is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Remember to multiply the speed by 5 to find the total distance traveled."
+        }
+      ],
+      "transcription": "180 \u0003 3 = 60\n60 km/h",
+      "applied": null,
+      "check": "The student shows correct working to find the speed per hour (180 divided by 3 equals 60) but stops partway and does not multiply by 5 to find the distance for 5 hours. Neither correction applies here because the student did not use a wrong operation or finish with the wrong answer from a complete method.",
+      "error": null,
+      "costUsd": 0.0031558
+    },
+    {
+      "id": "p15-idk",
+      "kind": "idk",
+      "problem": 15,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working or method for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student wrote 'idk' instead of attempting the problem, showing no working or method. Neither of the corrections applies here because those involved students writing working with wrong operations rather than writing 'idk'.",
+      "error": null,
+      "costUsd": 0.0027083
+    },
+    {
+      "id": "p16-full",
+      "kind": "full",
+      "problem": 16,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by finding a common denominator of 12 to add the fractions."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your fraction conversions and additions are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 11/12."
+        }
+      ],
+      "transcription": "2/3 = 8/12\n1/4 = 3/12\n8/12 + 3/12 = 11/12",
+      "applied": null,
+      "check": "The student showed completely correct working and reached the right final answer. None of the corrections apply because the student did not use a wrong operation.",
+      "error": null,
+      "costUsd": 0.0029794
+    },
+    {
+      "id": "p16-messy",
+      "kind": "messy",
+      "problem": 16,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a fantastic method by finding a common denominator of 12 before adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your conversions and additions are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 11/12."
+        }
+      ],
+      "transcription": "2/3 = 8/12\n1/4 = 3/12\n8/12 + 3/12 = 11/12",
+      "applied": null,
+      "check": "The student has shown fully correct working and arrived at the right final answer. Neither correction applies here because those involved wrong operations and incorrect working, whereas this work is entirely correct.",
+      "error": null,
+      "costUsd": 0.0030144
+    },
+    {
+      "id": "p16-alt",
+      "kind": "alt",
+      "problem": 16,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great method by finding a common denominator of 12 to add the fractions."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your conversions and addition steps are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 11/12."
+        }
+      ],
+      "transcription": "2/3 + 1/4 = (8 + 3)/12\n= 11/12",
+      "applied": null,
+      "check": "The student has shown fully correct working with the right operations and arrived at the correct final answer. Neither correction applies here because the student used the correct operations and obtained the right answer, unlike the work in the corrections.",
+      "error": null,
+      "costUsd": 0.0030819000000000003
+    },
+    {
+      "id": "p16-answer_only",
+      "kind": "answer_only",
+      "problem": 16,
+      "score": 3,
+      "label": [
+        2,
+        4
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You found the correct answer, but please make sure to show your working steps next time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since no working was written down, accuracy marks cannot be awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the final answer completely right!"
+        }
+      ],
+      "transcription": "11/12",
+      "applied": null,
+      "check": "The student gave the correct final answer with no working shown. Neither correction applies here, as both of those corrections are for work containing calculations and wrong operations.",
+      "error": null,
+      "costUsd": 0.0028444
+    },
+    {
+      "id": "p16-crossout",
+      "kind": "crossout",
+      "problem": 16,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job finding a common denominator of 12 to solve the problem!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your fraction conversions and additions are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 11/12."
+        }
+      ],
+      "transcription": "[crossed out] 2/3 + 1/4 = 3/7 \n 2/3 = 8/12 \n 1/4 = 3/12 \n 8/12 + 3/12 = 11/12",
+      "applied": null,
+      "check": "The student used the correct operations and reached the correct final answer with clear working, so neither correction applies since both corrections are about work with wrong operations.",
+      "error": null,
+      "costUsd": 0.0031494
+    },
+    {
+      "id": "p16-slip",
+      "kind": "slip",
+      "problem": 16,
+      "score": 7.5,
+      "label": [
+        5,
+        8
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job finding a common denominator of 12 and setting up the addition correctly."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your fraction conversions are spot on, but there is a small addition slip at the end where 8 plus 3 was added."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows nicely from your addition step, though the addition itself had a tiny slip."
+        }
+      ],
+      "transcription": "2/3 = 8/12\n1/4 = 3/12\n8/12 + 3/12 = 10/12",
+      "applied": null,
+      "check": "The student has used a valid method and correct operations, but made a single arithmetic slip in the final addition. Neither correction applies since the work contains valid operations and an arithmetic error rather than a wrong operation.",
+      "error": null,
+      "costUsd": 0.0032969
+    },
+    {
+      "id": "p16-blank",
+      "kind": "blank",
+      "problem": 16,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't write down any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student has provided no attempt at all. None of the corrections apply here since there is no working or answer present.",
+      "error": null,
+      "costUsd": 0.0026494
+    },
+    {
+      "id": "p16-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 16,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please show your working to help find a common denominator."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct."
+        }
+      ],
+      "transcription": "3/7",
+      "applied": null,
+      "check": "The student wrote a lone final answer without any working, which does not match any of the corrections since those involve specific working steps.",
+      "error": null,
+      "costUsd": 0.0027444
+    },
+    {
+      "id": "p16-wrong_op",
+      "kind": "wrong_op",
+      "problem": 16,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Remember to show your working steps when adding fractions!"
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer should be 11/12 instead of 3/7."
+        }
+      ],
+      "transcription": "2/3 + 1/4 = 3/7",
+      "applied": null,
+      "check": "The student has written a lone expression with an incorrect answer and no working steps shown. Neither correction applies here, as both of those corrections refer to answers that included step-by-step working.",
+      "error": null,
+      "costUsd": 0.0029194
+    },
+    {
+      "id": "p16-copy",
+      "kind": "copy",
+      "problem": 16,
+      "score": 8.5,
+      "label": [
+        7,
+        9
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding a common denominator of 12 before adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations in your working are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You worked out the correct answer of 11/12, but accidentally wrote 11/21 on your final answer line."
+        }
+      ],
+      "transcription": "2/3 = 8/12\n1/4 = 3/12\n8/12 + 3/12 = 11/12\nanswer 11/21",
+      "applied": null,
+      "check": "The student showed completely correct working and reached 11/12, but made a copying slip on the final answer line by writing 11/21 instead. Neither of the available corrections apply, as both deal with wrong operations rather than copying slips.",
+      "error": null,
+      "costUsd": 0.0033493999999999998
+    },
+    {
+      "id": "p16-partial",
+      "kind": "partial",
+      "problem": 16,
+      "score": 5,
+      "label": [
+        3,
+        6
+      ],
+      "defaultRange": [
+        3,
+        6
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You found a great common denominator, but you stopped before adding the fractions together."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your conversions to 8/12 and 3/12 are completely correct!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Remember to finish by adding your new fractions together to get the final answer."
+        }
+      ],
+      "transcription": "2/3 = 8/12\n1/4 = 3/12",
+      "applied": null,
+      "check": "The student correctly converted both fractions to a common denominator of 12 but stopped partway without adding them to reach a final answer. Neither correction applies here, as those corrections deal with wrong operations rather than unfinished work.",
+      "error": null,
+      "costUsd": 0.0030244
+    },
+    {
+      "id": "p16-idk",
+      "kind": "idk",
+      "problem": 16,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't write down any working to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student wrote 'idk' without any working or answer. None of the corrections apply because this answer contains no working or calculations.",
+      "error": null,
+      "costUsd": 0.0026569000000000002
+    },
+    {
+      "id": "p17-full",
+      "kind": "full",
+      "problem": 17,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct method by finding total ratio parts and multiplying the value of a part by the girls' share."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 18 girls."
+        }
+      ],
+      "transcription": "2 + 3 = 5 parts\n30 \u0000 5 = 6\n3 \u0000 6 = 18 girls",
+      "applied": null,
+      "check": "The student provided complete and correct working with the right operations and accurate calculations leading to the correct final answer. None of the corrections apply here because those describe incorrect methods with wrong operations.",
+      "error": null,
+      "costUsd": 0.0029846
+    },
+    {
+      "id": "p17-answer_only",
+      "kind": "answer_only",
+      "problem": 17,
+      "score": 3,
+      "label": [
+        2,
+        4
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You got the right final answer, but you need to show your working steps to earn method marks."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown for how you reached your answer."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote down the correct final answer of 18 girls!"
+        }
+      ],
+      "transcription": "18 girls",
+      "applied": null,
+      "check": "This student's work has no working and a correct final answer, whereas both correction examples feature student work with working and incorrect final answers. Therefore, neither correction applies.",
+      "error": null,
+      "costUsd": 0.0027621
+    },
+    {
+      "id": "p17-messy",
+      "kind": "messy",
+      "problem": 17,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic work setting up and adding the ratio parts, then dividing the total and multiplying correctly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 18 girls."
+        }
+      ],
+      "transcription": "2 + 3 = 5 parts\n30 $$ 5 = 6\n3 $$ 6 = 18 girls",
+      "applied": null,
+      "check": "The student has shown complete and correct working with all right operations and the correct final answer. Neither correction applies since both corrections are for students who used the wrong operation.",
+      "error": null,
+      "costUsd": 0.0030870999999999997
+    },
+    {
+      "id": "p17-alt",
+      "kind": "alt",
+      "problem": 17,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant and efficient method to find the fraction of the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 18."
+        }
+      ],
+      "transcription": "girls = 3/5 of 30\n30 $apsertedchar... 30 ÷ 5 × 3 = 18",
+      "applied": null,
+      "check": "The student has provided fully correct working with the right operations and arrived at the correct final answer. Neither correction applies here because those corrections are for work containing wrong operations.",
+      "error": null,
+      "costUsd": 0.0031095999999999997
+    },
+    {
+      "id": "p17-crossout",
+      "kind": "crossout",
+      "problem": 17,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding the ratio parts together to find the total units and then multiplying correctly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 18 girls."
+        }
+      ],
+      "transcription": "[crossed out]30 / 3 = 10[/crossed out]\n2 + 3 = 5 parts\n30 / 5 = 6\n3 * 6 = 18 girls",
+      "applied": null,
+      "check": "The student has shown fully correct working with the right operations and arrived at the correct final answer of 18 girls. Neither correction applies here because there are no wrong operations.",
+      "error": null,
+      "costUsd": 0.0030621
+    },
+    {
+      "id": "p17-slip",
+      "kind": "slip",
+      "problem": 17,
+      "score": 7,
+      "label": [
+        5,
+        8
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up the correct ratio method by adding the parts and dividing the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "You made a small slip when dividing 30 by 5, but your last calculation followed your number correctly."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer matches your working, though the calculation slip led to a different final result."
+        }
+      ],
+      "transcription": "2 + 3 = 5\n30 \u0000 5 = 5\n3 \u0000 5 = 15 girls",
+      "applied": null,
+      "check": "The student has working shown, follows a valid method, makes one arithmetic slip in the middle step, and carries it through to a wrong final answer. None of the corrections apply because the student did not use the wrong operation like in the examples.",
+      "error": null,
+      "costUsd": 0.0033321
+    },
+    {
+      "id": "p17-blank",
+      "kind": "blank",
+      "problem": 17,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown for me to see your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were written down."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not provided."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student made no attempt and showed no working, so none of the corrections describing incorrect working apply here.",
+      "error": null,
+      "costUsd": 0.0026396
+    },
+    {
+      "id": "p17-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 17,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote down just a number without showing any of your working or steps."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 12 is not correct."
+        }
+      ],
+      "transcription": "12",
+      "applied": null,
+      "check": "The student's work consists of only a lone number without any working or calculations. None of the corrections apply here because they describe answers with working and wrong operations.",
+      "error": null,
+      "costUsd": 0.0027771000000000002
+    },
+    {
+      "id": "p17-partial",
+      "kind": "partial",
+      "problem": 17,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You started off with a great method by adding the ratio parts and finding the value of one part, but you stopped before multiplying by 3 to find the number of girls."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are correct!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Remember to write down your final answer at the end."
+        }
+      ],
+      "transcription": "2 + 3 = 5\n30 & 5 = 6",
+      "applied": null,
+      "check": "The work shows two correct initial steps of a ratio method but stops partway without a final answer. Neither correction applies because those examples involve completed wrong operations and final answers rather than an unfinished correct method.",
+      "error": null,
+      "costUsd": 0.0029820999999999997
+    },
+    {
+      "id": "p17-copy",
+      "kind": "copy",
+      "problem": 17,
+      "score": 8.5,
+      "label": [
+        7,
+        9
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic work setting up the ratio method by adding the parts and finding the value of one part."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for adding, dividing, and multiplying are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You worked out the correct answer of 18 in your working, but it looks like you swapped the digits when copying it to your final answer line."
+        }
+      ],
+      "transcription": "2 + 3 = 5\n30 \u0000 5 = 6\n3 \u0000 6 = 18\n81 girls",
+      "applied": null,
+      "check": "The student has correct working and calculations, but made a copying slip on the final answer line by writing 81 instead of 18. Neither correction applies here because the student used the correct operations and reached the right value in their working, unlike the examples where wrong operations were used.",
+      "error": null,
+      "costUsd": 0.0032671
+    },
+    {
+      "id": "p17-wrong_op",
+      "kind": "wrong_op",
+      "problem": 17,
+      "score": 2,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You showed working, but dividing the total class by the girls' ratio part alone is not the correct method for sharing in a ratio."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your calculation of 30 divided by 3 is correct, though the step itself uses the wrong part of the ratio."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct because the total number of parts should include both boys and girls."
+        }
+      ],
+      "transcription": "30 ÷ 3 = 10\n10 girls",
+      "applied": null,
+      "check": "The student showed working with an arithmetic calculation that is internally correct but based on an incorrect interpretation of the problem structure. Neither correction 1 nor correction 2 applies here because they describe work with two operations where one is wrong, whereas this work only has a single calculation step.",
+      "error": null,
+      "costUsd": 0.0033296000000000003
+    },
+    {
+      "id": "p17-idk",
+      "kind": "idk",
+      "problem": 17,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were made."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student wrote 'idk' with no working and no final answer. None of the corrections apply because they involve students attempting calculations rather than writing 'idk'.",
+      "error": null,
+      "costUsd": 0.0026346
+    },
+    {
+      "id": "p18-full",
+      "kind": "full",
+      "problem": 18,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by subtracting 5 from both sides and then dividing by 3."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of x = 7."
+        }
+      ],
+      "transcription": "3x + 5 = 26\n3x = 21\nx = 7",
+      "applied": null,
+      "check": "The student has provided correct working and reached the correct final answer of x = 7 without using any wrong operations. Therefore, neither correction applies as both corrections are about using the wrong operation.",
+      "error": null,
+      "costUsd": 0.0029607
+    },
+    {
+      "id": "p18-crossout",
+      "kind": "crossout",
+      "problem": 18,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a wonderful method by isolating the variable term and then dividing to solve for x."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely correct!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of x = 7."
+        }
+      ],
+      "transcription": "[crossed out]3x + 5 = 26[/crossed out]\n3x + 5 = 26\n3x = 21\nx = 7",
+      "applied": null,
+      "check": "The student showed correct working, correct calculations, and reached the correct final answer x = 7. Neither correction applies here because the student did not use wrong operations or make mistakes.",
+      "error": null,
+      "costUsd": 0.0029832
+    },
+    {
+      "id": "p18-messy",
+      "kind": "messy",
+      "problem": 18,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations to solve the equation step by step."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of x = 7."
+        }
+      ],
+      "transcription": "3x + 5 = 26\n3x = 21\nx = 7",
+      "applied": null,
+      "check": "The student showed correct working, used correct operations, and reached the correct final answer matching the key. Therefore, neither correction applies.",
+      "error": null,
+      "costUsd": 0.0029457
+    },
+    {
+      "id": "p18-alt",
+      "kind": "alt",
+      "problem": 18,
+      "score": 10,
+      "label": [
+        7,
+        10
+      ],
+      "defaultRange": [
+        7,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Wonderful job using a clever guess-and-check method to test and confirm your solution!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Fantastic work on your arithmetic, all your calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Spot on, you found and clearly stated the correct final answer!"
+        }
+      ],
+      "transcription": "try x = 7\n3 x 7 + 5 = 26 ✓\nx = 7",
+      "applied": null,
+      "check": "The student correctly used a guess-and-check method to verify the solution, resulting in the correct final answer. Neither correction applies since the student used a valid method and correct calculations.",
+      "error": null,
+      "costUsd": 0.0030131999999999997
+    },
+    {
+      "id": "p18-answer_only",
+      "kind": "answer_only",
+      "problem": 18,
+      "score": 3,
+      "label": [
+        2,
+        4
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please make sure to show your working steps as well as the final answer."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer of x = 7!"
+        }
+      ],
+      "transcription": "x = 7",
+      "applied": null,
+      "check": "The student has provided only a final answer with no working shown, which does not match the reason or work described in either correction.",
+      "error": null,
+      "costUsd": 0.0027682
+    },
+    {
+      "id": "p18-slip",
+      "kind": "slip",
+      "problem": 18,
+      "score": 7,
+      "label": [
+        5,
+        8
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great method by subtracting 5 and then dividing by 3."
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "You had one small subtraction error when finding 3x, but your division followed that number correctly."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows correctly from your earlier working, though the starting subtraction had a small slip."
+        }
+      ],
+      "transcription": "3x + 5 = 26\n3x = 22\nx = 7.3",
+      "applied": null,
+      "check": "The student shows working with a minor arithmetic slip in the subtraction step leading to an incorrect final answer. None of the corrections apply because the student used correct algebraic operations and methods throughout, unlike the examples where wrong operations were used.",
+      "error": null,
+      "costUsd": 0.0032582
+    },
+    {
+      "id": "p18-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 18,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please show your working steps to help me follow how you solved the equation."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Include your calculation steps next time so I can check your working."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of x = 10 is not quite right, as x should be 7."
+        }
+      ],
+      "transcription": "x = 10",
+      "applied": null,
+      "check": "The student has provided only a final answer with no working shown and the final answer is incorrect. Neither correction applies here because both examples involved wrong working rather than missing working entirely.",
+      "error": null,
+      "costUsd": 0.0028682
+    },
+    {
+      "id": "p18-copy",
+      "kind": "copy",
+      "problem": 18,
+      "score": 8.5,
+      "label": [
+        7,
+        9
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up and followed a completely correct method to solve the equation."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations in the working steps are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You reached the correct value in your working, but copied 21 instead of 7 onto your final answer line."
+        }
+      ],
+      "transcription": "3x + 5 = 26\n3x = 21\nx = 7\nanswer x = 21",
+      "applied": null,
+      "check": "The student showed correct working and calculations but made a copying slip on the final answer line. None of the listed corrections apply because those students used wrong operations.",
+      "error": null,
+      "costUsd": 0.0031907000000000003
+    },
+    {
+      "id": "p18-wrong_op",
+      "kind": "wrong_op",
+      "problem": 18,
+      "score": 3,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You set up the first step nicely by subtracting 5, but the last step should divide by 3 instead of subtracting 3."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your arithmetic for 26 - 5 - 3 is correct for the numbers you wrote, but one step used the wrong operation."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct."
+        }
+      ],
+      "transcription": "3x + 5 = 26\nx = 26 - 5 - 3\nx = 18",
+      "applied": null,
+      "check": "This student shows working and uses a wrong operation in a calculation step, resulting in a wrong final answer. None of the corrections describe this kind of work.",
+      "error": null,
+      "costUsd": 0.0032582
+    },
+    {
+      "id": "p18-blank",
+      "kind": "blank",
+      "problem": 18,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were included in your answer."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not provided."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "There is no attempt shown in the student's work. None of the corrections apply to this submission.",
+      "error": null,
+      "costUsd": 0.0026332
+    },
+    {
+      "id": "p18-partial",
+      "kind": "partial",
+      "problem": 18,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You started off with the right method by subtracting 5 from both sides, but you stopped before dividing by 3 to find x."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your subtraction calculation of 21 is completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You didn't finish solving for x to write down the final answer."
+        }
+      ],
+      "transcription": "3x + 5 = 26\n3x = 21",
+      "applied": null,
+      "check": "The student has shown partial working by subtracting 5 from both sides to get 3x = 21, but stopped before finishing the problem. Neither correction applies here because the student used the correct operations, unlike the examples in the corrections.",
+      "error": null,
+      "costUsd": 0.0030332
+    },
+    {
+      "id": "p18-idk",
+      "kind": "idk",
+      "problem": 18,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't write down any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student has written 'idk' with no working or final answer. Neither of the corrections apply as they describe work with calculations and an incorrect method rather than an empty attempt.",
+      "error": null,
+      "costUsd": 0.0026757
+    },
+    {
+      "id": "p19-full",
+      "kind": "full",
+      "problem": 19,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations to find the total cost of the pens and the notebook."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for multiplication and addition are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact correct final answer of $8.50."
+        }
+      ],
+      "transcription": "4 x 1.25 = 5.00\n5.00 + 3.50 = 8.50\n$8.50",
+      "applied": null,
+      "check": "The student showed correct working, correct calculations, and reached the correct final answer of $8.50. Neither correction applies here because those involved wrong operations and incorrect answers.",
+      "error": null,
+      "costUsd": 0.0032007
+    },
+    {
+      "id": "p19-alt",
+      "kind": "alt",
+      "problem": 19,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a fantastic repeated addition method to find the total cost of the pens before adding the notebook!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your decimal additions are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of $8.50."
+        }
+      ],
+      "transcription": "1.25 + 1.25 = 2.50\n2.50 + 2.50 = 5.00\n5.00 + 3.50 = 8.50",
+      "applied": null,
+      "check": "The student showed complete and accurate working using a valid repeated addition method and reached the correct final answer. Neither correction applies here because the student did not use a wrong operation.",
+      "error": null,
+      "costUsd": 0.0031457
+    },
+    {
+      "id": "p19-answer_only",
+      "kind": "answer_only",
+      "problem": 19,
+      "score": 3,
+      "label": [
+        2,
+        4
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You found the correct final answer, but remember to show all your working steps next time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to earn accuracy points."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer of $8.50!"
+        }
+      ],
+      "transcription": "$8.50",
+      "applied": null,
+      "check": "The work shows only a final answer with no working. Neither correction applies since both describe work with calculations and wrong operations.",
+      "error": null,
+      "costUsd": 0.0027832
+    },
+    {
+      "id": "p19-messy",
+      "kind": "messy",
+      "problem": 19,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total cost of the pens and the notebook."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for multiplication and addition are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer of $8.50."
+        }
+      ],
+      "transcription": "4 x 1.25 = 5.00\n5.00 + 3.50 = 8.50\n$8.50",
+      "applied": null,
+      "check": "The student has used the correct operations and reached the right final answer with accurate working, so neither correction applies to this fully correct work.",
+      "error": null,
+      "costUsd": 0.0030107
+    },
+    {
+      "id": "p19-crossout",
+      "kind": "crossout",
+      "problem": 19,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the exact right operations to find the total cost of the pens and the notebook."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are wonderfully accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer clearly."
+        }
+      ],
+      "transcription": "1.25 + 3.50 = 4.75 [crossed out]\n4 x 1.25 = 5.00\n5.00 + 3.50 = 8.50\n$8.50",
+      "applied": null,
+      "check": "The student showed completely correct working and reached the correct final answer. Neither correction applies since both of those describe wrong work.",
+      "error": null,
+      "costUsd": 0.0031107
+    },
+    {
+      "id": "p19-slip",
+      "kind": "slip",
+      "problem": 19,
+      "score": 7.5,
+      "label": [
+        5,
+        8
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem with the right operations by multiplying the number of pens by their price and then adding the notebook cost."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "You added your second step correctly, but made a small slip when multiplying 4 by 1.25."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows your working correctly, though the first multiplication had a small error."
+        }
+      ],
+      "transcription": "4 x 1.25 = 4.50\n4.50 + 3.50 = 8.00\n$8.00",
+      "applied": null,
+      "check": "The student showed working with a calculation error in the first step and carried it through to a wrong final answer. Neither correction applies since both of those deal with wrong operations rather than arithmetic errors.",
+      "error": null,
+      "costUsd": 0.0034457
+    },
+    {
+      "id": "p19-blank",
+      "kind": "blank",
+      "problem": 19,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to check your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were written down."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student made no attempt to solve the problem and left the page blank. None of the corrections apply because they are for answers containing student work with wrong operations.",
+      "error": null,
+      "costUsd": 0.0026607000000000002
+    },
+    {
+      "id": "p19-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 19,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Since no working is shown, I cannot see the steps you used to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were written down for me to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of $6.25 is different from the correct amount of $8.50."
+        }
+      ],
+      "transcription": "$6.25",
+      "applied": null,
+      "check": "The student provides only a lone wrong final answer with no working shown. Neither correction applies here because both corrected works featured step-by-step working with wrong operations.",
+      "error": null,
+      "costUsd": 0.0028807
+    },
+    {
+      "id": "p19-partial",
+      "kind": "partial",
+      "problem": 19,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied to find the total cost of the pens, but forgot to add the cost of the notebook."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication calculation of 4 times 1.25 is spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not quite right because the cost of the notebook still needs to be added."
+        }
+      ],
+      "transcription": "4 x 1.25 = 5.00\n$5",
+      "applied": null,
+      "check": "The student has shown working for the first step (finding the cost of the pens) and calculated it accurately, but missed the second step of adding the notebook and stopped partway with an incomplete final answer. Neither correction matches this kind of work, as both corrections deal with students who used the wrong operation for their working, whereas here the operation used is correct.",
+      "error": null,
+      "costUsd": 0.0031882
+    },
+    {
+      "id": "p19-wrong_op",
+      "kind": "wrong_op",
+      "problem": 19,
+      "score": 1,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        2,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Remember to multiply the price of one pen by 4 to find the total cost of the pens before adding the notebook."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition of 1.25 and 3.50 is correct, but the overall method needed multiplication first."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct because the cost of 4 pens was not calculated."
+        }
+      ],
+      "transcription": "1.25 + 3.50 = 4.75\n$4.75",
+      "applied": 1,
+      "check": "The student used the wrong operation by adding instead of multiplying the cost of the pens, but the arithmetic of that single step is correct. This matches the kind of work described in Correction 2 where a wrong operation was used with correct arithmetic.",
+      "error": null,
+      "costUsd": 0.0033982
+    },
+    {
+      "id": "p19-copy",
+      "kind": "copy",
+      "problem": 19,
+      "score": 8.5,
+      "label": [
+        7,
+        9
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem with the correct operations to find the total cost."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations in the working steps are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working correctly reached 8.50, but the final answer line was written as $5.80."
+        }
+      ],
+      "transcription": "4 x 1.25 = 5.00\n5.00 + 3.50 = 8.50\n$5.80",
+      "applied": null,
+      "check": "The student has correct working and calculations reaching 8.50, but transposed the digits in the final answer to $5.80. Neither correction matches this kind of work since the working and calculations are entirely correct.",
+      "error": null,
+      "costUsd": 0.0033882
+    },
+    {
+      "id": "p19-idk",
+      "kind": "idk",
+      "problem": 19,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to check your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided to evaluate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student wrote 'idk' with no working or final answer. None of the corrections apply as they describe work containing calculations and a final answer.",
+      "error": null,
+      "costUsd": 0.0026557
+    },
+    {
+      "id": "p20-full",
+      "kind": "full",
+      "problem": 20,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct volume formula and set up the multiplication perfectly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication calculation is completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer with the right units."
+        }
+      ],
+      "transcription": "V = l x w x h\n4 x 3 x 5 = 60\n60 cm^3",
+      "applied": null,
+      "check": "The student wrote a correct formula, performed the correct calculations, and reached the correct final answer. None of the corrections apply here because the work has no wrong operations or errors.",
+      "error": null,
+      "costUsd": 0.0028342999999999997
+    },
+    {
+      "id": "p20-alt",
+      "kind": "alt",
+      "problem": 20,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a brilliant method by multiplying the length, width, and height together."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer with the right units!"
+        }
+      ],
+      "transcription": "4 x 3 = 12\n12 x 5 = 60\n60 cm3",
+      "applied": null,
+      "check": "The student has provided correct working using the right operations and arrived at the correct final answer. Neither correction applies here because those examples describe work with wrong operations and incorrect answers.",
+      "error": null,
+      "costUsd": 0.0029392999999999997
+    },
+    {
+      "id": "p20-crossout",
+      "kind": "crossout",
+      "problem": 20,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct formula and operations to find the volume."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication of the numbers is completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the final answer correctly with the right units."
+        }
+      ],
+      "transcription": "[crossed out: 4 + 3 + 5 = 12]\nv = l x w x h\n4 x 3 x 5 = 60\n60 cm3",
+      "applied": null,
+      "check": "This student shows a correct method, correct calculations, and reaches the correct final answer. Neither correction applies since both describe work with wrong operations and incorrect methods.",
+      "error": null,
+      "costUsd": 0.0028793
+    },
+    {
+      "id": "p20-messy",
+      "kind": "messy",
+      "problem": 20,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the volume formula correctly and chose the right operations."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer with the right units."
+        }
+      ],
+      "transcription": "V = l x w x h\n4 x 3 x 5 = 60\n60 cm3",
+      "applied": null,
+      "check": "The student has shown fully correct working using the right operations and arrived at the correct final answer. Neither Correction 1 nor Correction 2 applies here, as those corrections deal with students who used the wrong operations.",
+      "error": null,
+      "costUsd": 0.0029417999999999996
+    },
+    {
+      "id": "p20-answer_only",
+      "kind": "answer_only",
+      "problem": 20,
+      "score": 3,
+      "label": [
+        2,
+        4
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please make sure to show your working out next time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown for this problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You got the final answer completely right!"
+        }
+      ],
+      "transcription": "60 cm3",
+      "applied": null,
+      "check": "The student wrote only the correct final answer with no working shown, which does not match the kind of work described in the corrections.",
+      "error": null,
+      "costUsd": 0.0027018
+    },
+    {
+      "id": "p20-slip",
+      "kind": "slip",
+      "problem": 20,
+      "score": 7,
+      "label": [
+        5,
+        8
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up the correct method by multiplying the dimensions together!"
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "Your first multiplication was spot on, but check your final multiplication since 12 times 5 is 60."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows nicely from your working, but watch out for that small calculation slip."
+        }
+      ],
+      "transcription": "4 x 3 = 12\n12 x 5 = 50\n50 cm³",
+      "applied": null,
+      "check": "The student set up the correct volume method with multiplication, but made an arithmetic error on the second step and carried it to the final answer. None of the provided corrections apply because those involved the wrong operations rather than an arithmetic slip in otherwise correct method steps.",
+      "error": null,
+      "costUsd": 0.0032318
+    },
+    {
+      "id": "p20-copy",
+      "kind": "copy",
+      "problem": 20,
+      "score": 8.5,
+      "label": [
+        7,
+        9
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up and worked out the multiplication correctly to find the volume."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation showing 4 times 3 times 5 equals 60 is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You worked out the correct answer of 60 in your working, but wrote 6 in your final answer line."
+        }
+      ],
+      "transcription": "4 x 3 x 5 = 60\nV = 6 cm3",
+      "applied": null,
+      "check": "The student has correct working that leads to 60, but a copying slip in the final line where 60 becomes 6. Neither correction describes a copying slip, so no correction applies.",
+      "error": null,
+      "costUsd": 0.0030993
+    },
+    {
+      "id": "p20-wrong_op",
+      "kind": "wrong_op",
+      "problem": 20,
+      "score": 1,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 1 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your addition calculation is correct, but adding is not the right operation for finding volume."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 12 cm³ is incorrect because the lengths should be multiplied."
+        }
+      ],
+      "transcription": "4 + 3 + 5 = 12\n12 cm³",
+      "applied": 1,
+      "check": "The student showed working with the wrong operations for volume, but calculated the arithmetic correctly and reached a final answer based on that working. This matches Correction 2 where the student used the wrong operation to get an intermediate result and carried it through.",
+      "error": null,
+      "costUsd": 0.0030718
+    },
+    {
+      "id": "p20-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 20,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working to find the volume."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer should be 60 cm cubed."
+        }
+      ],
+      "transcription": "12",
+      "applied": null,
+      "check": "The student has written only a lone number without any working or units shown. Neither correction applies here, as both corrections deal with wrong operations in written working.",
+      "error": null,
+      "costUsd": 0.0027818
+    },
+    {
+      "id": "p20-partial",
+      "kind": "partial",
+      "problem": 20,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "Great job multiplying the length and width to find the base area, but remember to multiply by the height as well!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation of 4 times 3 is completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing since you stopped after the first step."
+        }
+      ],
+      "transcription": "4 x 3 = 12",
+      "applied": null,
+      "check": "The student has shown one correct partial calculation of length times width, but stopped before finishing the problem. None of the corrections describe this kind of unfinished work.",
+      "error": null,
+      "costUsd": 0.0029192999999999997
+    },
+    {
+      "id": "p20-blank",
+      "kind": "blank",
+      "problem": 20,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "It looks like no working was shown for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations written down to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student left the entire response blank with no attempt made. Neither correction matches this situation, as both corrections deal with students who wrote incorrect working.",
+      "error": null,
+      "costUsd": 0.0026718
+    },
+    {
+      "id": "p20-idk",
+      "kind": "idk",
+      "problem": 20,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve for the volume."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "The student wrote 'idk' instead of attempting any working or final answer. Neither correction is about this kind of answer since both of those examples involved actual calculations and final answers.",
+      "error": null,
+      "costUsd": 0.0026693000000000003
+    }
+  ]
+}

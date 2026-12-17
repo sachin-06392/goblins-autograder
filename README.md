@@ -43,17 +43,23 @@ reduced-motion. Three colour themes ship; **spark** (violet + sunshine) is the d
 others — the choice sticks in that browser; `?theme=default` resets it. All themes are tokens in
 `app/globals.css`; see `lib/theme.ts`.
 
-When the real grader marks an answer, the teacher's detail view also shows **what the grader read**
-from the whiteboard, so a misread is easy to spot and override.
+**How accurate it is.** On 120 answers to problems written after all tuning was done, the grader
+lands inside the range a teacher would accept **99% of the time** (357 of 360 grades over three runs;
+11 of 12 kinds of answer at 100%), at about $0.0016 a grade. It reads the work first, then writes
+down what it checked (is working shown, is each calculation right, is any step the wrong operation,
+does the answer match the key) before it awards a mark. The teacher's detail view shows both
+**what the grader read** and **what it checked**, so a misread is easy to spot and override.
+Method and every run: [`docs/ACCURACY.md`](docs/ACCURACY.md).
 
 **It learns the teacher's style.** Change a score and (optionally) say why — *"a wrong final
 answer is wrong, even when the working was right"* — and that correction is shown to every later
-grade in the class. The grader must say which correction, if any, is about the same kind of
-answer before it marks; if it names one, code applies the teacher's total. The teacher sees 🍎 on
+grade in the class. Alongside each grade, three independent checks decide whether the teacher
+would give this answer the same mark as one they corrected; if most say yes, code applies the
+teacher's total, and if not, the grade is exactly what it would have been anyway. The teacher sees 🍎 on
 every grade that followed one of their corrections, with the grader's reasoning, can switch any
 correction off, and can **re-mark the class** their way (re-marks queue behind live students).
-Measured on held-out problems with a simulated teacher: graded the teacher's way **1% → 100%** of
-the time from six corrections, with other answers unaffected (97% → 98%). How, and the limits, in
+Measured on fresh problems with a simulated teacher: graded the teacher's way **3% → 100%** of
+the time from six corrections, **100% from a single correction**, with other answers unaffected (99%). How, and the limits, in
 [`docs/ACCURACY.md`](docs/ACCURACY.md#learning-a-teachers-style-added-2026-12-17). Code:
 [`lib/learning.ts`](lib/learning.ts).
 
@@ -93,7 +99,7 @@ mock replays from then on.
 ```bash
 npm test              # everything below except e2e
 npm run test:load     # arrival model + statistics                      (10 tests)
-npm run test:unit     # graders (stand-in gateway), learning, CSV export   (35 tests)
+npm run test:unit     # graders (stand-in gateway), learning, CSV export   (38 tests)
 npm run test:db       # the queue and re-marking, against a real Postgres  (12 tests)
 npm run test:e2e      # who may submit (13 checks), then the whole product loop in a real browser (needs `npm run dev`)
 ```
@@ -159,7 +165,7 @@ it refuses unless its estimate is under the ceiling, submits real student work,
 and reports what the run cost and how many grades a teacher would accept.
 **Measured on the live deployment, with real grading:** a class on testing day,
 and a class submitting all at once, both pass every budget (accept p95 ≤ 0.46s,
-graded p95 ≤ 4.9s, 97–99% of grades in range, $0.0012 a grade). Five classes in
+graded p95 ≤ 4.9s, 97–99% of grades in range, $0.0012 a grade, measured with the grader before v3). Five classes in
 the same ten seconds grade everything but accept p95 is 1.1s, over the 0.8s
 budget ([`docs/LOAD-RESULTS.md`](docs/LOAD-RESULTS.md)).
 

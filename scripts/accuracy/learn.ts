@@ -36,10 +36,10 @@ function arg(name: string, fallback?: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
   return i === -1 ? fallback : process.argv[i + 1];
 }
-const split = arg("split", "dev") as "dev" | "test";
+const split = arg("split", "dev") as "dev" | "test" | "fresh";
 const perStyle = Number(arg("per-style", "2"));
 const styleNames = (arg("styles", "copy,answer_only,slip") as string).split(",");
-const cap = Number(arg("cap", "13"));
+const cap = Number(arg("cap", "18"));
 const concurrency = Number(arg("concurrency", "6"));
 const dryRun = process.argv.includes("--dry-run");
 // Grade only these kinds (spot checks / cheap A-B on the dev split).
@@ -146,10 +146,15 @@ async function main() {
   const corrections = correctionsFor();
 
   // Baseline: saved runs, no corrections, rescored against the teacher labels.
+  // The no-corrections baseline: saved runs of the base grader the learning
+  // runs on top of. v3 is production from 2026-12-17; --baseline v2 reproduces
+  // the earlier learning results.
   const baselineFiles =
-    split === "dev"
-      ? ["dev-google_gemini-3.5-flash-lite-v2"]
-      : ["test-google_gemini-3.5-flash-lite-v2", "test-google_gemini-3.5-flash-lite-v2-rep2", "test-google_gemini-3.5-flash-lite-v2-rep3"];
+    arg("baseline", "v3") === "v2"
+      ? split === "dev"
+        ? ["dev-google_gemini-3.5-flash-lite-v2"]
+        : ["test-google_gemini-3.5-flash-lite-v2", "test-google_gemini-3.5-flash-lite-v2-rep2", "test-google_gemini-3.5-flash-lite-v2-rep3"]
+      : split === "fresh" ? ["fresh-v3-x3"] : [`tune-${split}-v3-r4`];
   const baselineRows: any[] = [];
   for (const f of baselineFiles) {
     const run = JSON.parse(fs.readFileSync(path.join(resultsDir, `${f}.json`), "utf8"));

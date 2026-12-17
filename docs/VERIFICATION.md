@@ -47,6 +47,10 @@ the section below this one records each step as it happened. As of now:
 | 2026-12-17 | learning, version 7 (held out) | three rules: graded the teacher's way 1% → 100%, other kinds 97% → 98% (was 93% / 96%); one correction: 90% (was 80%); a fourth rule for wrong-operation answers, found by the load tests: 50% → 80%, other kinds 95% → 97%. Tuned on dev first (versions 6 and 7), each held-out run once. `docs/ACCURACY.md` |
 | 2026-12-17 | `npm test`, `npm run test:e2e`, build, after learning v7 | 57/57; e2e passed (13 request checks, then the full flow); build clean |
 | 2026-12-17 | learning v7 **on production** | same live flow as before, real grading: a correction on Q1 followed for the same kind of slip on Q2 (🍎, with the grader's reasoning); correct work stayed 10/10; re-mark changed only the earlier answer (8.5 → 7); no classmate's name in the student payload |
+| 2026-12-17 | grader v3 on **fresh** problems 21–30 (written before any v3 change, never used for tuning) | 99% in range over three runs (357/360), 11 of 12 kinds at 100%, no large misses; v2 on the same answers 96%. The three misses are one item graded identically each time. Tuned on problems 1–20 only (100% / 100% there by the end). `docs/ACCURACY.md`, "Raising it to 99%" |
+| 2026-12-17 | dataset fix | two "answer only" items showed working (`8/12 + 3/12 = 11/12`, `3 × 6 = 18 girls`) because they were cut from the last line of the full solution; now the bare answers. Found by reading the v2 misses |
+| 2026-12-17 | learning, final design, on **fresh** problems | grade and match as separate calls, matcher with its own instructions, majority of three: three rules 3% → 100% the teacher's way, other answers 99% (identical to no corrections); one correction 100%; wrong-operation rule 50% → 80% |
+| 2026-12-17 | `npm test`, `npm run test:e2e`, build, after v3 and the learning redesign | 60/60 (unit 38: new tests that the grade call never sees corrections, that the matcher awards nothing, the majority vote, and that the check comes before the marks); e2e passed (13 request checks, then the full flow); build clean |
 
 Everything below was run for real, but on a *harness*: the app's actual route
 handlers, queue, graders, and React components, executed under a plain Node HTTP
@@ -66,7 +70,7 @@ scaffolding, not product. What it means in practice:
 model calls (above). What remains unverified is everything that only happens on
 Vercel.
 
-## Tests (57, all passing; plus 13 request checks in `npm run test:e2e`)
+## Tests (60, all passing; plus 13 request checks in `npm run test:e2e`)
 
 **Queue, against real Postgres — `lib/queue.test.ts` (12).** These depend on row
 locking, so the database is not mocked.
@@ -90,7 +94,7 @@ locking, so the database is not mocked.
 - a re-mark that fails restores the grade the student already had, instead of
   turning a marked answer into "needs review"
 
-**Real grader, against a stand-in gateway — `lib/grader/real.test.ts` (17).**
+**Real grader, against a stand-in gateway — `lib/grader/real.test.ts` (20).**
 These prove our side of the wire, not the gateway's: the request matches the
 documented shape (bearer auth, `json_schema` structured output, image as an
 `image_url` data URL); a model that awards 99/4, a negative score, or an invented
@@ -98,10 +102,14 @@ criterion is clamped, zeroed, and dropped; 408/429/5xx are retryable while
 400/401/402/403/404 are not; malformed, empty, and HTML replies are retryable
 rather than crashes; a hung upstream times out; every grading request asks for a
 read-first `transcription` before any score, and the transcription is returned
-with the grade (added 2026-12-17, see `ACCURACY.md`).
-Five of them are for learning: with no corrections the prompt and schema are exactly the
-measured ones; corrections reach the prompt (never the classmate's name) and the
-grader must name the one it follows before grading; a named correction's total
+with the grade (added 2026-12-17, see `ACCURACY.md`), and an `answer_check`
+after it and before any marks (v3), ending in the limits it triggers.
+Seven of them are for learning: with no corrections the prompt and schema are exactly the
+measured ones; with corrections there are four calls, and the grading call never
+sees the corrections while the three matcher calls award nothing; a correction
+applies only when a majority of matches choose it; corrections reach the
+matcher (never the classmate's name), with the corrected work and the
+question "would the teacher give this the same mark?"; a named correction's total
 is applied by code, and an out-of-range one is ignored; the follow-through
 arithmetic stays within each criterion and never leaves a contradicting note.
 

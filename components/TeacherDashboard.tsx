@@ -19,6 +19,7 @@ type Feedback = {
   summary?: string;
   criteria?: Array<{ id: string; awarded: number; note: string }>;
   transcription?: string | null;
+  answerCheck?: string | null;
   teacherOverride?: {
     modelScore: number | null;
     previousScore: number | null;
@@ -712,6 +713,12 @@ function SubmissionDetail({
             <>
               <label style={{ marginTop: 14 }}>What the grader read</label>
               <div className="read-box">{d.feedback.transcription}</div>
+              {d.feedback.answerCheck && (
+                <>
+                  <label style={{ marginTop: 12 }}>What the grader checked</label>
+                  <p className="check-box">{d.feedback.answerCheck}</p>
+                </>
+              )}
               <p className="muted" style={{ marginTop: 6, marginBottom: 0 }}>
                 If this doesn&rsquo;t match their working, the mark may be off — change it below.
               </p>

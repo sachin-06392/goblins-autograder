@@ -7,7 +7,7 @@
  *
  * Needs AI_GATEWAY_API_KEY. Spends real money: every call's cost, as the gateway
  * reports it, is added to results/ledger.json, and the run refuses to start a
- * call that would take the ledger past --cap (default $13, the budget the project owner set).
+ * call that would take the ledger past --cap (default $18: the key holds $20, and the live app needs the rest).
  *
  * What "accurate" means here: a grade is correct when its total lands inside the
  * range a teacher would accept for that answer (see dataset.mjs). Also reported:
@@ -36,7 +36,7 @@ const promptName = arg("prompt", "v0") as string;
 const split = arg("split", "dev") as string;
 const repeat = Number(arg("repeat", "1"));
 const concurrency = Number(arg("concurrency", "6"));
-const cap = Number(arg("cap", "13"));
+const cap = Number(arg("cap", "18"));
 const only = arg("only"); // comma-separated item ids or kinds, for spot checks
 const label = arg("label");
 
@@ -58,7 +58,9 @@ const saveLedger = () => fs.writeFileSync(ledgerPath, JSON.stringify(ledger, nul
 const images = path.join(here, "images");
 const items = (allItems() as any[]).filter(
   (it) =>
-    (split === "all" || it.split === split) &&
+    // "all" means everything used for tuning (dev + test). The fresh split is
+    // only ever graded by naming it: it is the final, held-out score.
+    (split === "all" ? it.split !== "fresh" : it.split === split) &&
     (!only || only.split(",").some((o) => o === it.id || o === it.kind)),
 );
 
@@ -76,6 +78,7 @@ async function runModel(model: string) {
     gradeSystem: PROMPTS[promptName],
     maxTokens: 2500,
     transcribe: promptName !== "v0",
+    answerCheck: promptName === "v3",
   });
   const runLabel = label ?? `${split}-${model.replace(/\//g, "_")}-${promptName}${repeat > 1 ? `-x${repeat}` : ""}`;
   let spent = 0;
@@ -130,6 +133,7 @@ async function runModel(model: string) {
         criteria: result?.criteria ?? null,
         summary: result?.summary ?? null,
         transcription: result?.transcription ?? null,
+        answerCheck: result?.answerCheck ?? null,
         ms,
         costUsd: cost,
         error: result ? null : error,

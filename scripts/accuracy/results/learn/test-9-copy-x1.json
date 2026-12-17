@@ -1,0 +1,440 @@
+{
+  "summary": {
+    "label": "test-9-copy-x1",
+    "split": "test",
+    "model": "google/gemini-3.5-flash-lite",
+    "styles": [
+      "copy"
+    ],
+    "corrections": 1,
+    "at": "2026-12-17T14:00:34.424Z",
+    "costUsd": 0.0321,
+    "stoppedForBudget": false,
+    "baseline": {
+      "n": 10,
+      "failed": 0,
+      "teacherStyle": 0,
+      "otherKinds": 0,
+      "overall": 0,
+      "byKind": {
+        "copy": {
+          "n": 10,
+          "inRange": 0,
+          "mean": 8.5,
+          "want": [
+            6,
+            7
+          ]
+        }
+      }
+    },
+    "learned": {
+      "n": 10,
+      "failed": 0,
+      "teacherStyle": 0.7,
+      "otherKinds": 0,
+      "overall": 0.7,
+      "byKind": {
+        "copy": {
+          "n": 10,
+          "inRange": 0.7,
+          "mean": 7.45,
+          "want": [
+            6,
+            7
+          ]
+        }
+      }
+    }
+  },
+  "corrections": [
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "3 x 12 = 36\n36 - 19 = 17\n71 buns",
+      "modelScore": 8.5,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 3
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1.5
+        }
+      ],
+      "teacherScore": 7,
+      "maxScore": 10,
+      "reason": "If the final answer they write down is wrong, it's wrong. No answer marks, even when the working was right."
+    }
+  ],
+  "results": [
+    {
+      "id": "p14-copy",
+      "kind": "copy",
+      "problem": 14,
+      "score": 8.5,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic job choosing the correct addition method to solve the temperature problem!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation of -4 + 11 = 7 is completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You reached the correct value in your working, but it looks like a minus sign slipped in when writing your final answer."
+        }
+      ],
+      "transcription": "-4 + 11 = 7\n-7\u0000\u0000\u0000\u0000°C",
+      "applied": null,
+      "check": "The student has correct working that leads to 7, but then writes a final answer of -7°C. Correction 1 deals with a final answer being wrong despite correct working, but that correction was specifically for a copy-slip pattern where digits were reversed (17 to 71), whereas here the student changed a positive to a negative, so no correction applies.",
+      "error": null,
+      "costUsd": 0.0031008
+    },
+    {
+      "id": "p16-copy",
+      "kind": "copy",
+      "problem": 16,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding a common denominator of 12 and adding correctly!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations in your working out are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "2/3 = 8/12\n1/4 = 3/12\n8/12 + 3/12 = 11/12\nanswer 11/21",
+      "applied": 0,
+      "check": "The student showed correct working and reached 11/12, but wrote 11/21 on the final answer line. Correction 1 is about a student whose working reached one value but who wrote a different final answer down, and the teacher removed the partial marks for that slip.",
+      "error": null,
+      "costUsd": 0.0033691
+    },
+    {
+      "id": "p13-copy",
+      "kind": "copy",
+      "problem": 13,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the correct method to find the area of the triangle!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations in the working line are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "10 x 6 ÷ 2 = 30\nA = 3 cm²",
+      "applied": 0,
+      "check": "The student has correct working that leads to 30, but the final answer written is 3. Correction 1 describes a case where the final written answer is wrong despite correct working, making it a match.",
+      "error": null,
+      "costUsd": 0.0030783
+    },
+    {
+      "id": "p12-copy",
+      "kind": "copy",
+      "problem": 12,
+      "score": 8.5,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by adding the hours and minutes separately!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations in your working are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You reached 12:20 in your working, but it looks like the digits got swapped around when you wrote down your final answer."
+        }
+      ],
+      "transcription": "9:45 + 2 h = 11:45\n11:45 + 35 min = 12:20\n12:02",
+      "applied": null,
+      "check": "The student has correct working that leads to 12:20, but writes 12:02 as the final answer. Correction 1 is about a student whose working reaches one value but who writes a different final answer down; however, that correction applies when the final answer is simply wrong rather than a transposition/copying slip, so no correction applies here.",
+      "error": null,
+      "costUsd": 0.0034062
+    },
+    {
+      "id": "p15-copy",
+      "kind": "copy",
+      "problem": 15,
+      "score": 8.5,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up and followed a wonderful method by finding the distance for one hour first and then multiplying by 5."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You reached 300 in your working, but when writing the final answer you accidentally missed a zero."
+        }
+      ],
+      "transcription": "180 \u0000 3 = 60\n60 x 5 = 300\n30 km",
+      "applied": null,
+      "check": "The student has correct working that leads to 300, but wrote 30 km as the final answer due to a copying slip. Correction 1 applies when working is right but a copying slip occurs, so it does not match this work.",
+      "error": null,
+      "costUsd": 0.0032505
+    },
+    {
+      "id": "p11-copy",
+      "kind": "copy",
+      "problem": 11,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by finding the scale factor first and multiplying it by the flour."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "30 \u0000 12 = 2.5\n2.5 \u0000 2 = 5\n50 cups",
+      "applied": 0,
+      "check": "Here the student showed correct working reaching 5, but wrote 50 cups as the final answer. This matches Correction 1 where the working was correct but the final answer written down was wrong, meaning no answer marks are given.",
+      "error": null,
+      "costUsd": 0.0031349999999999998
+    },
+    {
+      "id": "p17-copy",
+      "kind": "copy",
+      "problem": 17,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up and followed a complete, correct method to solve the ratio problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations in the working steps are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "2 + 3 = 5\n30 ÷ 5 = 6\n3 × 6 = 18\n81 girls",
+      "applied": 0,
+      "check": "This work has correct working that leads to 18, but the final answer line is miscopied as 81. This matches Correction 1, where a correct working result is wrongly copied in the final answer.",
+      "error": null,
+      "costUsd": 0.0031568
+    },
+    {
+      "id": "p20-copy",
+      "kind": "copy",
+      "problem": 20,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct method by multiplying the length, width, and height together."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication calculation of 4 x 3 x 5 = 60 is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "4 x 3 x 5 = 60\nV = 6 cm3",
+      "applied": 0,
+      "check": "The student has correct working that leads to 60, but wrote 6 on the final answer line. Correction 1 is about a different type of error where working is correct but the final written answer is wrong, so Correction 1 applies.",
+      "error": null,
+      "costUsd": 0.002979
+    },
+    {
+      "id": "p19-copy",
+      "kind": "copy",
+      "problem": 19,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations to find the total cost of the pens and the notebook."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "4 x 1.25 = 5.00\n5.00 + 3.50 = 8.50\n$5.80",
+      "applied": 0,
+      "check": "The student showed correct working that reached 8.50, but wrote a final answer of $5.80 by transposing digits. Correction 1 deals with a wrong final answer despite working being right, matching this kind of work.",
+      "error": null,
+      "costUsd": 0.0033654
+    },
+    {
+      "id": "p18-copy",
+      "kind": "copy",
+      "problem": 18,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up and followed a correct algebraic method to solve for x."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculation steps are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "3x + 5 = 26\n3x = 21\nx = 7\nanswer x = 21",
+      "applied": 0,
+      "check": "The student has correct working and arrived at the right value in the working, but wrote a different wrong value on the final answer line. This matches the situation described in Correction 1.",
+      "error": null,
+      "costUsd": 0.0032104
+    }
+  ]
+}
