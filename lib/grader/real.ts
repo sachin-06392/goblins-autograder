@@ -147,13 +147,34 @@ const GRADE_SCHEMA: JsonSchema = {
   },
 };
 
-// Used only when the teacher has made corrections. The grader must say which
-// correction (if any) matches before it awards anything: making the match an
-// explicit decision is what stops one rule from leaking into unrelated work
-// (measured: scripts/accuracy/learn.ts), and it tells the teacher which of
-// their corrections each grade followed.
-const GRADE_SCHEMA_LEARN: JsonSchema = {
+// The base schema plus a written check of the facts before any marks (v3).
+const GRADE_SCHEMA_CHECK: JsonSchema = {
   name: "grade",
+  schema: {
+    type: "object",
+    properties: {
+      transcription: { type: "string" },
+      answer_check: { type: "string" },
+      criteria: (GRADE_SCHEMA.schema.properties as any).criteria,
+      summary: { type: "string" },
+    },
+    required: ["transcription", "answer_check", "criteria", "summary"],
+    additionalProperties: false,
+  },
+};
+
+// Used only when the teacher has made corrections, for a second call made
+// alongside the grade: it reads the work and decides which correction (if any)
+// is about the same kind of answer, and nothing else. The marks come from the
+// ordinary grading call, which never sees the corrections -- so an answer no
+// correction is about gets exactly the grade it would have had anyway. (Measured:
+// with the corrections in the same call, unrelated answers drifted, e.g. work
+// that stopped partway scored 6-7 instead of 4-5.) When a correction applies,
+// code sets the teacher's total. Making the match an explicit, written decision
+// is what stops one rule leaking into unrelated work, and tells the teacher
+// which of their corrections each grade followed.
+const GRADE_SCHEMA_MATCH: JsonSchema = {
+  name: "match",
   schema: {
     type: "object",
     properties: {
@@ -161,10 +182,8 @@ const GRADE_SCHEMA_LEARN: JsonSchema = {
       answer_check: { type: "string" },
       correction_check: { type: "string" },
       applied_correction: { type: "integer" },
-      criteria: (GRADE_SCHEMA.schema.properties as any).criteria,
-      summary: { type: "string" },
     },
-    required: ["transcription", "answer_check", "correction_check", "applied_correction", "criteria", "summary"],
+    required: ["transcription", "answer_check", "correction_check", "applied_correction"],
     additionalProperties: false,
   },
 };
@@ -207,7 +226,7 @@ const RUBRIC_SCHEMA: JsonSchema = {
   },
 };
 
-export const GRADE_SYSTEM = `You grade one piece of a child's handwritten maths work against a rubric.
+export const GRADE_SYSTEM_V3 = `You grade one piece of a child's handwritten maths work against a rubric.
 
 STEP 1 - READ. Before judging anything, write in "transcription" exactly what is
 written in the image, line by line, as the child wrote it, mistakes included.
@@ -216,13 +235,36 @@ that are not an attempt (a doodle, "idk", "?"), write "NO ATTEMPT".
 Transcribe what is there, not what should be there: never fill in steps or
 numbers from the problem, the answer key or the rubric.
 
-STEP 2 - GRADE ONLY THE TRANSCRIPTION. Award each criterion from what you
-transcribed. If the transcription is NO ATTEMPT, every criterion gets 0.
+STEP 2 - CHECK. In "answer_check", write the facts the marks depend on, in a few
+short sentences, from the transcription only (ignore crossed-out lines):
+- Working shown: yes or no. A lone number or a lone answer is not working,
+  even when it is a correct value from partway through the problem.
+- Each calculation written: right or wrong. Work it out yourself before calling
+  it wrong, and before calling it right.
+- Method: is the child's route a valid way to solve the problem, even if it is
+  not the rubric's (counting on, splitting into easy parts, working backwards,
+  a unit rate)? Follow it through before deciding. Then, for each step, the
+  operation THAT route needs there and the one the child used. Name any step
+  that uses the wrong operation for the child's own route.
+- Finished: does the work reach a final answer, or stop partway?
+- Final answer: the student's, the answer key's, and whether they match
+  (equivalent forms match: 3/4 and 0.75, $7 and 7 dollars). Then: is the
+  final answer the result the working reached? If the working reached the
+  right value and the final line says something else, that is a copying slip.
+- Limits: end with the limits on marks that these facts trigger under the
+  rules below, e.g. "Limits: wrong operation, so accuracy at most 1" or
+  "Limits: no working, so method and accuracy 0" or "Limits: none".
+  Then keep to them in step 3.
+
+STEP 3 - GRADE. Award each criterion from the transcription and those facts.
+If the transcription is NO ATTEMPT, every criterion gets 0.
 
 How teachers mark children's work, and how you must too:
+- Credit only what is written. Never award method or accuracy marks for steps
+  you imagine behind a lone number, however likely they seem.
 - Any valid method earns full method credit, even if it is not the one in the
-  rubric or answer key (repeated addition, working backwards, guess-and-check
-  that is verified, reasoning in words).
+  rubric or answer key (repeated addition, working backwards, splitting a
+  number into easy parts, guess-and-check that is verified, reasoning in words).
 - Error carried forward: one arithmetic slip costs the accuracy marks for that
   slip. Later steps that correctly use the wrong number still earn method
   credit, and a final answer that follows correctly from the slip earns the
@@ -235,26 +277,65 @@ How teachers mark children's work, and how you must too:
   Read the final line digit by digit: do not "correct" what the child wrote.
 - Ignore crossed-out work entirely, good or bad.
 - A correct final answer with no working earns the final-answer marks only.
-- A wrong final answer with no working earns 0: there is no method to credit.
+- No working shown: every method and accuracy criterion gets 0, whatever the
+  number is. Only a final-answer criterion can earn marks, and only for the
+  correct final answer. So a wrong or unfinished lone number earns 0.
 - Stopping partway: credit the correct steps that are shown, for method and
-  accuracy; no final-answer marks unless a final answer is given.
+  accuracy; no final-answer marks unless a final answer is given. A method
+  that is only named or set up (a formula, "start at -4, go up 11") with
+  nothing worked out earns at most half the method marks and no accuracy marks.
 - A wrong operation (e.g. adding where the problem needs multiplying) earns no
-  method credit for that step; correct arithmetic inside a wrong method earns
-  at most 1 accuracy mark.
+  method credit for that step, even when other steps are right. And if any
+  step uses the wrong operation, the accuracy criterion earns at most 1 point
+  in total, however correct the arithmetic is.
 - Never deduct for handwriting, neatness, spelling, missing units, or a missing
   "$", unless a criterion explicitly requires it.
 - Never exceed a criterion's "points". Half points are allowed.
 
 Tone: you are writing to a child. Name what they did right before what went
 wrong, be specific, and never be sarcastic or discouraging. If there was no
-attempt, say kindly that you could not see any working.
+attempt, say kindly that you could not see any working. Never mention the
+checks or the rubric's wording in the notes.
 
 Reply with JSON only, in exactly this shape:
 {
   "transcription": "<what is written, line by line, or NO ATTEMPT>",
+  "answer_check": "<the facts from step 2>",
   "criteria": [{ "id": "<rubric id>", "awarded": <number>, "note": "<one sentence, addressed to the student>" }],
   "summary": "<two sentences for the student: what went well, what to try next>"
 }`;
+
+// Instructions for the correction matcher (see GRADE_SCHEMA_MATCH). Deliberately
+// NOT the grading instructions: those carry the default marking conventions
+// (e.g. "a copying slip keeps its method marks"), and shown them the matcher
+// read the teacher's rule through them and decided a copying slip was not "a
+// wrong final answer". A teacher's rule exists to override those conventions.
+export const MATCH_SYSTEM = `You decide whether any of a teacher's marking rules applies to one child's
+handwritten maths answer. You do not grade it.
+
+STEP 1 - READ. In "transcription", write exactly what is written in the image,
+line by line, mistakes included. Mark crossed-out lines as [crossed out]. If
+there is no attempt, write "NO ATTEMPT". Never fill in steps or numbers from
+the problem or the answer key.
+
+STEP 2 - FACTS. In "answer_check", from the transcription only (ignore
+crossed-out lines): is working shown (a lone number is not working); is each
+calculation right (work it out yourself); does any step use the wrong
+operation; does the work reach a final answer or stop partway; the child's
+final answer, the answer key's, and whether they match; and whether the final
+answer is the value the working reached.
+
+STEP 3 - MATCH. Follow the instructions under THIS TEACHER'S CORRECTIONS.
+Teachers' rules often differ from usual marking conventions on purpose (for
+example, giving no marks for a final answer copied down wrongly even though
+the working was right): never answer no because a convention would treat the
+case differently, or because the problem or numbers differ.
+
+Reply with JSON only.`;
+
+// Production grading instructions: v3 (2026-12-17). Earlier versions are kept
+// verbatim in scripts/accuracy/prompts.ts, with their measured results.
+export const GRADE_SYSTEM = GRADE_SYSTEM_V3;
 
 const fmt = (n: number) => String(Math.round(n * 100) / 100);
 const oneLine = (s: string, max: number) => {
@@ -272,6 +353,23 @@ const oneLine = (s: string, max: number) => {
  * but only for work that shares the corrected feature, so one correction about
  * copying slips does not leak into how blank boards or full marks are graded.
  */
+/** How many independent correction matches to take a majority of (MATCH_VOTES, default 3). */
+function matchVotes(): number {
+  return Math.max(1, Math.min(5, Number(process.env.MATCH_VOTES ?? 3) || 3));
+}
+
+/**
+ * The answer most votes agree on, if a strict majority do; otherwise 0 ("no
+ * correction"). With three votes, a correction applies only when at least two
+ * independent matches chose it.
+ */
+export function majorityVote(votes: number[]): number {
+  const counts = new Map<number, number>();
+  for (const v of votes) counts.set(v, (counts.get(v) ?? 0) + 1);
+  for (const [v, c] of counts) if (c * 2 > votes.length) return v;
+  return 0;
+}
+
 export function correctionsBlock(corrections: TeacherCorrection[] | undefined): string {
   if (!corrections?.length) return "";
   const lines = corrections.map((c, i) => {
@@ -285,33 +383,27 @@ export function correctionsBlock(corrections: TeacherCorrection[] | undefined): 
         : `The teacher changed it to ${fmt(c.teacherScore)}/${fmt(c.maxScore)}.`;
     return (
       `Correction ${i + 1} (${where}):\n` +
-      `  The student's work read: "${oneLine(c.transcription, 300)}"\n` +
-      `  You gave ${fmt(c.modelScore)}/${fmt(c.maxScore)}${crit}. ${direction}\n` +
+      `  The corrected answer read: "${oneLine(c.transcription, 300)}"\n` +
+      `  It was given ${fmt(c.modelScore)}/${fmt(c.maxScore)}${crit}. ${direction}\n` +
       `  Teacher's reason: ${c.reason?.trim() ? `"${oneLine(c.reason, 300)}"` : "(none given)"}`
     );
   });
   return (
     `THIS TEACHER'S CORRECTIONS:\n` +
-    `The teacher who wrote this rubric re-marked some answers you graded earlier in this class. The corrections\n` +
-    `show how they want their rubric applied, and they take priority over the rubric's wording and over your\n` +
-    `marking conventions -- but only for the same kind of answer.\n` +
-    `After "transcription", fill in three more fields before grading:\n` +
-    `- "answer_check": one sentence: the student's final answer (or "none"), the answer key's, and whether\n` +
-    `  they match. Is working shown, yes or no. Corrections often depend on exactly these facts.\n` +
-    `- "correction_check": one or two sentences. First name the kind of answer in front of you (what is right,\n` +
-    `  what is wrong, what is missing). Then say which correction, if any, is about that same kind of answer.\n` +
-    `  The teacher's reason defines the kind: a correction applies when what its reason describes is true of\n` +
-    `  this work, however the details differ (another problem, another topic, other numbers, other\n` +
-    `  operations, a different digit miscopied). Never rule a correction out because its problem is a\n` +
-    `  different type: test what the reason says, nothing else. Without a reason, compare this work with the\n` +
-    `  corrected work. Check the facts the reason depends on:\n` +
-    `  compare the final answer with the answer key before calling it right or wrong; is working shown or\n` +
-    `  not; is a slip in the calculation or in copying the result down.\n` +
-    `- "applied_correction": that correction's number, or 0 if none is the same kind.\n` +
-    `If you apply a correction, give the same total the teacher gave, as a share of the maximum (7/10 on a\n` +
-    `10-point rubric is 7; on a 5-point rubric, 3.5), split across the criteria in the way that fits best -- even\n` +
-    `where a criterion's wording would say otherwise -- and mention the teacher's rule in that criterion's note.\n` +
-    `If you apply none, mark exactly as you would with no corrections at all.\n\n` +
+    `The teacher re-marked some answers in this class. Applying a correction means giving this answer the\n` +
+    `same mark the teacher gave the corrected one. Fill in:\n` +
+    `- "correction_check": first name the kind of answer in front of you in a few words (what is right, what\n` +
+    `  is wrong, what is missing). Then test EVERY correction, one line each:\n` +
+    `  "Correction N: <the corrected answer's kind, in a few words> -- would the teacher give this answer the\n` +
+    `  same mark? yes/no, because ...".\n` +
+    `  Yes when this answer has the same strengths and the same kind of mistake as the corrected answer,\n` +
+    `  judged by the teacher's reason: the details may all differ (another problem, another topic, other\n` +
+    `  numbers, more or fewer steps, a different digit miscopied, a different wrong operation). No when it is\n` +
+    `  a different kind of\n` +
+    `  answer, even if the reason's words could be stretched to cover it (a slip in the working is not the\n` +
+    `  same as a correct result copied down wrongly; an unfinished answer is not a finished one). Base it on\n` +
+    `  the facts in "answer_check".\n` +
+    `- "applied_correction": the number of the first correction you answered yes to, or 0 if none.\n\n` +
     lines.join("\n\n") +
     `\n\n`
   );
@@ -367,6 +459,12 @@ export type RealGraderOptions = {
    * Only for reproducing the pre-v1 baseline in the accuracy harness.
    */
   transcribe?: boolean;
+  /**
+   * Whether the grader writes "answer_check" before awarding marks (prompt v3,
+   * production). Default true; the accuracy harness turns it off to reproduce
+   * v0-v2.
+   */
+  answerCheck?: boolean;
 };
 
 export class RealGrader implements Grader {
@@ -406,15 +504,43 @@ export class RealGrader implements Grader {
 
   async grade(req: GradeRequest): Promise<GradeResult> {
     const model = this.opts.gradeModel ?? cfg().gradeModel;
-    const { content: raw, costUsd } = await callGateway(
-      model,
-      buildGradeMessages(req, this.opts.gradeSystem ?? GRADE_SYSTEM),
-      this.opts.transcribe === false ? GRADE_SCHEMA_V0 : req.corrections?.length ? GRADE_SCHEMA_LEARN : GRADE_SCHEMA,
-      // Room for the transcription and for models that reason before replying;
-      // only tokens actually generated are billed.
-      this.opts.maxTokens ?? 2500,
+    const system = this.opts.gradeSystem ?? GRADE_SYSTEM;
+    const learning = Boolean(req.corrections?.length) && this.opts.transcribe !== false;
+    const schema =
+      this.opts.transcribe === false ? GRADE_SCHEMA_V0 : this.opts.answerCheck !== false ? GRADE_SCHEMA_CHECK : GRADE_SCHEMA;
+    // The grade never sees the corrections; the match call (in parallel, so no
+    // slower) sees nothing else. See GRADE_SCHEMA_MATCH.
+    const [graded, matched] = await Promise.all([
+      callGateway(
+        model,
+        buildGradeMessages(learning ? { ...req, corrections: undefined } : req, system),
+        schema,
+        // Room for the transcription and for models that reason before replying;
+        // only tokens actually generated are billed.
+        this.opts.maxTokens ?? 2500,
+      ),
+      // Several independent matches, decided by majority: one match call slips
+      // now and then in either direction (measured on the dev split), and
+      // the slips rarely coincide.
+      learning
+        ? Promise.all(
+            Array.from({ length: matchVotes() }, () =>
+              callGateway(model, buildGradeMessages(req, MATCH_SYSTEM), GRADE_SCHEMA_MATCH, 1200),
+            ),
+          )
+        : Promise.resolve([]),
+    ]);
+    const parsed = parseJson(graded.content);
+    const votes = matched.map((m) => parseJson(m.content));
+    const winner = majorityVote(
+      votes.map((v) => {
+        const n = Number(v?.applied_correction);
+        return Number.isInteger(n) && n >= 1 && n <= (req.corrections?.length ?? 0) ? n : 0;
+      }),
     );
-    const parsed = parseJson(raw);
+    const match = votes.length ? (votes.find((v) => Number(v?.applied_correction) === winner) ?? votes[0]) : null;
+    const costs = [graded.costUsd, ...matched.map((m) => m.costUsd)];
+    const costUsd = costs.every((c) => c === undefined) ? undefined : costs.reduce<number>((a, c) => a + (c ?? 0), 0);
 
     const byId = new Map(req.rubric.map((c) => [c.id, c]));
     const criteria = (Array.isArray(parsed?.criteria) ? parsed.criteria : [])
@@ -440,7 +566,7 @@ export class RealGrader implements Grader {
 
     // Which correction the grader followed, as an index into req.corrections.
     // Anything out of range (or no corrections at all) means none.
-    const n = Number(parsed?.applied_correction);
+    const n = votes.length ? winner : NaN;
     const appliedCorrection =
       req.corrections?.length && Number.isInteger(n) && n >= 1 && n <= req.corrections.length ? n - 1 : undefined;
 
@@ -458,7 +584,8 @@ export class RealGrader implements Grader {
       score: finalScore,
       maxScore,
       appliedCorrection,
-      correctionCheck: req.corrections?.length && parsed?.correction_check ? String(parsed.correction_check).slice(0, 600) : undefined,
+      correctionCheck: match?.correction_check ? String(match.correction_check).slice(0, 600) : undefined,
+      answerCheck: parsed?.answer_check ? String(parsed.answer_check).slice(0, 1000) : undefined,
       summary: String(parsed?.summary ?? "").slice(0, 1000),
       transcription: parsed?.transcription ? String(parsed.transcription).slice(0, 2000) : undefined,
       criteria: finalCriteria,

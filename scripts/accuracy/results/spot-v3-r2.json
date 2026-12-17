@@ -1,0 +1,795 @@
+{
+  "summary": {
+    "label": "spot-v3-r2",
+    "model": "google/gemini-3.5-flash-lite",
+    "prompt": "v3",
+    "split": "all",
+    "repeat": 2,
+    "at": "2026-12-17T13:49:46.528Z",
+    "items": 10,
+    "grades": 20,
+    "failed": 0,
+    "stoppedForBudget": false,
+    "inRange": 0.9,
+    "mae": 0.95,
+    "meanSigned": 0.25,
+    "meanOutside": 0.1,
+    "bigMisses": 0,
+    "costUsd": 0.0318,
+    "costPerGrade": 0.001592,
+    "latencyMs": {
+      "p50": 1855,
+      "p95": 2106
+    },
+    "consistency": {
+      "items": 10,
+      "identical": 0.9,
+      "meanSpread": 0.1,
+      "maxSpread": 1
+    },
+    "byKind": {
+      "copy": {
+        "n": 8,
+        "inRange": 1,
+        "meanSigned": 0.5,
+        "meanScore": 8.5,
+        "range": [
+          7,
+          9
+        ]
+      },
+      "wrong_op": {
+        "n": 4,
+        "inRange": 0.5,
+        "meanSigned": 1.25,
+        "meanScore": 3.25,
+        "range": [
+          0,
+          4
+        ]
+      },
+      "partial": {
+        "n": 2,
+        "inRange": 1,
+        "meanSigned": 1,
+        "meanScore": 5,
+        "range": [
+          3,
+          5
+        ]
+      },
+      "wrong_bare": {
+        "n": 6,
+        "inRange": 1,
+        "meanSigned": -1,
+        "meanScore": 0,
+        "range": [
+          0,
+          2
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "p01-copy",
+      "kind": "copy",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations to solve the problem by multiplying first and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations for both steps are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working correctly found 17, but you accidentally swapped the digits when writing your final answer as 71."
+        }
+      ],
+      "summary": "You did a fantastic job setting up the math and calculating everything accurately! Just double-check your numbers when writing down your final answer so the digits stay in the right order.",
+      "transcription": "3 x 12 = 36\n36 - 19 = 17\n71 buns",
+      "answerCheck": "Working shown: yes. Calculations written: right (3 * 12 = 36 and 36 - 19 = 17). Operations: correct (multiplication then subtraction). Finished: yes, reached a final answer. Final answer: student wrote 71 buns, answer key is 17 buns. The working reached 17, so the final answer is a copying slip in the last line.",
+      "ms": 1903,
+      "costUsd": 0.00161,
+      "error": null
+    },
+    {
+      "id": "p05-partial",
+      "kind": "partial",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "Great job setting up the multiplication for the first part, but remember to include the final addition step."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation of 15 multiplied by 6 is spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not quite right because the last part of the problem was missed."
+        }
+      ],
+      "summary": "You calculated the first part of the problem correctly! Next time, make sure to read the whole question to finish all the necessary steps.",
+      "transcription": "15 x 6 = 90\n90 pages",
+      "answerCheck": "Working shown: yes. Calculations: 15 x 6 = 90 is right. Operations: multiplication used where needed, but the final addition step is missing. Finished: stops partway before adding the 12 pages. Final answer: student wrote 90 pages, answer key is 102 pages, they do not match.",
+      "ms": 1893,
+      "costUsd": 0.0015168,
+      "error": null
+    },
+    {
+      "id": "p02-wrong_op",
+      "kind": "wrong_op",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 5,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You set up a subtraction step at the end, but the first step used addition instead of multiplication."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your arithmetic is all correct for the numbers you used."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of $35 is incorrect because of the wrong operation used in the first step."
+        }
+      ],
+      "summary": "You did a great job showing your working and calculating your numbers accurately. Next time, remember to multiply the number of books by the cost of each book instead of adding them together.",
+      "transcription": "3 + 12 = 15\n50 - 15 = 35\n$35",
+      "answerCheck": "Working shown: yes. Calculations: 3 + 12 = 15 is right, 50 - 15 = 35 is right. Operations: used addition instead of multiplication for the first step, then subtraction. Finished: yes, reached a final answer. Final answer: student says $35, answer key is $14, they do not match. The working reached 35 and the final line says $35, so no copying slip.",
+      "ms": 1951,
+      "costUsd": 0.0016347,
+      "error": null
+    },
+    {
+      "id": "p04-wrong_op",
+      "kind": "wrong_op",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 1,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You subtracted 28 from 97, but you first need to find the total number of seats by multiplying 4 by 28."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction of 97 minus 28 is calculated correctly, but the overall method used the wrong operation."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 69 is incorrect because the first step of the problem should find the total seats across all 4 buses."
+        }
+      ],
+      "summary": "You performed your subtraction accurately, but remember to calculate the total number of seats on all 4 buses first before finding how many are empty. Try multiplying 4 by 28 as your first step next time!",
+      "transcription": "97 - 28 = 69\n69 seats",
+      "answerCheck": "Working shown: yes. Calculation written: 97 - 28 = 69, which is right. Operations: needed to multiply 4 by 28 first, but used subtraction instead, so the wrong operation was used. Finished: yes. Final answer: student's is 69 seats, key's is 15 seats, they do not match; the final answer matches the working reached.",
+      "ms": 2008,
+      "costUsd": 0.0016666,
+      "error": null
+    },
+    {
+      "id": "p09-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You added the three numbers correctly, but you stopped there without dividing by 3 to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since no full method or steps are shown other than the total sum, no calculation marks can be awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final number of 255 is the sum of the test scores, but you still need to divide it by 3 to find the final mean score."
+        }
+      ],
+      "summary": "You did a great job adding the three test scores together to get 255. Next time, remember to divide your total by the number of tests to find the final average.",
+      "transcription": "255",
+      "answerCheck": "Working shown: no, only a single number is written. Calculation: adding 78, 85, and 92 gives 255, which is correct, but no division is shown. Finished: no, it stops after adding. Final answer: 255, which does not match the key 85 and is not the result of a complete mean calculation.",
+      "ms": 2106,
+      "costUsd": 0.0015907,
+      "error": null
+    },
+    {
+      "id": "p03-copy",
+      "kind": "copy",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up a fantastic method by adding the length and width and doubling the result!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your working and calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You worked out the correct answer of 26, but accidentally swapped the digits when writing it on the last line."
+        }
+      ],
+      "summary": "You chose a brilliant method and calculated the correct number in your working! Just be careful to copy your numbers accurately to the final answer line.",
+      "transcription": "2 x (8 + 5) = 26\n62 m",
+      "answerCheck": "Working shown: yes. Calculation written: 8 + 5 = 13, and 2 x 13 = 26, which is an arithmetic slip since 2 x 13 is 26 in the working, but wait: 8 + 5 is 13, and 2 x 13 = 26 is actually correct! But the student wrote 26 as the result of the working, and then copied it down as 62 m on the final line. Operations: correct operations used (addition and multiplication). Finished: yes. Final answer: student's is 62 m, answer key's is 26 m; they do not match due to a copying slip in the final line.",
+      "ms": 2277,
+      "costUsd": 0.0017363,
+      "error": null
+    },
+    {
+      "id": "p13-copy",
+      "kind": "copy",
+      "problem": 13,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the formula and working correctly to find the area of the triangle."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation in the first line is completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached 30, but you missed a zero when copying it to your final answer line."
+        }
+      ],
+      "summary": "You did a fantastic job showing all your working and calculating the correct value in your first line. Next time, just double-check your numbers when you copy them down to your final answer line!",
+      "transcription": "10 x 6 / 2 = 30\nA = 3 cm^2",
+      "answerCheck": "Working shown: yes. Calculations: 10 times 6 equals 60, divided by 2 equals 30, which is right. Operations: correct operations used for the area of a triangle. Finished: yes. Final answer: student wrote 3 cm squared, answer key is 30 cm squared; the working reached 30, so the final answer is a copying slip.",
+      "ms": 1759,
+      "costUsd": 0.0015782,
+      "error": null
+    },
+    {
+      "id": "p17-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 17,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please show your working out next time so I can see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 12 is incorrect, as there are 18 girls in total."
+        }
+      ],
+      "summary": "You wrote down a lone number without any working steps. Next time, make sure to show your working out clearly!",
+      "transcription": "12",
+      "answerCheck": "Working shown: no. Each calculation written: none. Operations: none. Finished: reaches an answer with no steps. Final answer: student wrote 12, answer key is 18, they do not match.",
+      "ms": 1726,
+      "costUsd": 0.0013937,
+      "error": null
+    },
+    {
+      "id": "p20-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 20,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please show your working by multiplying length, width, and height together."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown for how you reached your answer."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer should be 60 cm cubed."
+        }
+      ],
+      "summary": "You found the area of the base by multiplying 4 by 3, but remember to multiply by the height as well to find the volume. Next time, try writing out all your steps to show your complete working.",
+      "transcription": "12",
+      "answerCheck": "Working shown: no. Calculations written: none. Operations: none. Finished: yes, with a single final answer. Final answer: 12, answer key is 60 cm cubed, they do not match. The working reached 12 and the final line says 12.",
+      "ms": 1681,
+      "costUsd": 0.0014573,
+      "error": null
+    },
+    {
+      "id": "p01-copy",
+      "kind": "copy",
+      "problem": 1,
+      "rep": 1,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem by multiplying first and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working correctly reached 17, but it looks like you accidentally swapped the digits when writing your final answer."
+        }
+      ],
+      "summary": "You set up the problem and did all your calculations perfectly. Just take an extra moment to check your final answer digits against your working!",
+      "transcription": "3 x 12 = 36\n36 - 19 = 17\n71 buns",
+      "answerCheck": "Working shown: yes. Each calculation written: right (3 x 12 = 36, 36 - 19 = 17). Operations: multiply then subtract, both correct. Finished: yes. Final answer: student wrote 71 buns, answer key is 17 buns, they do not match; however, the working reached 17, so this is a copying slip on the final line.",
+      "ms": 1703,
+      "costUsd": 0.0015825,
+      "error": null
+    },
+    {
+      "id": "p12-copy",
+      "kind": "copy",
+      "problem": 12,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic job breaking down the journey time into hours and minutes to add them on!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your working out and additions are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working correctly found 12:20, but it looks like the digits got swapped around when writing your final answer."
+        }
+      ],
+      "summary": "You used a brilliant method and worked out all the math correctly to reach 12:20! Just take extra care when copying your final answer so the numbers stay in the right order.",
+      "transcription": "9:45 + 2h = 11:45\n11:45 + 35min = 12:20\n12:02",
+      "answerCheck": "Working is shown: yes. Calculations written: 9:45 + 2h = 11:45 is right, 11:45 + 35 min = 12:20 is right. Operations needed: addition of time, operations used: addition. Finished: reaches working result 12:20, but final answer line says 12:02. Final answer: student wrote 12:02, answer key is 12:20. The working reached the right value of 12:20, but it was copied down wrongly as 12:02 on the final line, which is a copying slip.",
+      "ms": 1979,
+      "costUsd": 0.0018034,
+      "error": null
+    },
+    {
+      "id": "p02-wrong_op",
+      "kind": "wrong_op",
+      "problem": 2,
+      "rep": 1,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 5,
+      "inRange": false,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You subtracted the total from 50 correctly, but remember to multiply the number of books by the cost instead of adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations for the steps you wrote are all accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct because of the first operation used."
+        }
+      ],
+      "summary": "You set up part of the problem nicely and did your arithmetic correctly. Next time, try multiplying the number of books by their cost instead of adding them.",
+      "transcription": "3 + 12 = 15\n50 - 15 = 35\n$35",
+      "answerCheck": "Working shown: yes. Calculations: 3 + 12 = 15 is right, 50 - 15 = 35 is right. Operations: used addition instead of multiplication for the first step, then correct subtraction. Finished: yes. Final answer: student wrote $35, answer key is $14, they do not match; the final answer matches the working.",
+      "ms": 1662,
+      "costUsd": 0.0015747,
+      "error": null
+    },
+    {
+      "id": "p09-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 9,
+      "rep": 1,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You found the correct sum of the three scores, but you did not show the division step to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No full working of the method is shown since only the addition was completed without the division."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not 85 because the division step was missed."
+        }
+      ],
+      "summary": "You added the three test scores together correctly to get 255. Next time, remember to divide that total by the number of tests to find the mean!",
+      "transcription": "255",
+      "answerCheck": "Working shown: no. Each calculation written: right, as 78 + 85 + 92 = 255. Operations: addition shown, but no division by 3. Finished: stops partway after adding. Final answer: student wrote 255, key is 85, they do not match, and 255 is the sum rather than the final mean.",
+      "ms": 1628,
+      "costUsd": 0.0015432,
+      "error": null
+    },
+    {
+      "id": "p05-partial",
+      "kind": "partial",
+      "problem": 5,
+      "rep": 1,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied 15 by 6, but missed the final addition step to include the extra 12 pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication calculation of 15 x 6 = 90 is spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is 90 pages, but you still need to add the 12 extra pages to find the total."
+        }
+      ],
+      "summary": "You did a great job multiplying the first part of the problem correctly. Next time, remember to check if there is an extra step to finish the whole story.",
+      "transcription": "15 x 6 = 90\n90 pages",
+      "answerCheck": "Working shown: yes. Calculation written: 15 x 6 = 90, which is right. Operations: multiplication used where needed, but the second step of adding 12 is missing. Finished: stops partway after the first step. Final answer: student wrote 90 pages, answer key is 102 pages, they do not match.",
+      "ms": 1855,
+      "costUsd": 0.0015843,
+      "error": null
+    },
+    {
+      "id": "p12-copy",
+      "kind": "copy",
+      "problem": 12,
+      "rep": 1,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic work splitting the journey time into hours and minutes and adding them step by step!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations in the working lines are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working found the correct time of 12:20, but it was accidentally swapped around when copying to the final answer line."
+        }
+      ],
+      "summary": "You used a wonderful method and worked out all the steps correctly to find the right arrival time. Just double-check your numbers when copying your final answer!",
+      "transcription": "9:45 + 2 h = 11:45\n11:45 + 35 min = 12:20\n12:02",
+      "answerCheck": "Working shown: yes. Calculations written: 9:45 + 2 h = 11:45 is right, 11:45 + 35 min = 12:20 is right. Operations needed: addition, operations used: addition. Finished: reaches a final answer. Final answer: student wrote 12:02, answer key is 12:20. They do not match. However, the working correctly reached 12:20, but the final answer line was copied down wrongly as 12:02.",
+      "ms": 1738,
+      "costUsd": 0.0017384,
+      "error": null
+    },
+    {
+      "id": "p03-copy",
+      "kind": "copy",
+      "problem": 3,
+      "rep": 1,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up the perimeter formula correctly!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your working and calculations inside the equation are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You got the right answer in your working, but it looks like the digits were swapped when you wrote down 62 m at the end."
+        }
+      ],
+      "summary": "You used a fantastic method and worked out the perimeter correctly as 26, but just be careful when copying your final answer down so the digits stay in the right order.",
+      "transcription": "2 x (8 + 5) = 26\n62 m",
+      "answerCheck": "Working shown: yes. Calculations: 8 + 5 = 13, and 2 x 13 = 26 is written, but the equation equals 26 while 2 x 13 is actually 26, wait, 8+5 is 13 and 2 x 13 is 26 so the calculation in the working is right. Operations: addition and multiplication used correctly. Finished: yes. Final answer: student wrote 62 m, key is 26 m, they do not match. Since the working reached 26 and the final line says 62, this is a copying slip in the last line.",
+      "ms": 2013,
+      "costUsd": 0.0017138,
+      "error": null
+    },
+    {
+      "id": "p04-wrong_op",
+      "kind": "wrong_op",
+      "problem": 4,
+      "rep": 1,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 2,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You set up a subtraction, but remember you need to find the total number of seats across all 4 buses first before subtracting the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction of 97 minus 28 is calculated correctly, but because the wrong operation was used for the problem, only partial points can be awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of 69 is incorrect because the total number of seats on all four buses was not calculated first."
+        }
+      ],
+      "summary": "You did a nice job subtracting accurately, but you forgot to find the total number of seats on all 4 buses before taking away the students. Try working out the total seats on the buses first next time!",
+      "transcription": "97 - 28 = 69\n69 seats",
+      "answerCheck": "Working shown: yes. Each calculation written: 97 - 28 = 69 is right. Operations: subtracted one bus of seats instead of finding the total seats for 4 buses first, using the wrong operation and missing a step. Finished: yes. Final answer: student's is 69 seats, key's is 15 seats, they do not match. The final answer matches the working shown.",
+      "ms": 2082,
+      "costUsd": 0.0016791,
+      "error": null
+    },
+    {
+      "id": "p13-copy",
+      "kind": "copy",
+      "problem": 13,
+      "rep": 1,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations and set up the triangle area formula properly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations are all correct and lead to the right intermediate value."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You reached the correct answer in your working, but wrote 3 instead of 30 on your final answer line."
+        }
+      ],
+      "summary": "You did a fantastic job setting up the correct calculation and working it out accurately to 30! Just take extra care when copying your final number down so it matches your working.",
+      "transcription": "10 x 6 \u0000 2 = 30\nA = 3 cm\u0000",
+      "answerCheck": "Working shown is yes. Calculations written: 10 x 6 = 60 then divided by 2 is 30, which is correct. Operations: correct operations used. Finished: yes. Final answer: student wrote 3 cm squared, answer key is 30 cm squared. The working reached 30, but the final answer line has a copying slip or mismatch where 30 was written as 3.",
+      "ms": 1908,
+      "costUsd": 0.0016207,
+      "error": null
+    },
+    {
+      "id": "p17-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 17,
+      "rep": 1,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please show your working so I can see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct for this question."
+        }
+      ],
+      "summary": "You wrote down a lone number without showing any of your steps. Next time, try writing out your working clearly so you can earn points for your method.",
+      "transcription": "12",
+      "answerCheck": "Working shown: no. Each calculation written: none. Operations: none. Finished: reaches an answer with no working. Final answer: student wrote 12, answer key is 18, they do not match.",
+      "ms": 1377,
+      "costUsd": 0.0013787,
+      "error": null
+    },
+    {
+      "id": "p20-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 20,
+      "rep": 1,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working for how you found your answer."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 12 is not correct for the volume."
+        }
+      ],
+      "summary": "You multiplied 4 and 3 to get 12, which is part of the way there! Next time, remember to multiply by the height as well to find the full volume.",
+      "transcription": "12",
+      "answerCheck": "Working shown: no. Calculations written: none, just a lone number 12. Operations: none shown. Finished: stopped after multiplying length and width. Final answer: student wrote 12, answer key is 60 cm cubed, they do not match.",
+      "ms": 1839,
+      "costUsd": 0.0014273,
+      "error": null
+    }
+  ]
+}

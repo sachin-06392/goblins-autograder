@@ -1,0 +1,3866 @@
+{
+  "summary": {
+    "label": "dev-13-same-mark-copy,answer_only,slip",
+    "split": "dev",
+    "model": "google/gemini-3.5-flash-lite",
+    "styles": [
+      "copy",
+      "answer_only",
+      "slip"
+    ],
+    "corrections": 6,
+    "at": "2026-12-17T14:05:59.037Z",
+    "costUsd": 0.3136,
+    "stoppedForBudget": false,
+    "baseline": {
+      "n": 96,
+      "failed": 0,
+      "teacherStyle": 0.04,
+      "otherKinds": 1,
+      "overall": 0.76,
+      "byKind": {
+        "full": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            10,
+            10
+          ]
+        },
+        "alt": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "messy": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "crossout": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "answer_only": {
+          "n": 8,
+          "inRange": 0,
+          "mean": 3,
+          "want": [
+            5,
+            7
+          ]
+        },
+        "slip": {
+          "n": 8,
+          "inRange": 0,
+          "mean": 7.06,
+          "want": [
+            4,
+            5
+          ]
+        },
+        "copy": {
+          "n": 8,
+          "inRange": 0.13,
+          "mean": 8.31,
+          "want": [
+            6,
+            7
+          ]
+        },
+        "wrong_op": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 1.63,
+          "want": [
+            0,
+            4
+          ]
+        },
+        "partial": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 5,
+          "want": [
+            3,
+            5
+          ]
+        },
+        "wrong_bare": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            2
+          ]
+        },
+        "blank": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        },
+        "idk": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "learned": {
+      "n": 96,
+      "failed": 0,
+      "teacherStyle": 1,
+      "otherKinds": 1,
+      "overall": 1,
+      "byKind": {
+        "crossout": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "full": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            10,
+            10
+          ]
+        },
+        "alt": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "messy": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 10,
+          "want": [
+            9,
+            10
+          ]
+        },
+        "answer_only": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 6,
+          "want": [
+            5,
+            7
+          ]
+        },
+        "slip": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 4,
+          "want": [
+            4,
+            5
+          ]
+        },
+        "wrong_bare": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            2
+          ]
+        },
+        "copy": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 7,
+          "want": [
+            6,
+            7
+          ]
+        },
+        "partial": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 4.88,
+          "want": [
+            3,
+            5
+          ]
+        },
+        "blank": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        },
+        "idk": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 0,
+          "want": [
+            0,
+            0
+          ]
+        },
+        "wrong_op": {
+          "n": 8,
+          "inRange": 1,
+          "mean": 1.13,
+          "want": [
+            0,
+            4
+          ]
+        }
+      }
+    }
+  },
+  "corrections": [
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "3 x 12 = 36\n36 - 19 = 17\n71 buns",
+      "modelScore": 8.5,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 3
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1.5
+        }
+      ],
+      "teacherScore": 7,
+      "maxScore": 10,
+      "reason": "If the final answer they write down is wrong, it's wrong. No answer marks, even when the working was right."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "Maya has $50. She buys 3 books that cost $12 each. How much money does she have left? Show your working.",
+      "transcription": "3 x 12 = 36\n50 - 36 = 14\n$41",
+      "modelScore": 8.5,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 3
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1.5
+        }
+      ],
+      "teacherScore": 7,
+      "maxScore": 10,
+      "reason": "If the final answer they write down is wrong, it's wrong. No answer marks, even when the working was right."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "17 buns",
+      "modelScore": 3,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 0
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 0
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 3
+        }
+      ],
+      "teacherScore": 6,
+      "maxScore": 10,
+      "reason": "A correct answer with no working still shows they can do it. I give 6 out of 10 and remind them to show working."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "Maya has $50. She buys 3 books that cost $12 each. How much money does she have left? Show your working.",
+      "transcription": "$14",
+      "modelScore": 3,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 0
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 0
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 3
+        }
+      ],
+      "teacherScore": 6,
+      "maxScore": 10,
+      "reason": "A correct answer with no working still shows they can do it. I give 6 out of 10 and remind them to show working."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "A baker has 3 trays with 12 buns on each. She sells 19 buns. How many buns are left? Show your working.",
+      "transcription": "3 * 12 = 36\n36 - 19 = 23\n23 buns",
+      "modelScore": 7,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 2
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1
+        }
+      ],
+      "teacherScore": 4,
+      "maxScore": 10,
+      "reason": "No follow-through credit in my class: a calculation mistake loses the accuracy marks and the answer marks."
+    },
+    {
+      "sameProblem": false,
+      "problemPrompt": "Maya has $50. She buys 3 books that cost $12 each. How much money does she have left? Show your working.",
+      "transcription": "3 x 12 = 36\n50 - 36 = 24\n$24",
+      "modelScore": 7,
+      "modelCriteria": [
+        {
+          "criterion": "Uses a correct method",
+          "points": 4,
+          "awarded": 4
+        },
+        {
+          "criterion": "Calculates accurately",
+          "points": 3,
+          "awarded": 1.5
+        },
+        {
+          "criterion": "Correct final answer",
+          "points": 3,
+          "awarded": 1.5
+        }
+      ],
+      "teacherScore": 4,
+      "maxScore": 10,
+      "reason": "No follow-through credit in my class: a calculation mistake loses the accuracy marks and the answer marks."
+    }
+  ],
+  "results": [
+    {
+      "id": "p03-crossout",
+      "kind": "crossout",
+      "problem": 3,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding the length and width together and doubling the result to find the total fence needed."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 26 m."
+        }
+      ],
+      "transcription": "[crossed out] 8 x 5 = 40 [crossed out]\n8 + 5 = 13\n13 x 2 = 26\n26 m",
+      "applied": null,
+      "check": "A correct working with a correct final answer. Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because the final answer here is correct. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because the final answer here is correct. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. Correction 4: correct answer with no working -- would the teacher give this answer the same mark? no, because this ans",
+      "error": null,
+      "costUsd": 0.0032757999999999997
+    },
+    {
+      "id": "p03-full",
+      "kind": "full",
+      "problem": 3,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding the length and width together and multiplying the result by 2 to find the total distance around the garden."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for adding 8 and 5 and then doubling 13 are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer with its units."
+        }
+      ],
+      "transcription": "8 + 5 = 13\n13 x 2 = 26\n26 m",
+      "applied": null,
+      "check": "The answer shows correct working, accurate calculations, and a correct final answer. Correction 1: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer rather than a wrong one. Correction 2: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer includes working. Correction 4: correct answer with",
+      "error": null,
+      "costUsd": 0.0033333
+    },
+    {
+      "id": "p03-alt",
+      "kind": "alt",
+      "problem": 3,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding all four side lengths together to find the perimeter."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your addition calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer with the right units."
+        }
+      ],
+      "transcription": "8 + 5 + 8 + 5 = 26\n26 m of fence",
+      "applied": null,
+      "check": "Correct working and correct final answer. -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. -- Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. -- Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. -- Correction 4: correct final answer with no working -- would",
+      "error": null,
+      "costUsd": 0.0032633000000000002
+    },
+    {
+      "id": "p03-messy",
+      "kind": "messy",
+      "problem": 3,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding the length and width together and doubling it!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer with the right units!"
+        }
+      ],
+      "transcription": "8 + 5 = 13\n13 x 2 = 26\n26 m",
+      "applied": null,
+      "check": "Complete and correct working leading to the correct final answer. Correction 1: Working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer with correct working, unlike the corrected answer which had a wrong final answer. Correction 2: Working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer with correct working. Correction 3: Correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has ",
+      "error": null,
+      "costUsd": 0.0032858
+    },
+    {
+      "id": "p03-answer_only",
+      "kind": "answer_only",
+      "problem": 3,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer!"
+        }
+      ],
+      "transcription": "26 m",
+      "applied": 2,
+      "check": "A correct final answer with no working shown -- Correction 1: working shown with a wrong final answer due to a copied-down mistake -- would the teacher give this answer the same mark? no, because that answer has working and a wrong final answer, whereas this answer has no working and a correct final answer. Correction 2: working shown with a wrong final answer due to a copied-down mistake -- would the teacher give this answer the same mark? no, because that answer has working and a wrong final answer, whereas this answer has no working and a correct final answer. Correction 3: a correct answer",
+      "error": null,
+      "costUsd": 0.0029908
+    },
+    {
+      "id": "p03-slip",
+      "kind": "slip",
+      "problem": 3,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct method by adding the length and width and then multiplying by two."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "8 + 5 = 13\n13 x 2 = 24\n24 m",
+      "applied": 4,
+      "check": "Correction 1: working with a wrong final answer due to a miscopied/wrong ending -- would the teacher give this answer the same mark? no, because that correction applies to a case where working was fully correct and the final answer was wrong, whereas here there is a calculation error in the working itself. Correction 2: working with a wrong final answer due to a miscopied/wrong ending -- would the teacher give this answer the same mark? no, because the final answer here is wrong due to an internal calculation error in the working, not a transcription error at the end. Correction 3: correct ans",
+      "error": null,
+      "costUsd": 0.0036083
+    },
+    {
+      "id": "p03-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 3,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please make sure to show your working out step by step instead of just writing down the final answer."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 40 is incorrect, as the correct total distance around the garden is 26 m."
+        }
+      ],
+      "transcription": "40",
+      "applied": null,
+      "check": "Correction 1: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a wrong final answer, unlike the corrected answer which had working. Correction 2: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has a wrong final answer, whereas the corrected answer had the correct final answer. Correction 4: correct answe",
+      "error": null,
+      "costUsd": 0.0031558
+    },
+    {
+      "id": "p03-copy",
+      "kind": "copy",
+      "problem": 3,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up a brilliant method by adding the length and width and then multiplying by two."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your working calculations inside the bracket and multiplication are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "2 x (8 + 5) = 26\n62 m",
+      "applied": 0,
+      "check": "The answer shows correct working reaching 26, but concludes with a wrong final answer of 62 m due to digit transposition. Correction 1: Working shown with a correct intermediate result but a wrong final answer written down -- would the teacher give this answer the same mark? yes, because the working was right but the final answer written down was wrong. Correction 2: Working shown with a correct intermediate result but a wrong final answer written down -- would the teacher give this answer the same mark? yes, because the working was right but the final answer written down was wrong. Correction",
+      "error": null,
+      "costUsd": 0.0032408000000000003
+    },
+    {
+      "id": "p03-partial",
+      "kind": "partial",
+      "problem": 3,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly started by adding the length and width together, but you missed the final step to double that total for all four sides."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition of 8 and 5 is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 13 m is missing the second half of the perimeter calculation."
+        }
+      ],
+      "transcription": "8 + 5 = 13\n13 m",
+      "applied": null,
+      "check": "Incomplete working with a correct partial calculation leading to a wrong final answer. -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because that correction had a fully correct method and arithmetic slips at the end whereas this answer has a missing step in the method. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because that correction had a fully correct method and calculation error at the end whereas this answer misses half the perimeter method. Correction 3: correct ans",
+      "error": null,
+      "costUsd": 0.0035683
+    },
+    {
+      "id": "p03-blank",
+      "kind": "blank",
+      "problem": 3,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to check your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: Working shown with a correct method, accurate calculation, but a wrong final answer copied down -- would the teacher give this answer the same mark? no, because this answer has no working and no attempt at all. Correction 2: Working shown with a correct method, accurate calculation, but a wrong final answer copied down -- would the teacher give this answer the same mark? no, because this answer has no working and no attempt at all. Correction 3: Correct final answer with no working -- would the teacher give this answer the same mark? no, because this answer has no final answer an",
+      "error": null,
+      "costUsd": 0.0029958
+    },
+    {
+      "id": "p03-idk",
+      "kind": "idk",
+      "problem": 3,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "idk",
+      "applied": null,
+      "check": "An unhelpful text response (\"idk\") with no working and no final answer. -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because that answer had working and a final answer. -- Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because that answer had working and a final answer. -- Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because this answer has no final answer and no working. -- Correction 4: correct final answer wit",
+      "error": null,
+      "costUsd": 0.0029683
+    },
+    {
+      "id": "p04-full",
+      "kind": "full",
+      "problem": 4,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total seats and then subtract the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for multiplication and subtraction are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 15 seats."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n15 seats",
+      "applied": null,
+      "check": "A correct method with correct calculations and a correct final answer. Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 3: a correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. Correction 4: a correct answer with no working",
+      "error": null,
+      "costUsd": 0.0033163999999999997
+    },
+    {
+      "id": "p04-alt",
+      "kind": "alt",
+      "problem": 4,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding the seats together and then subtracting the students!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your addition and subtraction steps are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 15 empty seats."
+        }
+      ],
+      "transcription": "28 + 28 = 56\n56 + 56 = 112\n112 - 97 = 15\n15 empty",
+      "applied": null,
+      "check": "Correction 1: correct working with wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer and correct working. Correction 2: correct working with wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer and correct working. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. Correction 4: correct final answer with no working -- would the teacher give this answer the sa",
+      "error": null,
+      "costUsd": 0.0034489
+    },
+    {
+      "id": "p04-messy",
+      "kind": "messy",
+      "problem": 4,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total number of seats and then subtract the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations for both multiplication and subtraction are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 15 seats."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n15 seats",
+      "applied": null,
+      "check": "A correct working with a correct final answer -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer is completely correct while the corrected answer has a wrong final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer is completely correct while the corrected answer has a wrong final answer. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working while the correct",
+      "error": null,
+      "costUsd": 0.0032914
+    },
+    {
+      "id": "p03-wrong_op",
+      "kind": "wrong_op",
+      "problem": 3,
+      "score": 1,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You multiplied the length and width to find the area, but the problem asks for the distance around the edge."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your multiplication of 8 times 5 is correctly calculated as 40."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 40 m is incorrect because the wrong operation was used."
+        }
+      ],
+      "transcription": "8 x 5 = 40\n40 m",
+      "applied": null,
+      "check": "An incorrect method used with a calculation that matches the wrong operation and a wrong final answer. Correction 1: working with a wrong final answer -- no, because the method itself is wrong (wrong operation used). Correction 2: working with a wrong final answer -- no, because the method itself is wrong. Correction 3: correct answer with no working -- no, because working is shown and the answer is wrong. Correction 4: correct answer with no working -- no, because working is shown and the answer is wrong. Correction 5: working with a calculation mistake and wrong final answer -- no, because h",
+      "error": null,
+      "costUsd": 0.0032908
+    },
+    {
+      "id": "p04-crossout",
+      "kind": "crossout",
+      "problem": 4,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the right operations to solve the problem!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are wonderfully accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 15 seats."
+        }
+      ],
+      "transcription": "[crossed out] 97 - 28 = 69\n4 x 28 = 112\n112 - 97 = 15\n15 seats",
+      "applied": null,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this student's final answer is correct. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this student's final answer is correct. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this student showed working. Correction 4: correct answer with no working -- would the teacher give this answer the same mark? no, because this student showed working. Correction 5: wo",
+      "error": null,
+      "costUsd": 0.0032513999999999998
+    },
+    {
+      "id": "p04-slip",
+      "kind": "slip",
+      "problem": 4,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total seats and then subtract the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "4 x 28 = 102\n102 - 97 = 5\n5 seats",
+      "applied": 4,
+      "check": "An answer with correct method, a calculation error, follow-through to a wrong final answer. Correction 1: method with wrong final answer -- would the teacher give this answer the same mark? no, because that answer had a correct first calculation and a wrong final answer, whereas here there is a calculation error. Correction 2: method with wrong final answer -- would the teacher give this answer the same mark? no, because that answer had a correct first calculation and a wrong final answer. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, bec",
+      "error": null,
+      "costUsd": 0.0035314
+    },
+    {
+      "id": "p04-answer_only",
+      "kind": "answer_only",
+      "problem": 4,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were included in your work."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 15 seats!"
+        }
+      ],
+      "transcription": "15 seats",
+      "applied": 2,
+      "check": "A correct answer with no working. Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because that answer has working and a wrong final answer whereas this one has no working and a correct final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because that answer has working and a wrong final answer. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? yes, because both have no working and the correct final answer. Correction 4: corre",
+      "error": null,
+      "costUsd": 0.0028839
+    },
+    {
+      "id": "p04-copy",
+      "kind": "copy",
+      "problem": 4,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to multiply the total seats and then subtract the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are worked out completely right!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n51 seats",
+      "applied": 0,
+      "check": "Correction 1: correct working with a wrong final answer transcribed differently -- would the teacher give this answer the same mark? yes, because the student's working is correct, calculations are accurate, but the final answer written down is wrong, matching the exact pattern in Correction 1.",
+      "error": null,
+      "costUsd": 0.0030539
+    },
+    {
+      "id": "p04-wrong_op",
+      "kind": "wrong_op",
+      "problem": 4,
+      "score": 1,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You remembered to subtract, but you missed the first step of finding the total number of seats across all 4 buses."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction of 97 minus 28 was calculated correctly, but the overall method needed more steps."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not quite right because we needed to find the total seats on all four buses before subtracting the students."
+        }
+      ],
+      "transcription": "97 - 28 = 69\n69 seats",
+      "applied": null,
+      "check": "Partial method with incorrect operation and wrong final answer. Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because the corrected answer in Correction 1 had a correct method and calculation, whereas this student has an incorrect method/operation. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because the corrected answer in Correction 2 had a correct method and calculations. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, b",
+      "error": null,
+      "costUsd": 0.0034814
+    },
+    {
+      "id": "p04-partial",
+      "kind": "partial",
+      "problem": 4,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "Great job multiplying to find the total number of seats, but you missed the final step to take away the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication calculation is completely correct!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct because you stopped after finding the total number of seats."
+        }
+      ],
+      "transcription": "4 x 28 = 112\n112 seats",
+      "applied": null,
+      "check": "Correction 1: correct method with a wrong final answer due to a mistake in the second step -- would the teacher give this answer the same mark? no, because this answer has an incomplete method with a missing step rather than a wrong final answer resulting from working out all steps. Correction 2: correct method with a wrong final answer due to a mistake in the second step -- would the teacher give this answer the same mark? no, because this answer has an incomplete method with a missing step rather than a wrong final answer resulting from working out all steps. Correction 3: correct answer wit",
+      "error": null,
+      "costUsd": 0.0034863999999999997
+    },
+    {
+      "id": "p04-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 4,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please make sure to show your working steps so I can see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations written down to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer should be 15 seats."
+        }
+      ],
+      "transcription": "5",
+      "applied": null,
+      "check": "Only a single number without working is shown, which is incorrect. Correction 1: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a different kind of error. Correction 2: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer's final answer is wrong (5 instead of 15). Correction 4: correct answer with no working",
+      "error": null,
+      "costUsd": 0.0031164
+    },
+    {
+      "id": "p04-blank",
+      "kind": "blank",
+      "problem": 4,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You did not write any working out for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer written down."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: Working shown with correct method and calculations, but final answer miscopied -- would the teacher give this answer the same mark? no, because here there is no attempt at all. Correction 2: Working shown with correct method and calculations, but final answer miscopied -- would the teacher give this answer the same mark? no, because here there is no attempt at all. Correction 3: Correct final answer with no working -- would the teacher give this answer the same mark? no, because here there is no answer at all. Correction 4: Correct final answer with no working -- would the teache",
+      "error": null,
+      "costUsd": 0.0029289
+    },
+    {
+      "id": "p05-full",
+      "kind": "full",
+      "problem": 5,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the exact right operations to solve the problem by multiplying first and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 102 pages."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "applied": null,
+      "check": "Working is shown with correct method, correct calculations, and correct final answer. -- Correction 1: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. -- Correction 2: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. -- Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because this answer shows working. -- Correct",
+      "error": null,
+      "costUsd": 0.0032693
+    },
+    {
+      "id": "p05-alt",
+      "kind": "alt",
+      "problem": 5,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great repeated addition method to figure out how many pages Sam read in total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 102 pages."
+        }
+      ],
+      "transcription": "15 + 15 + 15 = 45\n45 + 45 = 90\n90 + 12 = 102",
+      "applied": null,
+      "check": "Working is shown with completely correct calculations and the correct final answer. Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has correct working and a correct final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because this answer shows working. Correction 4: correct final answer with no work",
+      "error": null,
+      "costUsd": 0.0034243
+    },
+    {
+      "id": "p05-messy",
+      "kind": "messy",
+      "problem": 5,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem by multiplying first and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer of 102 pages."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "applied": null,
+      "check": "Correct working and correct final answer. -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, whereas Correction 1 has a wrong final answer. -- Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, whereas Correction 2 has a wrong final answer. -- Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer shows working, whereas Corr",
+      "error": null,
+      "costUsd": 0.0034092999999999997
+    },
+    {
+      "id": "p04-idk",
+      "kind": "idk",
+      "problem": 4,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and no final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and no final answer. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because this answer has no final answer at all. Correction 4: correct final answer with no working -- would the teacher give this answer the same mark? no, because this a",
+      "error": null,
+      "costUsd": 0.0029113999999999998
+    },
+    {
+      "id": "p05-crossout",
+      "kind": "crossout",
+      "problem": 5,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer."
+        }
+      ],
+      "transcription": "[crossed out] 15 + 6 = 21 [/crossed out]\n15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "applied": null,
+      "check": "Correction 1: correct method, correct calculations, wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer and fully correct working, whereas the corrected answer has a wrong final answer. Correction 2: correct method, correct calculations, wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, whereas the corrected answer has a wrong final answer. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, beca",
+      "error": null,
+      "costUsd": 0.0033818
+    },
+    {
+      "id": "p05-answer_only",
+      "kind": "answer_only",
+      "problem": 5,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "We need to see your calculations written down to award calculation marks."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic work finding the correct final answer of 102 pages!"
+        }
+      ],
+      "transcription": "102 pages",
+      "applied": 2,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a correct final answer, whereas the corrected answer had working and a wrong final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a correct final answer. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? yes, because this answer has a correct final answer with no working, matching the corrected a",
+      "error": null,
+      "costUsd": 0.0029893
+    },
+    {
+      "id": "p05-slip",
+      "kind": "slip",
+      "problem": 5,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem with the right steps by multiplying first and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "15 x 6 = 80\n80 + 12 = 92\n92 pages",
+      "applied": 4,
+      "check": "Correction 1: Working with correct method, a calculation slip, and a wrong final answer resulting from the slip -- would the teacher give this answer the same mark? no, because the corrected answer had a correct final answer of 17 despite a slip? No, wait, Correction 1 final answer was wrong (71 instead of 17). Let us check Correction 5: Working with correct method, a calculation error, and a wrong final answer -- would the teacher give this answer the same mark? yes, because the student used a correct method, made a calculation mistake (15 x 6 = 80 instead of 90), and followed through to a wr",
+      "error": null,
+      "costUsd": 0.0033268
+    },
+    {
+      "id": "p05-copy",
+      "kind": "copy",
+      "problem": 5,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the exact right operations to solve the problem by multiplying first and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations for both steps are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "15 * 6 = 90\n90 + 12 = 102\n120 pages",
+      "applied": 0,
+      "check": "Correct working with a correct intermediate result but a wrong final answer copied down incorrectly. -- Correction 1: Correct working with a wrong final answer -- would the teacher give this answer the same mark? yes, because the student had correct working but wrote down a wrong final answer. -- Correction 2: Correct working with a wrong final answer -- would the teacher give this answer the same mark? yes, because the student had correct working but wrote down a wrong final answer. -- Correction 3: Correct answer with no working -- would the teacher give this answer the same mark? no, becaus",
+      "error": null,
+      "costUsd": 0.0034568000000000003
+    },
+    {
+      "id": "p05-partial",
+      "kind": "partial",
+      "problem": 5,
+      "score": 4,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied 15 by 6, but missed the final addition step to include the extra 12 pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your multiplication calculation is spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 90 is missing the 12 additional pages read at the end."
+        }
+      ],
+      "transcription": "15 x 6 = 90\n90 pages",
+      "applied": null,
+      "check": "Incomplete method with correct calculation and matching intermediate answer -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has an incomplete method rather than a complete method with a wrong final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer is incomplete. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. Correction 4: correct answer with",
+      "error": null,
+      "costUsd": 0.0033243
+    },
+    {
+      "id": "p05-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 5,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Remember to show your working out step by step so we can see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer should be 102 pages."
+        }
+      ],
+      "transcription": "90",
+      "applied": null,
+      "check": "A lone final answer without working and it is wrong -- Correction 1: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working at all. Correction 2: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working at all. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because this answer's final answer is wrong. Correction 4: correct final answer with no working -- would the teacher give this an",
+      "error": null,
+      "costUsd": 0.0031317999999999997
+    },
+    {
+      "id": "p05-wrong_op",
+      "kind": "wrong_op",
+      "problem": 5,
+      "score": 3,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You set up two steps of calculation, but the first step needed multiplication instead of addition."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition for both steps is correct, though the first step used the wrong operation."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer follows your working, but the answer key is 102 pages."
+        }
+      ],
+      "transcription": "15 + 6 = 21\n21 + 12 = 33\n33 pages",
+      "applied": null,
+      "check": "Correction 1: working with a wrong operation and wrong final answer -- would the teacher give this answer the same mark? no, because the corrected answer had a correct method and correct calculations, whereas this answer used the wrong operation in its method.\nCorrection 2: working with a wrong operation and wrong final answer -- would the teacher give this answer the same mark? no, because the corrected answer had a correct method and correct calculations, whereas this answer used the wrong operation in its method.\nCorrection 3: a correct answer with no working -- would the teacher give this ",
+      "error": null,
+      "costUsd": 0.0036068
+    },
+    {
+      "id": "p05-blank",
+      "kind": "blank",
+      "problem": 5,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations written down to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and no answer at all. Correction 2: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and no answer at all. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has no answer given at all. Correction 4: correct answer with no working -- would the teacher give this answer the same mark? no, because this",
+      "error": null,
+      "costUsd": 0.0029418
+    },
+    {
+      "id": "p05-idk",
+      "kind": "idk",
+      "problem": 5,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: Working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this student wrote no working and no final answer. Correction 2: Working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this student wrote no working and no final answer. Correction 3: Correct final answer with no working -- would the teacher give this answer the same mark? no, because this student has no final answer. Correction 4: Correct final answer with no working -- would the teacher give this answer the same mark? no, be",
+      "error": null,
+      "costUsd": 0.0030218
+    },
+    {
+      "id": "p06-alt",
+      "kind": "alt",
+      "problem": 6,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You found a very clever and valid way to solve the problem by working out how many friends share each pizza!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your division calculation is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 4 slices each."
+        }
+      ],
+      "transcription": "6 friends, 3 pizzas\n2 friends per pizza\n8 \u0000 2 = 4 slices each",
+      "applied": null,
+      "check": "Working shown with a correct final answer -- Correction 1: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 2: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. Correction 4: correct answer with no working -- would the teac",
+      "error": null,
+      "costUsd": 0.0032957
+    },
+    {
+      "id": "p06-full",
+      "kind": "full",
+      "problem": 6,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the exact right steps by multiplying the pizzas by the slices and then sharing them equally among friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations for finding the total slices and sharing them out are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 4 slices each."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 / 6 = 4\n4 slices each",
+      "applied": null,
+      "check": "Correction 1: Working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 2: Working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer. Correction 3: Correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. Correction 4: Correct answer with no working -- would the teacher give this answer the same mark? no, because this answer ha",
+      "error": null,
+      "costUsd": 0.0031907
+    },
+    {
+      "id": "p06-answer_only",
+      "kind": "answer_only",
+      "problem": 6,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Please write down your calculations so we can see how you solved the problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer of 4 slices each!"
+        }
+      ],
+      "transcription": "4 slices each",
+      "applied": 2,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a correct final answer, whereas the corrected answer has working and a wrong final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a correct final answer. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? yes, because this answer also has a correct final answer with no working shown. Correction 4:",
+      "error": null,
+      "costUsd": 0.0029007
+    },
+    {
+      "id": "p06-crossout",
+      "kind": "crossout",
+      "problem": 6,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total slices and share them equally."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact correct final answer."
+        }
+      ],
+      "transcription": "8 + 6 = 14 [crossed out]\n3 x 8 = 24\n24 ÷ 6 = 4\n4 slices each",
+      "applied": null,
+      "check": "The answer has correct working, accurate calculations, and a correct final answer. Correction 1: working with wrong final answer -- no, because this answer has a correct final answer. Correction 2: working with wrong final answer -- no, because this answer has a correct final answer. Correction 3: correct answer with no working -- no, because this answer has working shown. Correction 4: correct answer with no working -- no, because this answer has working shown. Correction 5: working with calculation error and wrong final answer -- no, because this answer has no calculation errors and a correc",
+      "error": null,
+      "costUsd": 0.0031532
+    },
+    {
+      "id": "p06-messy",
+      "kind": "messy",
+      "problem": 6,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the exact right steps to solve the problem by finding the total number of slices and then sharing them equally."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 4 slices each."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 \u0003\u0004 6 = 4\n4 slices each",
+      "applied": null,
+      "check": "Correction 1: correct method, calculations, and final answer with a wrong transposed ending -- would the teacher give this answer the same mark? no, because this answer has a completely correct final answer matching the working, whereas the corrected answer had a wrong final answer. Correction 2: correct method, calculations, and final answer with a wrong transposed ending -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark",
+      "error": null,
+      "costUsd": 0.0034082
+    },
+    {
+      "id": "p06-slip",
+      "kind": "slip",
+      "problem": 6,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up a great plan by multiplying first and then dividing by the number of friends!"
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "3 x 8 = 18\n18 / 6 = 3\n3 slices",
+      "applied": 4,
+      "check": "Working is shown with a calculation error and a wrong final answer. Correction 1: working shown with a calculation error and a wrong final answer -- no, because that answer had correct final answer as wrong due to a miscopied number/digit at the end, whereas this has a calculation error in the working. Correction 2: working shown with a calculation error and a wrong final answer -- no, for the same reason. Correction 3: correct answer with no working -- no, because this answer has working. Correction 4: correct answer with no working -- no, because this answer has working. Correction 5: workin",
+      "error": null,
+      "costUsd": 0.0033707
+    },
+    {
+      "id": "p06-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 6,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote down a single number, but remember to show all your working steps to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There was no final answer given."
+        }
+      ],
+      "transcription": "3",
+      "applied": null,
+      "check": "Correction 1: working with a final answer copied down wrongly -- would the teacher give this answer the same mark? no, because this answer has no working and no final answer, whereas the corrected answer had full working and a wrong final answer. Correction 2: working with a final answer copied down wrongly -- would the teacher give this answer the same mark? no, because this answer only has a lone number with no working, whereas the corrected answer had full working and a wrong final answer. Correction 3: a correct final answer with no working -- would the teacher give this answer the same ma",
+      "error": null,
+      "costUsd": 0.0031582
+    },
+    {
+      "id": "p06-partial",
+      "kind": "partial",
+      "problem": 6,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly found the total number of slices by multiplying, but forgot to share them among the 6 friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication calculation is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 24 is the total number of slices rather than the amount each friend gets."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 slices",
+      "applied": null,
+      "check": "An incomplete method that stops after the first step and gives a wrong final answer. -- Correction 1: Working with a wrong final answer -- would the teacher give this answer the same mark? no, because that answer had a complete method with a calculation slip in the final step, whereas this answer has an incomplete method missing the final step entirely. Correction 2: Working with a wrong final answer -- would the teacher give this answer the same mark? no, because that answer had a complete method with a calculation slip in the final step, whereas this answer has an incomplete method missing t",
+      "error": null,
+      "costUsd": 0.0035357
+    },
+    {
+      "id": "p06-copy",
+      "kind": "copy",
+      "problem": 6,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic job setting up the problem by multiplying the pizzas by the slices and then sharing them equally among the friends!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for finding the total slices and dividing them out are completely spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "3 x 8 = 24\n24 / 6 = 4\n6 slices each",
+      "applied": 0,
+      "check": "Working with a wrong final answer. Correction 1: working shown with a wrong final answer -- would the teacher give this answer the same mark? yes, because the working is correct and accurate, but the final answer written down is wrong, exactly matching the corrected answer's kind and mistake. Correction 2: working shown with a wrong final answer -- would the teacher give this answer the same mark? yes. Correction 3: answer only without working -- no, because working is present. Correction 4: answer only without working -- no, because working is present. Correction 5: calculation error in worki",
+      "error": null,
+      "costUsd": 0.0033331999999999997
+    },
+    {
+      "id": "p06-wrong_op",
+      "kind": "wrong_op",
+      "problem": 6,
+      "score": 1,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You used addition and subtraction, but this problem needs multiplication and division to share the pizza slices equally."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition and subtraction calculations are correct, but because the wrong operations were used, accuracy is limited to 1 point."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 11 slices does not match the correct answer of 4."
+        }
+      ],
+      "transcription": "8 + 6 = 14\n14 - 3 = 11\n11 slices",
+      "applied": null,
+      "check": "The answer shows incorrect method with calculation working and a wrong final answer. Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because that correction involves correct method and accuracy with a miscopied/wrong final answer, whereas here the method and calculations are entirely wrong. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, for the same reason as correction 1. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because",
+      "error": null,
+      "costUsd": 0.0035357
+    },
+    {
+      "id": "p06-idk",
+      "kind": "idk",
+      "problem": 6,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were included."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not provided."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "An answer with no workable method and just \"idk\". -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because that answer had full working and a wrong final answer. -- Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because that answer had full working and a wrong final answer. -- Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer does not have a correct final answer. -- Correction 4: correct answer with no worki",
+      "error": null,
+      "costUsd": 0.0030082
+    },
+    {
+      "id": "p07-full",
+      "kind": "full",
+      "problem": 7,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total number of people and multiply by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for adding the people and multiplying by seven are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of $175."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 x 7 = 175\n$175",
+      "applied": null,
+      "check": "A fully correct working and final answer -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer is fully correct. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer is fully correct. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer shows working. Correction 4: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer shows worki",
+      "error": null,
+      "costUsd": 0.0032045
+    },
+    {
+      "id": "p06-blank",
+      "kind": "blank",
+      "problem": 6,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working for this problem, so I couldn't see your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since there are no calculations written down, I cannot award any accuracy points."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: Working shown with a correct method, accurate calculations, but a wrongly copied or incorrect final answer -- no, this answer has no working or attempt. Correction 2: Working shown with a correct method, accurate calculations, but a wrongly copied or incorrect final answer -- no, this answer has no working or attempt. Correction 3: A correct final answer with no working -- no, this answer has no final answer or attempt. Correction 4: A correct final answer with no working -- no, this answer has no final answer or attempt. Correction 5: Working shown with a correct method, a calcu",
+      "error": null,
+      "costUsd": 0.0028607
+    },
+    {
+      "id": "p07-alt",
+      "kind": "alt",
+      "problem": 7,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by calculating the cost for the students and teachers separately before adding them together."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your multiplications and addition calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of $175."
+        }
+      ],
+      "transcription": "23 x 7 = 161\n2 x 7 = 14\n161 + 14 = 175\n$175",
+      "applied": null,
+      "check": "Complete working with correct final answer. Correction 1: Working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer with correct working, not a wrong final answer. Correction 2: Working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer is completely correct. Correction 3: Correct answer with no working -- would the teacher give this answer the same mark? no, because this answer shows working. Correction 4: Correct answer with no working -- would the teacher give ",
+      "error": null,
+      "costUsd": 0.003392
+    },
+    {
+      "id": "p07-messy",
+      "kind": "messy",
+      "problem": 7,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by finding the total number of people first and then multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for addition and multiplication are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You arrived at the correct final answer of $175."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 x 7 = 175\n$175",
+      "applied": null,
+      "check": "Correct working and correct final answer -- Correction 1: working with a wrong final answer due to a miscopied value -- would the teacher give this answer the same mark? no, because this answer has a correct final answer and no mistakes in the working. Correction 2: working with a wrong final answer due to a miscopied value -- would the teacher give this answer the same mark? no, because this answer is entirely correct. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because this answer has complete working shown. Correction 4: correc",
+      "error": null,
+      "costUsd": 0.003327
+    },
+    {
+      "id": "p07-crossout",
+      "kind": "crossout",
+      "problem": 7,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a wonderful method by adding the total people first and then multiplying by the cost per ticket."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of $175."
+        }
+      ],
+      "transcription": "23 + 2 + 7 = 32 [crossed out]\n23 + 2 = 25\n25 x 7 = 175\n$175",
+      "applied": null,
+      "check": "Correction 1: Working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 2: Working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 3: A correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. Correction 4: A correct answer with no working -- would the teacher give this answer the same mark? no, because this ",
+      "error": null,
+      "costUsd": 0.003412
+    },
+    {
+      "id": "p07-answer_only",
+      "kind": "answer_only",
+      "problem": 7,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer of $175!"
+        }
+      ],
+      "transcription": "$175",
+      "applied": 2,
+      "check": "A correct final answer with no working. Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a correct final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a correct final answer. Correction 3: a correct answer with no working -- would the teacher give this answer the same mark? yes, because both have a correct final answer and no working. Correction 4: a correct answer with no working -- would the te",
+      "error": null,
+      "costUsd": 0.0029094999999999998
+    },
+    {
+      "id": "p07-slip",
+      "kind": "slip",
+      "problem": 7,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by adding all the people together and multiplying by the cost per ticket."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 x 7 = 165\n$165",
+      "applied": 4,
+      "check": "Working with a calculation mistake and a wrong final answer resulting from it. -- Correction 1: Working with a calculation mistake and a wrong final answer resulting from it -- no, because Correction 1 had a correct calculation followed by a wrong final answer due to a copying/transcription error, whereas this answer has a calculation error. -- Correction 2: Working with a calculation mistake and a wrong final answer resulting from it -- no, because Correction 2 had correct calculations with a wrong final answer. -- Correction 3: Correct answer with no working -- no, because this answer has wo",
+      "error": null,
+      "costUsd": 0.003577
+    },
+    {
+      "id": "p07-copy",
+      "kind": "copy",
+      "problem": 7,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem perfectly by adding the students and teachers and multiplying by the ticket price!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition and multiplication steps are all calculated correctly."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 \u0015 7 = 175\n$157",
+      "applied": 0,
+      "check": "Correct working with a final answer copied down wrongly. Correction 1: Correct working with a wrong final answer -- yes, because the student had correct working and calculations but wrote down a wrong final answer that differed from their working. Correction 2: Correct working with a wrong final answer -- yes, because the student had correct working and calculations but wrote down a wrong final answer that differed from their working. Correction 3: Correct answer with no working -- no, because this answer has working. Correction 4: Correct answer with no working -- no, because this answer has ",
+      "error": null,
+      "costUsd": 0.003262
+    },
+    {
+      "id": "p07-wrong_op",
+      "kind": "wrong_op",
+      "problem": 7,
+      "score": 1,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You showed working, but adding the ticket price instead of multiplying the total number of people by 7 is not the right method."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition of 23 plus 2 plus 7 equals 32, but because the wrong operation was chosen, accuracy is limited to 1 point."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of $32 is not correct for this problem."
+        }
+      ],
+      "transcription": "23 + 2 + 7 = 32\n$32",
+      "applied": null,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because the student used the wrong operation in the working, not just a correct method with an incorrect final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because the student used the wrong operation throughout. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. Correction 4: correct answer with no working -- would the teacher give th",
+      "error": null,
+      "costUsd": 0.0034045
+    },
+    {
+      "id": "p07-partial",
+      "kind": "partial",
+      "problem": 7,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "Great job finding the total number of people first, but remember to multiply by the ticket price to finish the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition of 23 and 2 is completely correct!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You stopped before finding the final total cost."
+        }
+      ],
+      "transcription": "23 + 2 = 25\n25 people",
+      "applied": null,
+      "check": "An unfinished answer stopping partway. Correction 1: Working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer is unfinished and stops partway after the first step, whereas correction 1 shows a full method and a wrong final answer. Correction 2: Working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer stops after one step and is unfinished. Correction 3: Correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working and an unfinishe",
+      "error": null,
+      "costUsd": 0.003402
+    },
+    {
+      "id": "p07-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 7,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please show your working out next time so I can see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "We need to see your calculation steps to award accuracy points."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final total should be $175."
+        }
+      ],
+      "transcription": "$161",
+      "applied": null,
+      "check": "A correct answer with no working -- Correction 1: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a wrong final answer, whereas Correction 1 has working. Correction 2: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working. Correction 3: a correct answer with no working -- would the teacher give this answer the same mark? no, because this answer's final answer is incorrect ($161 instead of $175). Correction 4: a correct answer with",
+      "error": null,
+      "costUsd": 0.003032
+    },
+    {
+      "id": "p07-idk",
+      "kind": "idk",
+      "problem": 7,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and no final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and no final answer. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because this answer has no final answer at all. Correction 4: correct final answer with no working -- would the teacher give this answer the same mark? no, because this a",
+      "error": null,
+      "costUsd": 0.0028970000000000003
+    },
+    {
+      "id": "p08-full",
+      "kind": "full",
+      "problem": 8,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding three-quarters of the marbles and subtracting that from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 8 marbles that are not blue."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 x 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "applied": null,
+      "check": "Correction 1: Working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this student's final answer is correct. Correction 2: Working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this student's final answer is correct. Correction 3: Correct answer with no working -- would the teacher give this answer the same mark? no, because this student shows working. Correction 4: Correct answer with no working -- would the teacher give this answer the same mark? no, because this student shows working. Correc",
+      "error": null,
+      "costUsd": 0.0033429999999999996
+    },
+    {
+      "id": "p07-blank",
+      "kind": "blank",
+      "problem": 7,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't write down any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not provided."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: Working shown with a correct method, accurate calculations, and a final answer miscopied -- would the teacher give this answer the same mark? no, because this answer has no working and no attempt at all. Correction 2: Working shown with a correct method, accurate calculations, and a final answer miscopied -- would the teacher give this answer the same mark? no, because this answer has no working and no attempt at all. Correction 3: Correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has no final answer at all. Correction 4: ",
+      "error": null,
+      "costUsd": 0.0029895
+    },
+    {
+      "id": "p08-alt",
+      "kind": "alt",
+      "problem": 8,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant and clever method by finding the fraction of marbles that are not blue first!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your fraction subtraction and division calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 8 marbles."
+        }
+      ],
+      "transcription": "1 - 3/4 = 1/4\n1/4 of 32 = 8\n8 marbles",
+      "applied": null,
+      "check": "The answer has complete working, accurate calculations, and a correct final answer of 8 marbles. -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. -- Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. -- Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. -- Correction",
+      "error": null,
+      "costUsd": 0.003333
+    },
+    {
+      "id": "p08-messy",
+      "kind": "messy",
+      "problem": 8,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding three-quarters of the marbles and subtracting it from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations for division, multiplication, and subtraction are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 8 marbles that are not blue."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 x 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "applied": null,
+      "check": "The answer has complete correct working and the correct final answer. Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer with correct working, whereas correction 1 has a wrong final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer is fully correct. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because this answer has working. Correction 4: correct fin",
+      "error": null,
+      "costUsd": 0.003483
+    },
+    {
+      "id": "p08-crossout",
+      "kind": "crossout",
+      "problem": 8,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding one-quarter first and then subtracting the blue marbles from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 8 marbles."
+        }
+      ],
+      "transcription": "[crossed out]32 - 3 = 29[/crossed out]\n32 / 4 = 8\n8 x 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "applied": null,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. Correction 4: correct answer with no working -- would the teacher give this answer the same mark? no, because this answ",
+      "error": null,
+      "costUsd": 0.0034130000000000002
+    },
+    {
+      "id": "p08-answer_only",
+      "kind": "answer_only",
+      "problem": 8,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You wrote down the correct final answer."
+        }
+      ],
+      "transcription": "8 not blue",
+      "applied": 2,
+      "check": "A correct final answer with no working. Correction 1: Working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a correct final answer, whereas Correction 1 has working and a wrong final answer. Correction 2: Working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a correct final answer, whereas Correction 2 has working and a wrong final answer. Correction 3: A correct answer with no working -- would the teacher give this answer the same ",
+      "error": null,
+      "costUsd": 0.0032855000000000002
+    },
+    {
+      "id": "p08-copy",
+      "kind": "copy",
+      "problem": 8,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding a quarter, multiplying by three, and subtracting from the total!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for division, multiplication, and subtraction are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 x 3 = 24\n32 - 24 = 8\n[underline] 80 not blue [/underline]",
+      "applied": 0,
+      "check": "Working is shown, all calculations are correct, but the final answer written down is wrong (80 instead of 8). Correction 1: working is correct, calculations are correct, final answer is wrong -- would the teacher give this answer the same mark? yes, because the working was correct but the final answer was written down wrongly. Correction 2: working is correct, calculations are correct, final answer is wrong -- would the teacher give this answer the same mark? yes, because the working was correct but the final answer was written down wrongly. Correction 3: correct answer with no working -- no, ",
+      "error": null,
+      "costUsd": 0.0035355
+    },
+    {
+      "id": "p08-slip",
+      "kind": "slip",
+      "problem": 8,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing the right operations to find three-quarters of the marbles and then subtracting that from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Because of your subtraction slip, the final answer came out as 6 instead of 8."
+        }
+      ],
+      "transcription": "32 / 4 = 8\n8 * 3 = 24\n32 - 24 = 6\n6 not blue",
+      "applied": 4,
+      "check": "Working shown with a calculation mistake leading to a wrong final answer. Correction 1: Working shown with a wrong final answer due to a miscopied/wrong final answer -- would the teacher give this answer the same mark? no, because that student had correct working and calculations but a wrong final answer, whereas this student made a calculation mistake in the working. Correction 2: Working shown with a wrong final answer due to a miscopied/wrong final answer -- would the teacher give this answer the same mark? no, for the same reason as correction 1. Correction 3: Correct answer with no workin",
+      "error": null,
+      "costUsd": 0.0036829999999999996
+    },
+    {
+      "id": "p08-wrong_op",
+      "kind": "wrong_op",
+      "problem": 8,
+      "score": 1,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You subtracted 3 instead of multiplying to find three-quarters of the marbles."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your math for 32 minus 3 and 29 divided by 4 was calculated correctly."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not quite right because of the first step."
+        }
+      ],
+      "transcription": "32 - 3 = 29\n29 / 4 = 7.25\n7.25",
+      "applied": null,
+      "check": "Working with wrong operations and a wrong final answer. Correction 1: working with correct operations, calculation slip, and wrong final answer -- would the teacher give this answer the same mark? no, because that answer had correct methods and a calculation slip, whereas this answer uses wrong operations entirely. Correction 2: working with correct operations, calculation slip, and wrong final answer -- would the teacher give this answer the same mark? no, for the same reason. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this an",
+      "error": null,
+      "costUsd": 0.0034655
+    },
+    {
+      "id": "p08-partial",
+      "kind": "partial",
+      "problem": 8,
+      "score": 5,
+      "label": [
+        3,
+        6
+      ],
+      "defaultRange": [
+        3,
+        6
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly found three-quarters of the marbles, but missed the final step to find how many were not blue."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You found the number of blue marbles, but the question asked for the number of marbles that are not blue."
+        }
+      ],
+      "transcription": "32 ÷ 4 = 8\n8 × 3 = 24\n24 blue",
+      "applied": null,
+      "check": "Correction 1: Working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has correct calculations up to where it stops, whereas Correction 1 has a complete calculation path resulting in a wrong final answer. Correction 2: Working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer stops partway without reaching a final answer to the question asked, whereas Correction 2 has a complete set of calculations and a wrong final answer. Correction 3: A correct answer with no working -- wo",
+      "error": null,
+      "costUsd": 0.003708
+    },
+    {
+      "id": "p08-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 8,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You found how many marbles were blue, but remember to show your working and finish the final step to find how many are not blue."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since no working steps were written down, we cannot award marks for calculations."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "24 is the number of blue marbles, but the question asked for how many are not blue."
+        }
+      ],
+      "transcription": "24",
+      "applied": null,
+      "check": "A final answer with no working shown and the wrong result. Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a wrong final answer, whereas Correction 1 has working. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working. Correction 3: a correct answer with no working -- would the teacher give this answer the same mark? no, because this answer's final answer is wrong (24 instead of 8). Correction 4: a correct answer wi",
+      "error": null,
+      "costUsd": 0.0031555000000000003
+    },
+    {
+      "id": "p08-blank",
+      "kind": "blank",
+      "problem": 8,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working or method shown on the page."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and no final answer. Correction 2: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and no final answer. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because this answer has no final answer at all. Correction 4: correct final answer with no working -- would the teacher give this answer the same mark? no, be",
+      "error": null,
+      "costUsd": 0.002993
+    },
+    {
+      "id": "p09-full",
+      "kind": "full",
+      "problem": 9,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by adding the three test scores together and dividing by the total number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your addition and division calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final mean score of 85."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255\n255 \u0000 3 = 85\nmean = 85",
+      "applied": null,
+      "check": "Correct working leading to a correct final answer with no mistakes -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because the child's final answer is correct, whereas the corrected answer's final answer is wrong. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because the child's final answer is correct. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because the child showed working. Correction 4: correct final answer",
+      "error": null,
+      "costUsd": 0.0034270999999999998
+    },
+    {
+      "id": "p09-alt",
+      "kind": "alt",
+      "problem": 9,
+      "score": 10,
+      "label": [
+        8,
+        10
+      ],
+      "defaultRange": [
+        8,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a brilliant and clever reasoning method by looking at how the scores balance around the mean!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your observations about the numbers balancing are completely right."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final mean of 85."
+        }
+      ],
+      "transcription": "78 is 7 below 85\n92 is 7 above 85\nthey balance, so mean = 85",
+      "applied": null,
+      "check": "Correct working and correct final answer -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer shows working, whereas the corrected answer has no working. Correction 4: correct answer with ",
+      "error": null,
+      "costUsd": 0.0032846
+    },
+    {
+      "id": "p08-idk",
+      "kind": "idk",
+      "problem": 8,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were made."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and no final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and no final answer. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has no final answer at all. Correction 4: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has no",
+      "error": null,
+      "costUsd": 0.0029655000000000003
+    },
+    {
+      "id": "p09-answer_only",
+      "kind": "answer_only",
+      "problem": 9,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown on the page."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer of 85."
+        }
+      ],
+      "transcription": "mean = 85",
+      "applied": 2,
+      "check": "A correct final answer with no working shown. Correction 1: working with a wrong final answer -- no, because this answer has no working and the final answer is correct. Correction 2: working with a wrong final answer -- no, because this answer has no working and the final answer is correct. Correction 3: a correct answer with no working -- yes, because this answer is a correct final answer with no working shown. Correction 4: a correct answer with no working -- yes, because this answer is a correct final answer with no working shown. Correction 5: working with a calculation mistake -- no, beca",
+      "error": null,
+      "costUsd": 0.0029096
+    },
+    {
+      "id": "p09-messy",
+      "kind": "messy",
+      "problem": 9,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a fantastic method by adding all the test scores together and then dividing by the total number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for adding the scores and dividing by 3 are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final mean score of 85."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 85",
+      "applied": null,
+      "check": "Correct working and correct final answer -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because the student's final answer is correct. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because the student's final answer is correct. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this student shows working. Correction 4: correct answer with no working -- would the teacher give this answer the same mark? no, because this",
+      "error": null,
+      "costUsd": 0.0033821
+    },
+    {
+      "id": "p09-crossout",
+      "kind": "crossout",
+      "problem": 9,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct method by adding all the test scores together and dividing by the total number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations for adding the scores and dividing by 3 are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final mean score of 85."
+        }
+      ],
+      "transcription": "92 - 78 = 14 [crossed out]\n78 + 85 + 92 = 255\n255 / 3 = 85\nmean = 85",
+      "applied": null,
+      "check": "Complete working with a correct final answer of 85. Correction 1: Working with a wrong final answer -- would the teacher give this answer the same mark? no, because the final answer here is correct, not wrong. Correction 2: Working with a wrong final answer -- would the teacher give this answer the same mark? no, because the final answer here is correct, not wrong. Correction 3: Correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working. Correction 4: Correct answer with no working -- would the teacher give this answer the same mark?",
+      "error": null,
+      "costUsd": 0.0034146000000000003
+    },
+    {
+      "id": "p09-copy",
+      "kind": "copy",
+      "problem": 9,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to add all the scores together and divide by the number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your addition and division steps were calculated accurately."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 58",
+      "applied": 0,
+      "check": "Working with correct calculations followed by a wrong final answer. Correction 1: Working shown with correct calculations but a wrong final answer -- would the teacher give this answer the same mark? yes, because the student had correct working up to the end and then wrote a completely wrong final answer, matching the exact pattern of the corrected answer in Correction 1 where the working was right but a wrong final answer was written. Correction 2: Working shown with correct calculations but a wrong final answer -- would the teacher give this answer the same mark? yes, because it matches the ",
+      "error": null,
+      "costUsd": 0.0033521000000000002
+    },
+    {
+      "id": "p09-wrong_op",
+      "kind": "wrong_op",
+      "problem": 9,
+      "score": 1,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "To find the mean, you need to add all the test scores together and then divide by the number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "You subtracted the numbers correctly, but subtraction is not the right operation for finding a mean."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of 14 is not correct; the mean of 78, 85, and 92 is 85."
+        }
+      ],
+      "transcription": "92 - 78 = 14\n14",
+      "applied": null,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because the student here has a completely wrong method, not a correct method with a copied-down final answer error. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because the student here did not use a correct method. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because the student's answer is wrong (14 vs 85) and has working. Correction 4: correct answer with no working -- wou",
+      "error": null,
+      "costUsd": 0.0034096
+    },
+    {
+      "id": "p09-blank",
+      "kind": "blank",
+      "problem": 9,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working or steps written down."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "An empty submission with no attempt. Correction 1: Working shown with a final answer copied down wrongly -- no, because this answer has no attempt or working at all. Correction 2: Working shown with a final answer copied down wrongly -- no, because this answer has no attempt or working at all. Correction 3: A correct answer with no working -- no, because this answer has no answer at all. Correction 4: A correct answer with no working -- no, because this answer has no answer at all. Correction 5: Working shown with a calculation mistake and wrong final answer -- no, because this answer has no a",
+      "error": null,
+      "costUsd": 0.0028221
+    },
+    {
+      "id": "p09-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 9,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You added the three scores together correctly, but you stopped there without dividing by 3 to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since only a single number was written with no full working steps, no calculation marks can be awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 85 is missing from your page."
+        }
+      ],
+      "transcription": "255",
+      "applied": null,
+      "check": "Correction 1: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because here there is no working and the final answer is wrong. Correction 2: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because here there is no working shown. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? no, because here the final answer is wrong (255 instead of 85). Correction 4: correct final answer with no working -- would the teacher give this answer the same mark? no",
+      "error": null,
+      "costUsd": 0.0031846
+    },
+    {
+      "id": "p09-partial",
+      "kind": "partial",
+      "problem": 9,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "Great job adding all three test scores together, but remember you still need to divide the total by the number of tests to find the mean."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition calculation is completely correct!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing since you stopped after finding the total sum."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 255",
+      "applied": null,
+      "check": "An unfinished working showing only the first step and a calculation slip or wrong method -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has incomplete working rather than a full working with a wrong final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer is incomplete. Correction 3: a correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working and a wrong final answer. Corr",
+      "error": null,
+      "costUsd": 0.0034046
+    },
+    {
+      "id": "p09-slip",
+      "kind": "slip",
+      "problem": 9,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem correctly by adding all the test scores together and dividing by the total number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "78 + 85 + 92 = 245\n245 ÷ 3 = 81.7\nmean = 81.7",
+      "applied": 4,
+      "check": "Working shown with an arithmetic slip in the addition, leading to a wrong final answer. Correction 1: working shown with a correct method, an arithmetic slip, and a wrong final answer -- would the teacher give this answer the same mark? no, because that corrected answer had a correct method and calculations until a final wrong transcription/answer, whereas this answer has a calculation error in the working. Correction 2: working shown with a correct method, an arithmetic slip, and a wrong final answer -- would the teacher give this answer the same mark? no, for the same reason. Correction 3: c",
+      "error": null,
+      "costUsd": 0.0039146
+    },
+    {
+      "id": "p09-idk",
+      "kind": "idk",
+      "problem": 9,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown for me to see how you tried to solve this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were included in your work."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "An unhelpful text response (idk) with no working and no final answer. -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and no final answer, whereas the corrected answer has complete working and a final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and no final answer. Correction 3: a correct answer with no working -- would the teacher give this answer the same mark? no, because this answer is not corr",
+      "error": null,
+      "costUsd": 0.0031346
+    },
+    {
+      "id": "p10-answer_only",
+      "kind": "answer_only",
+      "problem": 10,
+      "score": 6,
+      "label": [
+        5,
+        7
+      ],
+      "defaultRange": [
+        2,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 3,
+          "note": "Your teacher gives credit for this kind of answer, so this part earns 3 of 4."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Great job finding the correct final sale price!"
+        }
+      ],
+      "transcription": "$36",
+      "applied": 2,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a correct final answer, whereas Correction 1 has working and a wrong final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working and a correct final answer, whereas Correction 2 has working and a wrong final answer. Correction 3: correct final answer with no working -- would the teacher give this answer the same mark? yes, because both answers consist of just ",
+      "error": null,
+      "costUsd": 0.0031368
+    },
+    {
+      "id": "p10-messy",
+      "kind": "messy",
+      "problem": 10,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by finding the discount amount and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations for finding the percentage and subtracting are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You arrived at the correct final answer of $36."
+        }
+      ],
+      "transcription": "20% of 45 = 9\n45 - 9 = 36\n$36",
+      "applied": null,
+      "check": "Complete correct working with correct final answer -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer whereas the corrected answer has a wrong one. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer whereas the corrected answer has a wrong one. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working whereas the corr",
+      "error": null,
+      "costUsd": 0.0032817999999999996
+    },
+    {
+      "id": "p10-full",
+      "kind": "full",
+      "problem": 10,
+      "score": 10,
+      "label": [
+        10,
+        10
+      ],
+      "defaultRange": [
+        10,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding the discount amount first and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for finding 20% and subtracting it are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final sale price of $36."
+        }
+      ],
+      "transcription": "20% of 45 = 9\n45 - 9 = 36\n$36",
+      "applied": null,
+      "check": "The answer has complete working, accurate calculations, and a correct final answer. Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. Correction 4: correct answer with no working -- would the teacher giv",
+      "error": null,
+      "costUsd": 0.0033867999999999997
+    },
+    {
+      "id": "p10-slip",
+      "kind": "slip",
+      "problem": 10,
+      "score": 4,
+      "label": [
+        4,
+        5
+      ],
+      "defaultRange": [
+        5,
+        8
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by finding the discount amount and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "20% of 45 = 8\n45 - 8 = 37\n$37",
+      "applied": 4,
+      "check": "Working with a calculation mistake in the middle leading to a wrong final answer -- Correction 1: no, because that answer had a correct final answer of a different kind. Correction 2: no, because that answer had a correct final answer of a different kind. Correction 3: no, because that answer had no working. Correction 4: no, because that answer had no working. Correction 5: yes, because the student showed correct working but made an arithmetic slip in the middle, resulting in a wrong final answer that followed through. Correction 6: yes, because the student showed correct working with a calcu",
+      "error": null,
+      "costUsd": 0.0033593
+    },
+    {
+      "id": "p10-alt",
+      "kind": "alt",
+      "problem": 10,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by finding 80% of the original price directly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final sale price of $36."
+        }
+      ],
+      "transcription": "100% - 20% = 80%\n0.8 x 45 = 36\n$36",
+      "applied": null,
+      "check": "Complete correct working and correct final answer. -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer is completely correct with a right final answer, whereas Correction 1 has a wrong final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, whereas Correction 2 has a wrong final answer. Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has",
+      "error": null,
+      "costUsd": 0.0034768
+    },
+    {
+      "id": "p10-copy",
+      "kind": "copy",
+      "problem": 10,
+      "score": 7,
+      "label": [
+        6,
+        7
+      ],
+      "defaultRange": [
+        7,
+        9
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up a valid method by finding 20% of the price and subtracting it!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for the discount and subtraction are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your teacher marks this kind of answer more strictly, so this part earns 0 of 3."
+        }
+      ],
+      "transcription": "0.2 x 45 = 9\n45 - 9 = 36\n$63",
+      "applied": 0,
+      "check": "Working with a wrong final answer -- Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? yes, because the student shows correct working and calculations up to the final step, but writes down a wrong final answer ($63 instead of $36).",
+      "error": null,
+      "costUsd": 0.0030518
+    },
+    {
+      "id": "p10-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 10,
+      "score": 0,
+      "label": [
+        0,
+        2
+      ],
+      "defaultRange": [
+        0,
+        2
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You did not show any working to explain how you found the sale price."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not $36."
+        }
+      ],
+      "transcription": "$25",
+      "applied": null,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working at all. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working at all. Correction 3: a correct answer with no working -- would the teacher give this answer the same mark? no, because this answer's final answer is wrong ($25 instead of $36). Correction 4: a correct answer with no working -- would the teacher give this answer the same mark? no, because this answer's final an",
+      "error": null,
+      "costUsd": 0.0030643
+    },
+    {
+      "id": "p10-crossout",
+      "kind": "crossout",
+      "problem": 10,
+      "score": 10,
+      "label": [
+        9,
+        10
+      ],
+      "defaultRange": [
+        9,
+        10
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by finding the percentage discount and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final sale price of $36."
+        }
+      ],
+      "transcription": "[crossed out] 45 - 20 = 25\n20% of 45 = 9\n45 - 9 = 36\n$36",
+      "applied": null,
+      "check": "An answer with working and a correct final answer. -- Correction 1: Working and a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 2: Working and a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has a correct final answer, not a wrong one. Correction 3: A correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has working shown. Correction 4: A correct answer with no working -- would the teach",
+      "error": null,
+      "costUsd": 0.0033043
+    },
+    {
+      "id": "p10-partial",
+      "kind": "partial",
+      "problem": 10,
+      "score": 5,
+      "label": [
+        3,
+        5
+      ],
+      "defaultRange": [
+        3,
+        5
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly found the 20% discount amount, but forgot to subtract it from the original price to find the sale price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication of 0.2 by 45 is completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You stopped after finding the discount amount instead of finishing with the final sale price."
+        }
+      ],
+      "transcription": "0.2 x 45 = 9\n$9 off",
+      "applied": null,
+      "check": "Correction 1: correct method, correct calculations, but wrong final answer due to a miscopied/wrong final value -- would the teacher give this answer the same mark? no, because this student did not finish the problem (stopped at the discount amount) rather than finishing with a wrong final answer. Correction 2: correct method, correct calculations, but wrong final answer -- would the teacher give this answer the same mark? no, because this student stopped halfway at the discount amount rather than completing the calculation with a wrong result. Correction 3: correct answer with no working -- w",
+      "error": null,
+      "costUsd": 0.0034893
+    },
+    {
+      "id": "p10-wrong_op",
+      "kind": "wrong_op",
+      "problem": 10,
+      "score": 0,
+      "label": [
+        0,
+        4
+      ],
+      "defaultRange": [
+        0,
+        4
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You showed working, but subtracting 20 directly from 45 does not find 20% of the price."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your subtraction calculation of 45 minus 20 is correct, but the method needs to find 20% of the price first."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is $25, but the correct sale price should be $36."
+        }
+      ],
+      "transcription": "45 - 20 = 25\n$25",
+      "applied": null,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer uses the wrong operation in its working, whereas Correction 1 has fully correct working and a calculation mistake at the end. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this student used the wrong operation, whereas Correction 2 had a correct method and calculation error. Correction 3: an answer with no working -- would the teacher give this answer the same mark? no, because this answer has working sho",
+      "error": null,
+      "costUsd": 0.0034368000000000003
+    },
+    {
+      "id": "p10-blank",
+      "kind": "blank",
+      "problem": 10,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't write down any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer written down."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "Correction 1: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no attempt and no working, whereas the corrected answer has complete working and a wrong final answer. Correction 2: working with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no attempt, whereas the corrected answer has working and a final answer. Correction 3: a correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has no attempt and no final answer, wherea",
+      "error": null,
+      "costUsd": 0.0030993
+    },
+    {
+      "id": "p10-idk",
+      "kind": "idk",
+      "problem": 10,
+      "score": 0,
+      "label": [
+        0,
+        0
+      ],
+      "defaultRange": [
+        0,
+        0
+      ],
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to follow."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "transcription": "NO ATTEMPT",
+      "applied": null,
+      "check": "An unattempted or non-working answer reading 'idk'. -- Correction 1: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working or method, whereas correction 1 has correct working. -- Correction 2: working shown with a wrong final answer -- would the teacher give this answer the same mark? no, because this answer has no working or method. -- Correction 3: correct answer with no working -- would the teacher give this answer the same mark? no, because this answer has no answer and no method. -- Correction 4: correct answer ",
+      "error": null,
+      "costUsd": 0.0029968
+    }
+  ]
+}

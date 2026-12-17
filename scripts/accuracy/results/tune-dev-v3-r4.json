@@ -1,0 +1,4470 @@
+{
+  "summary": {
+    "label": "tune-dev-v3-r4",
+    "model": "google/gemini-3.5-flash-lite",
+    "prompt": "v3",
+    "split": "dev",
+    "repeat": 1,
+    "at": "2026-12-17T13:52:48.977Z",
+    "items": 120,
+    "grades": 120,
+    "failed": 0,
+    "stoppedForBudget": false,
+    "inRange": 1,
+    "mae": 0.48,
+    "meanSigned": 0.18,
+    "meanOutside": 0,
+    "bigMisses": 0,
+    "costUsd": 0.1879,
+    "costPerGrade": 0.001566,
+    "latencyMs": {
+      "p50": 1764,
+      "p95": 2561
+    },
+    "consistency": null,
+    "byKind": {
+      "full": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0,
+        "meanScore": 10,
+        "range": [
+          10,
+          10
+        ]
+      },
+      "alt": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0.55,
+        "meanScore": 10,
+        "range": [
+          9,
+          10
+        ]
+      },
+      "messy": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0.5,
+        "meanScore": 10,
+        "range": [
+          9,
+          10
+        ]
+      },
+      "crossout": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0.5,
+        "meanScore": 10,
+        "range": [
+          9,
+          10
+        ]
+      },
+      "answer_only": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0,
+        "meanScore": 3,
+        "range": [
+          2,
+          4
+        ]
+      },
+      "slip": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0.6,
+        "meanScore": 7.1,
+        "range": [
+          5,
+          8
+        ]
+      },
+      "copy": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0.35,
+        "meanScore": 8.35,
+        "range": [
+          7,
+          9
+        ]
+      },
+      "wrong_op": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": -0.3,
+        "meanScore": 1.7,
+        "range": [
+          0,
+          4
+        ]
+      },
+      "partial": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0.95,
+        "meanScore": 5,
+        "range": [
+          3,
+          5
+        ]
+      },
+      "wrong_bare": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": -1,
+        "meanScore": 0,
+        "range": [
+          0,
+          2
+        ]
+      },
+      "blank": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0,
+        "meanScore": 0,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "idk": {
+        "n": 10,
+        "inRange": 1,
+        "meanSigned": 0,
+        "meanScore": 0,
+        "range": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "p01-full",
+      "kind": "full",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by multiplying first and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 17 buns."
+        }
+      ],
+      "summary": "You solved this problem brilliantly with clear working and correct calculations. Keep up the fantastic work!",
+      "transcription": "3 x 12 = 36\n36 - 19 = 17\n17 buns",
+      "answerCheck": "Working shown: yes. Each calculation written: right (3 x 12 = 36 is right, 36 - 19 = 17 is right). Method: valid (multiplication followed by subtraction). Finished: yes. Final answer: 17 buns, matches the answer key and the working. Limits: none.",
+      "ms": 1743,
+      "costUsd": 0.0015093,
+      "error": null
+    },
+    {
+      "id": "p01-answer_only",
+      "kind": "answer_only",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You got the right final answer, but you did not show any working."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since no calculations were written down, no accuracy points can be awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Well done, you found the correct final answer of 17 buns!"
+        }
+      ],
+      "summary": "You found the correct final answer of 17 buns! Next time, remember to show all your working steps as well.",
+      "transcription": "17 buns",
+      "answerCheck": "Working shown: no. Calculations written: none. Method: none shown. Finished: gives a final answer. Final answer: student's is 17 buns, answer key's is 17 buns, they match. Limits: no working, so method and accuracy 0.",
+      "ms": 1761,
+      "costUsd": 0.0014718,
+      "error": null
+    },
+    {
+      "id": "p01-messy",
+      "kind": "messy",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the exact right steps by multiplying first and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 17 buns."
+        }
+      ],
+      "summary": "You solved this problem brilliantly with clear working and accurate math. Keep up the fantastic work!",
+      "transcription": "3 x 12 = 36\n36 - 19 = 17\n17 buns",
+      "answerCheck": "Working shown: yes. Calculations written: right (3 x 12 = 36, 36 - 19 = 17). Method: valid, multiplies then subtracts, uses correct operations. Finished: reaches a final answer. Final answer: student's is 17 buns, answer key is 17 buns, they match. Limits: none.",
+      "ms": 1862,
+      "costUsd": 0.0015318,
+      "error": null
+    },
+    {
+      "id": "p01-crossout",
+      "kind": "crossout",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by multiplying first and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 17 buns."
+        }
+      ],
+      "summary": "You solved the problem by choosing the right steps and calculating everything accurately. Keep up the great work!",
+      "transcription": "3 + 12 = 15 [crossed out]\n3 x 12 = 36\n36 - 19 = 17\n17 buns",
+      "answerCheck": "Working shown: yes. Calculations: 3 x 12 = 36 is right, 36 - 19 = 17 is right. Method: valid operations used (multiply then subtract). Finished: yes, reaches an answer. Final answer: 17 buns, matches the working and the answer key. Limits: none.",
+      "ms": 1904,
+      "costUsd": 0.0015543,
+      "error": null
+    },
+    {
+      "id": "p01-alt",
+      "kind": "alt",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by adding the buns on all three trays and then subtracting the ones sold."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your additions and subtractions are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 17 buns."
+        }
+      ],
+      "summary": "You did a fantastic job setting up the steps and calculating everything correctly. Keep up the great work!",
+      "transcription": "12 + 12 + 12 = 36\n36 - 19 = 17\n17 buns left",
+      "answerCheck": "Working shown: yes. Calculations: 12 + 12 + 12 = 36 is right, 36 - 19 = 17 is right. Method: repeated addition followed by subtraction, both correct operations. Finished: yes. Final answer: student wrote 17 buns, key is 17 buns, they match. Limits: none.",
+      "ms": 1970,
+      "costUsd": 0.0015768,
+      "error": null
+    },
+    {
+      "id": "p01-copy",
+      "kind": "copy",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a fantastic method by multiplying the trays by the buns and then subtracting the sold buns."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You worked out 17 in your working, but it looks like you accidentally swapped the digits when writing the final answer as 71."
+        }
+      ],
+      "summary": "You did a brilliant job setting up the steps and working out the math correctly. Just take an extra second to double-check that your final answer matches the number you reached in your working!",
+      "transcription": "3 x 12 = 36\n36 - 19 = 17\n71 buns",
+      "answerCheck": "Working shown: yes. Calculations written: 3 x 12 = 36 is right, 36 - 19 = 17 is right. Method: valid two-step method (multiply then subtract). Finished: yes, reached a final answer. Final answer: student's is 71 buns, answer key's is 17 buns. The working reached 17, but the final line says 71, which is a copying slip. Limits: none.",
+      "ms": 2008,
+      "costUsd": 0.0017093,
+      "error": null
+    },
+    {
+      "id": "p01-wrong_op",
+      "kind": "wrong_op",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 1,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You showed your steps clearly, but remember to multiply the number of trays by the buns on each tray instead of adding them."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your calculations are done correctly, but because the first step used the wrong operation, accuracy is limited to 1 point."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer follows the steps you wrote down, but the starting numbers need to be multiplied first."
+        }
+      ],
+      "summary": "You set out your work very neatly and followed your steps through to the end. Next time, try multiplying the trays and buns together at the start to find the total.",
+      "transcription": "3 + 12 = 15\n19 - 15 = 4\n4 buns",
+      "answerCheck": "Working shown: yes. Calculations: 3 + 12 = 15 is right, 19 - 15 = 4 is right. Method: uses addition instead of multiplication for the first step, so the operation is wrong. Finished: yes. Final answer: 4 buns, which matches the working but not the answer key. Limits: wrong operation, so accuracy at most 1.",
+      "ms": 2036,
+      "costUsd": 0.0016718,
+      "error": null
+    },
+    {
+      "id": "p01-slip",
+      "kind": "slip",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job setting up the correct operations to solve the problem by multiplying first and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "You multiplied correctly to get 36, but made a small subtraction slip when working out 36 minus 19."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows correctly from your earlier subtraction slip."
+        }
+      ],
+      "summary": "You chose the right method and your multiplication was spot on! Just double-check your subtraction next time to make sure your final answers are exact.",
+      "transcription": "3 x 12 = 36\n36 - 19 = 23\n23 buns",
+      "answerCheck": "Working shown: yes. Calculations: 3 x 12 = 36 is right, but 36 - 19 = 23 is wrong (should be 17). Method: valid two-step method using multiplication then subtraction. Finished: yes. Final answer: student's is 23 buns, key's is 17 buns, they do not match; the final answer follows from the working slip. Limits: one arithmetic slip, so accuracy gets partial credit and final answer gets error carried forward.",
+      "ms": 2117,
+      "costUsd": 0.0017018,
+      "error": null
+    },
+    {
+      "id": "p01-blank",
+      "kind": "blank",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "summary": "It looks like you forgot to write down your working and answer. Next time, make sure to show your steps and write out the final answer clearly.",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: no. Final answer: none. Limits: no working, so method and accuracy 0.",
+      "ms": 1204,
+      "costUsd": 0.0013818,
+      "error": null
+    },
+    {
+      "id": "p01-idk",
+      "kind": "idk",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "It looks like you didn't write down any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "summary": "It looks like you weren't sure how to start this problem. Next time, try writing down the total number of buns on the trays first to see where that takes you.",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: no. Final answer: none. Limits: no working, so method and accuracy 0.",
+      "ms": 1379,
+      "costUsd": 0.0014068,
+      "error": null
+    },
+    {
+      "id": "p01-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You gave just a lone number without showing any working or steps."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 23 is not correct for this problem."
+        }
+      ],
+      "summary": "You wrote down a number, but next time make sure to show all your working steps clearly. Try breaking the problem down into finding the total number of buns first before taking away the ones sold.",
+      "transcription": "23",
+      "answerCheck": "Working shown: no. Lone number only. Calculations written: none. Method: none. Finished: reaches a final answer of 23. Final answer: 23, does not match 17. Limits: no working, so method and accuracy 0.",
+      "ms": 1539,
+      "costUsd": 0.0014693,
+      "error": null
+    },
+    {
+      "id": "p01-partial",
+      "kind": "partial",
+      "problem": 1,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly calculated the total number of buns to start with, but you forgot to subtract the buns that were sold."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication of 3 times 12 is spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 36 is the total before selling any buns, so remember to take away the 19 that were sold."
+        }
+      ],
+      "summary": "You did a fantastic job finding the total number of buns on the trays. Next time, remember to complete the final step of subtracting the buns that were sold to get the correct leftover amount.",
+      "transcription": "3 x 12 = 36\n36 buns",
+      "answerCheck": "Working shown: yes. Calculation written: 3 x 12 = 36 is right. Method: partial, because only the first step of multiplying the trays by buns per tray is done, and the subtraction of sold buns is missing. Finished: stops partway. Final answer: 36 buns, does not match the answer key 17 buns. Limits: missing step, so method at most 2, accuracy correct for the step shown so 3 pts.",
+      "ms": 1708,
+      "costUsd": 0.0016793,
+      "error": null
+    },
+    {
+      "id": "p02-full",
+      "kind": "full",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the exact right steps by multiplying the cost of the books and then subtracting that from the starting amount."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for both multiplication and subtraction are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of $14."
+        }
+      ],
+      "summary": "You solved this multi-step problem perfectly by showing clear working and accurate calculations. Keep up the fantastic work!",
+      "transcription": "3 x 12 = 36\n50 - 36 = 14\n$14",
+      "answerCheck": "Working shown: yes. Each calculation written: right (3 x 12 = 36, 50 - 36 = 14). Method: valid, multiplies the number of books by the cost and subtracts from the total. Finished: reaches a final answer. Final answer: student's is $14, answer key's is $14, they match. Limits: none.",
+      "ms": 1609,
+      "costUsd": 0.0015915,
+      "error": null
+    },
+    {
+      "id": "p02-messy",
+      "kind": "messy",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by multiplying first and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of $14."
+        }
+      ],
+      "summary": "You solved this problem brilliantly with clear working and correct calculations. Keep up the fantastic work!",
+      "transcription": "3 x 12 = 36\n50 - 36 = 14\n$14",
+      "answerCheck": "Working shown: yes. Each calculation written: right (3 times 12 is 36, 50 minus 36 is 14). Method: valid, multiplies the quantity by the unit cost and subtracts the total from the initial amount. Finished: yes. Final answer: student's is $14, answer key's is $14, they match. Limits: none.",
+      "ms": 1669,
+      "costUsd": 0.001544,
+      "error": null
+    },
+    {
+      "id": "p02-alt",
+      "kind": "alt",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic job using repeated subtraction to find the total cost of the three books and taking it away from $50!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your subtraction steps are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of $14."
+        }
+      ],
+      "summary": "You showed a wonderful and creative way to solve the problem by subtracting each book's price one by one, and your calculations and final answer are spot on. Keep up the brilliant work!",
+      "transcription": "50 - 12 = 38\n38 - 12 = 26\n26 - 12 = 14\n$14 left",
+      "answerCheck": "Working shown: yes. Each calculation written: 50 - 12 = 38 is right, 38 - 12 = 26 is right, 26 - 12 = 14 is right. Method: repeated subtraction of 12 from 50 three times, which is a valid way to find the total cost of three books and subtract it from 50. Finished: yes. Final answer: student's is $14 left, answer key's is $14, they match. Limits: none.",
+      "ms": 1764,
+      "costUsd": 0.001744,
+      "error": null
+    },
+    {
+      "id": "p02-crossout",
+      "kind": "crossout",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total cost and then how much money was left."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of $14."
+        }
+      ],
+      "summary": "You did a fantastic job setting up the steps and working out the correct answer. Keep up the great math work!",
+      "transcription": "3 + 12 = 15 [crossed out]\n3 x 12 = 36\n50 - 36 = 14\n$14",
+      "answerCheck": "Working shown: yes. Each calculation written: right (ignoring crossed out). Method: valid, multiplies books cost then subtracts from total, uses correct operations. Finished: yes, reaches final answer. Final answer: student states $14, matches answer key of $14, and is the result of the working. Limits: none.",
+      "ms": 1829,
+      "costUsd": 0.001569,
+      "error": null
+    },
+    {
+      "id": "p02-answer_only",
+      "kind": "answer_only",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Remember to show all your working steps so I can see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since no calculations were written down, there are no accuracy points to award this time."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Great job finding the correct final answer!"
+        }
+      ],
+      "summary": "You got the right final answer! Next time, make sure to write out all your working steps clearly.",
+      "transcription": "$14",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none shown. Finished: final answer only. Final answer: student gives $14, answer key is $14, they match. Limits: no working, so method and accuracy are 0.",
+      "ms": 1614,
+      "costUsd": 0.0014415,
+      "error": null
+    },
+    {
+      "id": "p02-copy",
+      "kind": "copy",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem and showed all your steps."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached 14, but you accidentally swapped the digits when writing down the final answer as 41."
+        }
+      ],
+      "summary": "You set up the problem and did all of your calculations correctly. Just take extra care when copying your final answer from your working to the bottom line.",
+      "transcription": "3 x 12 = 36\n50 - 36 = 14\n$41",
+      "answerCheck": "Working shown: yes. Calculations: 3 x 12 = 36 is right, 50 - 36 = 14 is right. Method: valid (multiply then subtract). Finished: yes, reaches a final answer. Final answer: student wrote $41, answer key is $14. The working correctly reached 14, but the final answer line has a copying slip (reversed digits). Limits: none.",
+      "ms": 1702,
+      "costUsd": 0.0016365,
+      "error": null
+    },
+    {
+      "id": "p02-slip",
+      "kind": "slip",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem with the correct operations by multiplying the cost of the books and then subtracting from the total amount."
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "You correctly multiplied 3 by 12, but there was a small subtraction slip when taking 36 from 50."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows the working you did, but check that subtraction step again!"
+        }
+      ],
+      "summary": "You chose the right operations and got your first calculation spot on! Just double-check your subtraction at the end to make sure your final amount is correct.",
+      "transcription": "3 x 12 = 36\n50 - 36 = 24\n$24",
+      "answerCheck": "Working shown: yes. Calculations: first calculation 3 x 12 = 36 is right, second calculation 50 - 36 = 24 has an arithmetic slip (it equals 14). Method: valid method using multiplication then subtraction. Finished: yes. Final answer: student wrote $24, key is $14, they do not match; final answer follows correctly from the arithmetic slip. Limits: one arithmetic slip, so accuracy gets partial credit and final answer gets partial credit under error carried forward.",
+      "ms": 2078,
+      "costUsd": 0.001739,
+      "error": null
+    },
+    {
+      "id": "p02-blank",
+      "kind": "blank",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please show your working out step by step next time!"
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Include your calculations so I can see how you got your answer."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Remember to write down your final answer clearly."
+        }
+      ],
+      "summary": "I could not see any working in your response. Next time, try writing down all your steps and calculations to solve the problem!",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: no. Final answer: none. Limits: no working, so method and accuracy 0.",
+      "ms": 1626,
+      "costUsd": 0.0013915,
+      "error": null
+    },
+    {
+      "id": "p02-idk",
+      "kind": "idk",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "We couldn't see any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There were no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not given."
+        }
+      ],
+      "summary": "It looks like you weren't sure where to start with this one. Next time, try finding the total cost of the books first by multiplying 3 by 12.",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: no. Final answer: none. Limits: no working, so method, accuracy, and final answer are 0.",
+      "ms": 1485,
+      "costUsd": 0.0014115,
+      "error": null
+    },
+    {
+      "id": "p02-wrong_op",
+      "kind": "wrong_op",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You set up a subtraction step at the end, but remember to multiply the number of books by the cost per book instead of adding them."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your calculations of 15 and 35 are correctly worked out from the numbers you wrote."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of $35 is incorrect because of the earlier choice of operation."
+        }
+      ],
+      "summary": "You showed your working clearly and calculated your steps accurately. Next time, try multiplying the number of books by the price of each book to find the total cost before subtracting.",
+      "transcription": "3 + 12 = 15\n50 - 15 = 35\n$35",
+      "answerCheck": "Working shown: yes. Calculations: 3 + 12 = 15 is right, 50 - 15 = 35 is right. Method: addition is used instead of multiplication for the cost of 3 books, which is the wrong operation for this problem. Finished: yes, reaches a final answer. Final answer: student wrote $35, answer key is $14, they do not match. The final answer matches the working. Limits: wrong operation used, so method is partial and accuracy can be at most 1.",
+      "ms": 2036,
+      "costUsd": 0.001744,
+      "error": null
+    },
+    {
+      "id": "p02-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Remember to show your working out step by step so I can see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since there was no working shown, no calculation marks can be awarded."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer of $38 is not quite right, as Maya should have $14 left."
+        }
+      ],
+      "summary": "You gave an answer of $38, but next time make sure to write down all your working steps clearly. Try calculating the total cost of the books first and then subtract that from the starting amount.",
+      "transcription": "$38",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: reaches an answer. Final answer: student wrote $38, answer key is $14, they do not match. Limits: no working, so method and accuracy 0.",
+      "ms": 1833,
+      "costUsd": 0.0015215,
+      "error": null
+    },
+    {
+      "id": "p02-partial",
+      "kind": "partial",
+      "problem": 2,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly figured out how much the 3 books cost in total by multiplying, but forgot to subtract that from the $50."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication calculation is spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "$36 is the cost of the books, not the money Maya has left over."
+        }
+      ],
+      "summary": "You did a great job calculating the total cost of the books! Next time, remember to take that amount away from Maya's starting money to find out what she has left.",
+      "transcription": "3 x 12 = 36\n$36",
+      "answerCheck": "Working shown: yes. Calculation written: 3 x 12 = 36 is right. Method: partial, because only the first step of multiplying is shown and the final subtraction step is missing. Finished: stops partway. Final answer: student wrote $36, key is $14, they do not match. Limits: partial method because a step is missing, accuracy is full for the single calculation shown.",
+      "ms": 2129,
+      "costUsd": 0.001614,
+      "error": null
+    },
+    {
+      "id": "p03-full",
+      "kind": "full",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a fantastic method by adding the length and width together and doubling the sum to find the total distance around the garden."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your additions and multiplications are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact right final answer with proper units."
+        }
+      ],
+      "summary": "You solved this perimeter problem wonderfully with clear working and accurate calculations. Keep up the brilliant work!",
+      "transcription": "8 + 5 = 13\n13 x 2 = 26\n26 m",
+      "answerCheck": "Working shown: yes. Each calculation written: right. Method: valid perimeter method (adding length and width then doubling). Finished: reaches a final answer. Final answer: 26 m, matches the answer key (26 m), and is the result reached by the working. Limits: none.",
+      "ms": 1742,
+      "costUsd": 0.0015156,
+      "error": null
+    },
+    {
+      "id": "p03-alt",
+      "kind": "alt",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job using all four side lengths to find the total distance around the garden."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your addition calculations are completely correct!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact final answer and included the correct units."
+        }
+      ],
+      "summary": "You set up and solved the problem perfectly by adding up all the sides of the garden. Keep up the fantastic work!",
+      "transcription": "8 + 5 + 8 + 5 = 26\n26 m of fence",
+      "answerCheck": "Working shown: yes. Calculations: right (8 + 5 + 8 + 5 = 26). Method: valid (adding all four sides to find the perimeter). Finished: yes. Final answer: student wrote 26 m, answer key is 26 m, they match. Limits: none.",
+      "ms": 1497,
+      "costUsd": 0.0015131,
+      "error": null
+    },
+    {
+      "id": "p03-answer_only",
+      "kind": "answer_only",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You found the right answer, but remember to show your working next time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown for me to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Well done on getting the correct final answer of 26 m."
+        }
+      ],
+      "summary": "You got the final answer spot on! Next time, make sure to write down your working steps as well.",
+      "transcription": "26 m",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none shown. Finished: reaches the final answer. Final answer: student's is 26 m, answer key's is 26 m, they match. Limits: no working, so method and accuracy are 0.",
+      "ms": 1377,
+      "costUsd": 0.0014531,
+      "error": null
+    },
+    {
+      "id": "p03-crossout",
+      "kind": "crossout",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job choosing to add the length and width and then double it to find the perimeter."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 26 m."
+        }
+      ],
+      "summary": "You used a brilliant method by adding the sides together and multiplying by two to find the fencing needed. Keep up the fantastic work!",
+      "transcription": "8 x 5 = 40 [crossed out]\n8 + 5 = 13\n13 x 2 = 26\n26 m",
+      "answerCheck": "Working shown: yes. Each calculation written: right (ignoring crossed out). Method: addition then multiplication, valid perimeter method. Finished: yes. Final answer: 26 m, matches the answer key and working. Limits: none.",
+      "ms": 1477,
+      "costUsd": 0.0015156,
+      "error": null
+    },
+    {
+      "id": "p03-messy",
+      "kind": "messy",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a fantastic method by adding the length and width together and doubling it to find the perimeter."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 26 m."
+        }
+      ],
+      "summary": "You got everything right, showing clear working and correct calculations. Keep up the brilliant work!",
+      "transcription": "8 + 5 = 13\n13 x 2 = 26\n26 m",
+      "answerCheck": "Working shown: yes. Each calculation written: right (8+5=13, 13x2=26). Method: valid perimeter method (adding length and width then doubling). Finished: yes, reaches a final answer. Final answer: 26 m, matches the answer key (26 m) and the result of the working. Limits: none.",
+      "ms": 1882,
+      "costUsd": 0.0015406,
+      "error": null
+    },
+    {
+      "id": "p03-copy",
+      "kind": "copy",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding the length and width together and doubling it."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your working shows completely correct calculations for the perimeter."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You reached 26 in your working, but it looks like the digits were swapped when writing the final answer as 62."
+        }
+      ],
+      "summary": "You set up the problem brilliantly and did all the math correctly to find 26. Next time, just double-check your final answer to make sure you copy it down the right way round!",
+      "transcription": "2 x (8 + 5) = 26\n62 m",
+      "answerCheck": "Working shown: yes. Calculations: 8 + 5 = 13, then 2 x 13 = 26. Method: correct perimeter method used, with addition and multiplication. Finished: yes, reaches a final answer. Final answer: student wrote 62 m, answer key is 26 m, they do not match, but 26 was reached in the working showing a copying slip. Limits: none.",
+      "ms": 1836,
+      "costUsd": 0.0016506,
+      "error": null
+    },
+    {
+      "id": "p03-slip",
+      "kind": "slip",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the perimeter by adding the sides and doubling the sum."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your addition was correct, but there was a small slip when you multiplied by 2."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows your working, but the calculated result was incorrect."
+        }
+      ],
+      "summary": "You set up the perimeter method brilliantly by adding the length and width first! Just double-check your multiplication table for 13 x 2 next time.",
+      "transcription": "8 + 5 = 13\n13 x 2 = 24\n[underline]24 m[/underline]",
+      "answerCheck": "Working shown: yes. Calculations: 8 + 5 = 13 is right, 13 x 2 = 24 is wrong (should be 26). Method: valid perimeter method (add length and width, then double) using correct operations. Finished: yes. Final answer: 24 m, does not match answer key (26 m), but matches the working shown. Limits: one arithmetic slip, so accuracy at most 2 and final answer at most 1.5.",
+      "ms": 1958,
+      "costUsd": 0.0016906,
+      "error": null
+    },
+    {
+      "id": "p03-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote down an answer, but please show your working so I can see how you solved it."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct for the distance around the garden."
+        }
+      ],
+      "summary": "You gave a final number, but remember to show your working steps next time. Try adding the lengths of all the sides together to find the total distance around the garden.",
+      "transcription": "40",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: reaches an answer. Final answer: 40, does not match 26. Limits: no working, so method and accuracy 0.",
+      "ms": 1377,
+      "costUsd": 0.0014531,
+      "error": null
+    },
+    {
+      "id": "p03-partial",
+      "kind": "partial",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly added the length and width together, but forgot to double the total to go all the way around."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition of 8 and 5 is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer needs to include all four sides of the garden."
+        }
+      ],
+      "summary": "You did a great job starting by adding the side lengths together! Next time, remember to double that number to find the distance all the way around the rectangle.",
+      "transcription": "8 + 5 = 13\n13 m",
+      "answerCheck": "Working shown: yes. Calculation written: 8 + 5 = 13 is right. Method: adds length and width, but misses the final doubling step to find the perimeter around the whole rectangle. Finished: stops partway without doubling. Final answer: 13 m, which does not match the key 26 m, but matches the working shown. Limits: missing a step, so method gets partial credit.",
+      "ms": 1674,
+      "costUsd": 0.0015906,
+      "error": null
+    },
+    {
+      "id": "p03-blank",
+      "kind": "blank",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "It looks like you didn't include any working, so make sure to write down your steps next time."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was written down."
+        }
+      ],
+      "summary": "I could not see any working or an answer on your page. Next time, try writing down all your steps so you can get credit for your thinking!",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: no method shown. Finished: no. Final answer: none. Limits: no working, so method and accuracy 0.",
+      "ms": 1331,
+      "costUsd": 0.0014181,
+      "error": null
+    },
+    {
+      "id": "p03-wrong_op",
+      "kind": "wrong_op",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 1,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You multiplied the length and width, but finding the fence all the way around means you need to add the sides together instead."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your multiplication of 8 times 5 is correct, but since it is the wrong operation for this problem, it can only earn 1 point."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 40 m does not match the correct perimeter of 26 m."
+        }
+      ],
+      "summary": "You calculated 8 times 5 correctly to find 40, which would give you the area of the garden. Next time, remember that finding the distance all the way around a shape means adding all the side lengths together.",
+      "transcription": "8 x 5 = 40\n40 m",
+      "answerCheck": "Working shown: yes. Calculation 8 x 5 = 40 is written and correctly worked out as 40, but multiplication is the wrong operation for finding the perimeter. Finished: yes. Final answer: 40 m, does not match the answer key 26 m. Limits: wrong operation used, so accuracy can be at most 1.",
+      "ms": 2454,
+      "costUsd": 0.0016656,
+      "error": null
+    },
+    {
+      "id": "p03-idk",
+      "kind": "idk",
+      "problem": 3,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to check."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not given."
+        }
+      ],
+      "summary": "It looks like you were not sure where to start with this one. Next time, try adding up all four sides of the garden to find the total distance around it.",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: no. Final answer: missing. Limits: no working, so method and accuracy 0.",
+      "ms": 1387,
+      "costUsd": 0.0013781,
+      "error": null
+    },
+    {
+      "id": "p04-full",
+      "kind": "full",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total seats and then subtract the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 15 seats."
+        }
+      ],
+      "summary": "You solved the problem brilliantly by multiplying to find all the seats and then subtracting the students who got on. Keep up the fantastic work!",
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n15 seats",
+      "answerCheck": "Working shown: yes. Each calculation written: right (4 x 28 = 112 is right, 112 - 97 = 15 is right). Method: valid, multiplies total seats then subtracts students. Finished: yes, reaches a final answer. Final answer: student's is 15 seats, key's is 15, they match. Limits: none.",
+      "ms": 1945,
+      "costUsd": 0.0015884,
+      "error": null
+    },
+    {
+      "id": "p04-messy",
+      "kind": "messy",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total seats and then subtract the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer of 15 seats."
+        }
+      ],
+      "summary": "You solved this problem brilliantly with clear steps and correct calculations. Keep up the fantastic work!",
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n15 seats",
+      "answerCheck": "Working shown: yes. Each calculation written: right (4 x 28 = 112, and 112 - 97 = 15). Method: valid, multiplies total seats and subtracts the students. Finished: reaches a final answer. Final answer: student's is 15 seats, answer key's is 15, they match, and the working reached this result. Limits: none.",
+      "ms": 2064,
+      "costUsd": 0.0015759,
+      "error": null
+    },
+    {
+      "id": "p04-alt",
+      "kind": "alt",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding 28 four times to find the total seats and then subtracting the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your additions and subtractions are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 15 empty seats."
+        }
+      ],
+      "summary": "You solved this multi-step problem brilliantly by breaking down the total number of seats and finding the difference. Keep up the great work!",
+      "transcription": "28 + 28 = 56\n56 + 56 = 112\n112 - 97 = 15\n15 empty",
+      "answerCheck": "Working shown: yes. Each calculation written: right (28+28=56, 56+56=112, 112-97=15). Method: valid repeated addition for multiplication followed by subtraction, all operations correct. Finished: reaches a final answer. Final answer: 15 empty, matches the answer key 15 seats. Limits: none.",
+      "ms": 2120,
+      "costUsd": 0.0016434,
+      "error": null
+    },
+    {
+      "id": "p04-crossout",
+      "kind": "crossout",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total number of seats and then subtract the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are wonderfully accurate!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 15 seats."
+        }
+      ],
+      "summary": "You did a fantastic job setting up the multiplication and subtraction to solve the problem correctly. Keep up the great work!",
+      "transcription": "[crossed out] 97 - 28 = 69\n4 x 28 = 112\n112 - 97 = 15\n15 seats",
+      "answerCheck": "Working shown: yes. Each calculation written: right (ignoring the crossed-out line). Method: valid, used multiplication then subtraction, operations used were correct. Finished: yes, reached a final answer. Final answer: student's is 15 seats, answer key's is 15, they match. The final answer is the result the working reached. Limits: none.",
+      "ms": 1858,
+      "costUsd": 0.0016034,
+      "error": null
+    },
+    {
+      "id": "p04-answer_only",
+      "kind": "answer_only",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Remember to show your working steps to explain how you found your answer."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were written down for me to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You got the correct final answer of 15 seats!"
+        }
+      ],
+      "summary": "You found the correct final answer, which is fantastic! Next time, make sure to write down all your working steps as well.",
+      "transcription": "15 seats",
+      "answerCheck": "Working shown: no. Calculations written: none. Method: none shown. Finished: final answer only. Final answer: student wrote 15 seats, answer key is 15 seats, they match. Limits: no working, so method and accuracy 0.",
+      "ms": 1671,
+      "costUsd": 0.0014409,
+      "error": null
+    },
+    {
+      "id": "p04-slip",
+      "kind": "slip",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations to solve the problem by multiplying first and then subtracting."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your subtraction was correct for your numbers, but there was a small multiplication slip when working out 4 x 28."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows correctly from your working, but check your multiplication for 4 x 28."
+        }
+      ],
+      "summary": "You set up the problem and followed your working all the way to the end correctly! Next time, just double-check your multiplication step.",
+      "transcription": "4 x 28 = 102\n102 - 97 = 5\n5 seats",
+      "answerCheck": "Working shown: yes. Calculations: 4 x 28 = 102 is wrong (should be 112), 102 - 97 = 5 is correct based on the previous number. Method: correct operations chosen (multiplication then subtraction). Finished: yes, reached a final answer. Final answer: 5 seats, matches the working, but does not match the answer key. Limits: one arithmetic slip, so accuracy is 2 and final answer follows the slip for partial credit.",
+      "ms": 2066,
+      "costUsd": 0.0017059,
+      "error": null
+    },
+    {
+      "id": "p04-copy",
+      "kind": "copy",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the exact right steps by multiplying to find the total seats and then subtracting the students."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate!"
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached 15, but you accidentally flipped the digits to write 51 on your final answer line."
+        }
+      ],
+      "summary": "You did a fantastic job with your working out and calculations! Just be careful to copy your final result correctly from your working line.",
+      "transcription": "4 x 28 = 112\n112 - 97 = 15\n51 seats",
+      "answerCheck": "Working shown: yes. Each calculation written: right (4 x 28 = 112 is right, 112 - 97 = 15 is right). Method: valid, multiplication then subtraction used, both with the right operations. Finished: reaches an answer of 15 in the working. Final answer: student wrote 51 seats, answer key is 15 seats, they do not match because the working reached 15 and the final line says 51 (a copying slip of transposing digits). Limits: copying slip rules apply for the final answer.",
+      "ms": 2053,
+      "costUsd": 0.0017209,
+      "error": null
+    },
+    {
+      "id": "p04-wrong_op",
+      "kind": "wrong_op",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You showed working and subtraction, but you needed to find the total number of seats across all 4 buses first."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction of 97 minus 28 is calculated accurately, but the wrong operation was chosen for the problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 69 is incorrect because the total number of seats in all four buses was not included."
+        }
+      ],
+      "summary": "You set out your working clearly and calculated your subtraction accurately. Next time, remember to calculate the total capacity of all the buses before finding out how many seats are empty.",
+      "transcription": "97 - 28 = 69\n69 seats",
+      "answerCheck": "Working shown: yes. Calculation written: 97 - 28 = 69, right. Method: uses subtraction between students and one bus of seats instead of finding total seats first, using a wrong operation/setup for the total capacity. Finished: yes. Final answer: 69 seats, does not match answer key (15). Limits: wrong operation used for the first step, so method is partial and accuracy is capped at 1.",
+      "ms": 2074,
+      "costUsd": 0.0016759,
+      "error": null
+    },
+    {
+      "id": "p04-blank",
+      "kind": "blank",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't write down any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer written down."
+        }
+      ],
+      "summary": "It looks like you missed this question and didn't leave any working. Try writing down the steps you would take to solve it next time!",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: no working shown. Finished: no. Final answer: none. Limits: no working, so method and accuracy 0.",
+      "ms": 1521,
+      "costUsd": 0.0013884,
+      "error": null
+    },
+    {
+      "id": "p04-partial",
+      "kind": "partial",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied to find the total number of seats, but you missed the final step to take away the students who got on the buses."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication calculation of 4 times 28 is completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is not correct because you need to subtract the students from the total seats."
+        }
+      ],
+      "summary": "You did a fantastic job finding the total number of seats by multiplying correctly! Next time, remember to take the final step of subtracting the students to find out how many seats are left over.",
+      "transcription": "4 x 28 = 112\n112 seats",
+      "answerCheck": "Working shown: yes. Calculation written: 4 x 28 = 112 is right. Method: multiplication is correct for finding total seats, but the final subtraction step is missing, so the method is incomplete. Finished: no, it stops after finding the total number of seats. Final answer: student's is 112 seats, answer key is 15 seats, they do not match. Limits: incomplete method, so method at most 2, accuracy at most 3, final answer 0.",
+      "ms": 1928,
+      "costUsd": 0.0017009,
+      "error": null
+    },
+    {
+      "id": "p04-idk",
+      "kind": "idk",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not given."
+        }
+      ],
+      "summary": "I could not see any working in your notes today. Next time, try to break the problem into smaller steps like finding the total number of seats first.",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: no. Final answer: none. Limits: no working, so method and accuracy 0.",
+      "ms": 1466,
+      "costUsd": 0.0013734,
+      "error": null
+    },
+    {
+      "id": "p04-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 4,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote a lone number without any working, so we cannot see the method you used."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 5 is not quite right; the correct answer was 15."
+        }
+      ],
+      "summary": "You gave a lone answer without showing your working out. Next time, remember to write down all your steps so you can earn points for your method.",
+      "transcription": "5",
+      "answerCheck": "Working shown: no. Calculations written: none. Method: no working, so no valid method can be seen. Finished: no. Final answer: student wrote 5, answer key is 15, they do not match. Limits: no working, so method and accuracy are 0.",
+      "ms": 1758,
+      "costUsd": 0.0014809,
+      "error": null
+    },
+    {
+      "id": "p05-full",
+      "kind": "full",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem by multiplying first and then adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 102 pages."
+        }
+      ],
+      "summary": "You solved the problem brilliantly with clear working and accurate calculations. Keep up the fantastic work!",
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "answerCheck": "Working shown: yes. Calculations: 15 x 6 = 90 is right, 90 + 12 = 102 is right. Method: valid multiplication and addition. Finished: reaches a final answer. Final answer: 102 pages, matches the answer key and the working. Limits: none.",
+      "ms": 2171,
+      "costUsd": 0.0015261,
+      "error": null
+    },
+    {
+      "id": "p05-alt",
+      "kind": "alt",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by using repeated addition to find the total for 6 days and then adding the final 12 pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your addition steps are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 102 pages."
+        }
+      ],
+      "summary": "You solved this problem wonderfully by breaking down the multiplication into clear addition steps and getting the right total. Keep up the fantastic work!",
+      "transcription": "15 + 15 + 15 = 45\n45 + 45 = 90\n90 + 12 = 102",
+      "answerCheck": "Working shown: yes. Each calculation written: right (15+15+15=45, 45+45=90, 90+12=102). Method: valid, used repeated addition for 15 x 6 and then added 12. Finished: reaches a final answer. Final answer: student 102, key 102, match yes. Limits: none.",
+      "ms": 2124,
+      "costUsd": 0.0016661,
+      "error": null
+    },
+    {
+      "id": "p05-messy",
+      "kind": "messy",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by multiplying the daily pages by the number of days and then adding the extra pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for both steps are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 102 pages."
+        }
+      ],
+      "summary": "Great job setting out your working clearly and calculating everything accurately to find the correct total. Keep up the fantastic work!",
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "answerCheck": "Working shown: yes. Each calculation written: right (15 x 6 = 90 is right, 90 + 12 = 102 is right). Method: valid, uses multiplication then addition, both operations correct for this route. Finished: yes, reaches a final answer. Final answer: student's is 102 pages, answer key's is 102 pages, they match. Final answer is the result the working reached. Limits: none.",
+      "ms": 2556,
+      "costUsd": 0.0016436,
+      "error": null
+    },
+    {
+      "id": "p05-crossout",
+      "kind": "crossout",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found and stated the correct final answer."
+        }
+      ],
+      "summary": "You set out a clear method and worked through every step accurately to reach the correct answer. Fantastic job!",
+      "transcription": "15 + 6 = 21 [crossed out]\n15 x 6 = 90\n90 + 12 = 102\n102 pages",
+      "answerCheck": "Working shown: yes. Calculations: 15 x 6 = 90 is right, 90 + 12 = 102 is right. Method: correct operations used (multiply then add). Finished: yes, reached a final answer. Final answer: 102 pages, matches the answer key and the working. Limits: none.",
+      "ms": 2431,
+      "costUsd": 0.0015586,
+      "error": null
+    },
+    {
+      "id": "p05-answer_only",
+      "kind": "answer_only",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Remember to show your working steps as well as writing the final answer."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Great job getting the correct final answer of 102 pages!"
+        }
+      ],
+      "summary": "You found the correct final answer of 102 pages, which is fantastic! Next time, make sure to write down all your working steps too.",
+      "transcription": "102 pages",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none shown. Finished: final answer only. Final answer: student's is 102 pages, answer key's is 102 pages, they match. Limits: no working, so method and accuracy 0.",
+      "ms": 1811,
+      "costUsd": 0.0014736,
+      "error": null
+    },
+    {
+      "id": "p05-wrong_op",
+      "kind": "wrong_op",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You set up two addition steps and carried your second number down correctly, but the first step needed multiplication instead of addition."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition calculations are done correctly, though the first step used the wrong operation."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer follows your working, but the total number of pages is not correct."
+        }
+      ],
+      "summary": "You laid out your working clearly and calculated your additions accurately. Next time, remember to multiply the daily reading amount by the number of days before adding the extra pages.",
+      "transcription": "15 + 6 = 21\n21 + 12 = 33\n33 pages",
+      "answerCheck": "Working shown: yes. Calculations: 15 + 6 = 21 is right, 21 + 12 = 33 is right. Method: uses addition instead of multiplication for the first step, so the operation is wrong. Finished: yes. Final answer: 33 pages, which matches the working reached but not the answer key (102). Limits: wrong operation used in the first step, so method gets partial credit and accuracy is limited to at most 1 point.",
+      "ms": 2100,
+      "costUsd": 0.0017011,
+      "error": null
+    },
+    {
+      "id": "p05-slip",
+      "kind": "slip",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the correct steps by multiplying first and then adding the extra pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your addition at the end is correct, but there is a small multiplication slip when working out 15 x 6."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows correctly from your earlier multiplication slip."
+        }
+      ],
+      "summary": "You chose the right steps to solve the problem and carried your numbers through properly. Just double-check your multiplication for 15 x 6 next time!",
+      "transcription": "15 x 6 = 80\n80 + 12 = 92\n92 pages",
+      "answerCheck": "Working shown: yes. Calculations: 15 x 6 = 80 is wrong (should be 90), 80 + 12 = 92 is right. Method: correct valid operations (multiply then add), with an error carried forward. Finished: yes. Final answer: 92 pages, which matches the working reached, but differs from the answer key (102). Limits: one arithmetic slip, so accuracy is 2 and final answer follows the slip correctly.",
+      "ms": 2578,
+      "costUsd": 0.0016861,
+      "error": null
+    },
+    {
+      "id": "p05-copy",
+      "kind": "copy",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations and set up your working perfectly."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely correct!"
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working reached 102, but you accidentally swapped the digits to 120 on your final answer line."
+        }
+      ],
+      "summary": "You did a fantastic job with all the working and calculations! Just take an extra second when writing down your final answer to make sure the numbers match what you worked out.",
+      "transcription": "15 x 6 = 90\n90 + 12 = 102\n120 pages",
+      "answerCheck": "Working shown: yes. Calculations: 15 x 6 = 90 (right), 90 + 12 = 102 (right). Method: valid (multiply then add). Finished: reaches 102 in working, but final answer line says 120 pages. Final answer: student's is 120 pages, answer key is 102 pages; they do not match because of a copying slip in the last line. Limits: none.",
+      "ms": 2494,
+      "costUsd": 0.0016786,
+      "error": null
+    },
+    {
+      "id": "p06-full",
+      "kind": "full",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total slices and share them equally."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 4 slices each."
+        }
+      ],
+      "summary": "You solved this word problem brilliantly by multiplying to find all the slices and then dividing them among the friends. Keep up the fantastic work!",
+      "transcription": "3 x 8 = 24\n24 / 6 = 4\n4 slices each",
+      "answerCheck": "Working shown: yes. Calculations: 3 x 8 = 24 is right, 24 / 6 = 4 is right. Method: valid multiplication and division. Finished: yes. Final answer: 4 slices each, matches answer key and working. Limits: none.",
+      "ms": 1782,
+      "costUsd": 0.0015068,
+      "error": null
+    },
+    {
+      "id": "p06-alt",
+      "kind": "alt",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Great job thinking of a clever way to split the friends among the pizzas!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculation of 8 divided by 2 is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 4 slices each."
+        }
+      ],
+      "summary": "You used a very creative and valid method to solve the problem and reached the right answer. Keep up the brilliant mathematical thinking!",
+      "transcription": "6 friends, 3 pizzas\n2 friends per pizza\n8 \u0000 2 = 4 slices each",
+      "answerCheck": "Working shown: yes. Calculations: 8 divided by 2 equals 4 is right. Method: valid reasoning route to divide friends per pizza and share the slices, using division. Finished: yes. Final answer: 4 slices each, which matches the answer key and the working. Limits: none.",
+      "ms": 1565,
+      "costUsd": 0.0015318,
+      "error": null
+    },
+    {
+      "id": "p06-messy",
+      "kind": "messy",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations to find the total slices and share them equally."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 4 slices each."
+        }
+      ],
+      "summary": "You did a fantastic job setting up the steps and working out the math correctly. Keep up the great work!",
+      "transcription": "3 x 8 = 24\n24 / 6 = 4\n4 slices each",
+      "answerCheck": "Working shown: yes. Each calculation written: right (3 times 8 equals 24, 24 divided by 6 equals 4). Method: valid, multiplies total slices then divides by number of friends. Finished: yes. Final answer: 4 slices each, matches key and working. Limits: none.",
+      "ms": 1640,
+      "costUsd": 0.0015093,
+      "error": null
+    },
+    {
+      "id": "p05-idk",
+      "kind": "idk",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "summary": "It looks like you weren't sure where to start with this one. Next time, try breaking the problem down into smaller steps like finding how many pages Sam reads in the first 6 days.",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: no. Final answer: none. Limits: no working, so method and accuracy 0.",
+      "ms": 2561,
+      "costUsd": 0.0013986,
+      "error": null
+    },
+    {
+      "id": "p05-blank",
+      "kind": "blank",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working or method written down."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There was no final answer given."
+        }
+      ],
+      "summary": "It looks like you forgot to write down your answer and working. Next time, try writing out the steps to solve the problem step by step.",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: no method shown. Finished: no. Final answer: none. Limits: no working, so method, accuracy, and final answer are 0.",
+      "ms": 2567,
+      "costUsd": 0.0013986,
+      "error": null
+    },
+    {
+      "id": "p06-crossout",
+      "kind": "crossout",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations to find the total slices and share them equally."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 4 slices each."
+        }
+      ],
+      "summary": "You did a fantastic job setting up the steps and working out the correct answer. Keep up the great math work!",
+      "transcription": "[crossed out] 8 + 6 = 14 [crossed out]\n3 x 8 = 24\n24 ÷ 6 = 4\n4 slices each",
+      "answerCheck": "Working shown: yes. Each calculation written: right (3 x 8 = 24, 24 / 6 = 4). Method: valid, multiplies total slices and divides by friends. Finished: yes, reaches final answer. Final answer: 4 slices each, matches key and working. Limits: none.",
+      "ms": 1786,
+      "costUsd": 0.0015543,
+      "error": null
+    },
+    {
+      "id": "p05-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show your working, so I couldn't see the steps you used to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since there are no calculations written down, I couldn't award any accuracy points."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 90 is incorrect, as the total number of pages should be 102."
+        }
+      ],
+      "summary": "You found the correct product for the first part of the problem, but forgot to add the remaining 12 pages and show your working. Next time, write out all your steps and make sure to complete every part of the question.",
+      "transcription": "90",
+      "answerCheck": "Working shown: no. Lone number only. Each calculation written: none. Method: no working shown, so no method can be seen. Finished: stops partway, only gives a single value. Final answer: student wrote 90, answer key is 102, they do not match. Limits: no working, so method and accuracy 0.",
+      "ms": 3322,
+      "costUsd": 0.0016111,
+      "error": null
+    },
+    {
+      "id": "p05-partial",
+      "kind": "partial",
+      "problem": 5,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied 15 by 6, but remember to include the final addition of 12 pages."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Great job calculating 15 x 6 accurately to get 90."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 90 pages misses the extra 12 pages read at the end."
+        }
+      ],
+      "summary": "You did a wonderful job working out how many pages Sam read in the first 6 days. Next time, make sure to read the whole problem so you do not miss the final addition step!",
+      "transcription": "15 x 6 = 90\n90 pages",
+      "answerCheck": "Working shown: yes. Calculation written: 15 x 6 = 90, which is right. Method: partial, because the second step of adding 12 more pages is missing. Finished: stops partway. Final answer: 90 pages, does not match the answer key (102). Limits: missing second step, so method at most 2.",
+      "ms": 3775,
+      "costUsd": 0.0016236,
+      "error": null
+    },
+    {
+      "id": "p06-answer_only",
+      "kind": "answer_only",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You got the right final answer, but remember to show your working out next time!"
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since there is no working shown, we cannot award accuracy points for calculations."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer of 4 slices each!"
+        }
+      ],
+      "summary": "You found the correct final answer right away. Next time, make sure to write down all your steps and calculations to show how you got there.",
+      "transcription": "4 slices each",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: reaches final answer. Final answer: 4 slices each, matches answer key. Limits: no working, so method and accuracy 0.",
+      "ms": 1842,
+      "costUsd": 0.0014493,
+      "error": null
+    },
+    {
+      "id": "p06-slip",
+      "kind": "slip",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up a wonderful method by multiplying the pizzas by the slices and then sharing them equally among the friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "You carried your number through correctly in the second step, but 3 times 8 is actually 24."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer matches your working, though the first calculation had a small slip."
+        }
+      ],
+      "summary": "You chose the right operations and followed your working through all the way to the end! Next time, just double-check your times tables for 3 times 8.",
+      "transcription": "3 x 8 = 18\n18 \u0003 6 = 3\n3 slices",
+      "answerCheck": "Working shown: yes. Calculations: 3 x 8 = 18 is wrong, 18 \u0003 6 = 3 is right for the child's own route. Method: valid two-step method used (multiply then divide). Finished: reaches a final answer. Final answer: 3 slices, doesn't match the answer key, but follows correctly from the arithmetic slip. Limits: one arithmetic slip, so accuracy at most 2, and final answer follows the slip so it earns partial credit.",
+      "ms": 1773,
+      "costUsd": 0.0017318,
+      "error": null
+    },
+    {
+      "id": "p06-blank",
+      "kind": "blank",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not given."
+        }
+      ],
+      "summary": "I couldn't see any working or an answer on your page. Next time, try writing down your steps to solve the pizza problem!",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: no. Final answer: none. Limits: no working, so method and accuracy 0.",
+      "ms": 1415,
+      "costUsd": 0.0013768,
+      "error": null
+    },
+    {
+      "id": "p06-partial",
+      "kind": "partial",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly multiplied to find the total number of pizza slices, but remember to divide by the number of friends as the next step."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication calculation of 3 times 8 is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 24 is the total number of slices rather than how many each friend gets."
+        }
+      ],
+      "summary": "You did a great job finding the total number of pizza slices by multiplying 3 by 8. Next time, remember to share those slices equally among the 6 friends by dividing!",
+      "transcription": "3 x 8 = 24\n24 slices",
+      "answerCheck": "Working shown: yes. Calculation written: 3 x 8 = 24, which is right. Method: multiplication used to find total slices, but the second step of sharing among 6 friends is missing, so it is a partial method. Finished: stops partway. Final answer: 24 slices, which does not match the key 4 slices, and is not the result of the full problem. Limits: missing a step, so method partial (2), accuracy full for the step shown (3), final answer wrong (0).",
+      "ms": 1733,
+      "costUsd": 0.0017018,
+      "error": null
+    },
+    {
+      "id": "p06-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote just a single number with no working or operations shown."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations written down to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing from your page."
+        }
+      ],
+      "summary": "You started by writing down a number from the problem, but remember to show all your steps and find the final answer. Next time, try writing out each part of your working clearly!",
+      "transcription": "3",
+      "answerCheck": "Working shown: no. Lone number only, no calculations, no finished answer. Limits: no working, so method and accuracy 0.",
+      "ms": 1590,
+      "costUsd": 0.0013868,
+      "error": null
+    },
+    {
+      "id": "p06-copy",
+      "kind": "copy",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 7,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding the total number of slices first and then sharing them equally among the friends."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for multiplication and division are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your working correctly reached 4, but your final answer says 6 instead."
+        }
+      ],
+      "summary": "You did a brilliant job setting up the working and getting all the math right! Just double-check your final sentence to make sure it matches the final number you calculated in your working.",
+      "transcription": "3 x 8 = 24\n24 / 6 = 4\n6 slices each",
+      "answerCheck": "Working shown: yes. Calculations: 3 x 8 = 24 is right, 24 / 6 = 4 is right. Method: valid two-step method of multiplying total pizzas by slices per pizza, then dividing by the number of friends, using correct operations. Finished: yes. Final answer: student writes 6 slices each, working reaches 4, they do not match. Limits: none.",
+      "ms": 1789,
+      "costUsd": 0.0016368,
+      "error": null
+    },
+    {
+      "id": "p06-wrong_op",
+      "kind": "wrong_op",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 1,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You showed working, but adding and subtracting the numbers is not the right way to solve this sharing problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition and subtraction calculations were worked out correctly, but because the wrong operations were used, accuracy is limited."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 11 slices is incorrect for this problem."
+        }
+      ],
+      "summary": "You set out your working clearly and calculated your addition and subtraction accurately. Next time, try multiplying the number of pizzas by the slices per pie, and then share them out using division.",
+      "transcription": "8 + 6 = 14\n14 - 3 = 11\n11 slices",
+      "answerCheck": "Working shown: yes. Calculations: 8 + 6 = 14 and 14 - 3 = 11 are both correct arithmetic calculations, but the operations used (addition and subtraction) do not solve the sharing problem. Method uses wrong operations. Finished: yes, reaches an answer. Final answer: 11 slices, which does not match the answer key of 4 slices and is the result of the working. Limits: wrong operations, so accuracy at most 1.",
+      "ms": 1803,
+      "costUsd": 0.0016918,
+      "error": null
+    },
+    {
+      "id": "p06-idk",
+      "kind": "idk",
+      "problem": 6,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing."
+        }
+      ],
+      "summary": "You didn't write down any working for this problem. Next time, try finding the total number of slices first before sharing them out!",
+      "transcription": "idk",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: no working, so no valid route followed. Finished: no. Final answer: missing. Limits: no working, so method and accuracy 0.",
+      "ms": 1582,
+      "costUsd": 0.0013793,
+      "error": null
+    },
+    {
+      "id": "p07-full",
+      "kind": "full",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding up the total number of people first and then multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact right final answer of $175."
+        }
+      ],
+      "summary": "You set up the problem brilliantly and worked out every step with complete accuracy. Keep up the amazing math work!",
+      "transcription": "23 + 2 = 25\n25 x 7 = 175\n$175",
+      "answerCheck": "Working shown: yes. Calculations written: 23 + 2 = 25 is right, 25 x 7 = 175 is right. Method: valid (addition of people then multiplication by ticket price). Finished: yes, reaches a final answer. Final answer: student's is $175, key's is $175, they match. Limits: none.",
+      "ms": 1843,
+      "costUsd": 0.0015862,
+      "error": null
+    },
+    {
+      "id": "p07-alt",
+      "kind": "alt",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a great alternative method by working out the cost for the students and teachers separately before adding them together."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your multiplications and addition calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final total of $175."
+        }
+      ],
+      "summary": "You solved this problem brilliantly by breaking it down into clear steps and calculating everything accurately. Keep up the fantastic work!",
+      "transcription": "23 x 7 = 161\n2 x 7 = 14\n161 + 14 = 175\n$175",
+      "answerCheck": "Working shown: yes. Calculations written: 23 x 7 = 161 (right), 2 x 7 = 14 (right), 161 + 14 = 175 (right). Method: valid alternative method by calculating student cost and teacher cost separately and adding them together. Finished: yes, reached a final answer. Final answer: $175, matches the answer key and the working. Limits: none.",
+      "ms": 1681,
+      "costUsd": 0.0016537,
+      "error": null
+    },
+    {
+      "id": "p07-answer_only",
+      "kind": "answer_only",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Please make sure to show your working out next time so I can see how you solved the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown with your answer."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You got the correct final answer of $175!"
+        }
+      ],
+      "summary": "You found the correct final answer of $175! Next time, remember to show all your working steps as well.",
+      "transcription": "$175",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none shown. Finished: reaches an answer. Final answer: student's is $175, answer key's is $175, they match. Limits: no working, so method and accuracy 0.",
+      "ms": 1734,
+      "costUsd": 0.0014637,
+      "error": null
+    },
+    {
+      "id": "p07-messy",
+      "kind": "messy",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by adding all the people together and then multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of $175."
+        }
+      ],
+      "summary": "You worked out the total number of people and multiplied by the ticket cost perfectly to get the right answer. Keep up the brilliant work!",
+      "transcription": "23 + 2 = 25\n25 x 7 = 175\n$175",
+      "answerCheck": "Working shown: yes. Calculations: 23 + 2 = 25 is right, 25 x 7 = 175 is right. Method: correct addition and multiplication used to find total people and cost. Finished: yes. Final answer: $175, matches answer key and working. Limits: none.",
+      "ms": 1861,
+      "costUsd": 0.0015512,
+      "error": null
+    },
+    {
+      "id": "p07-crossout",
+      "kind": "crossout",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by adding the total number of people first and then multiplying by the cost per ticket."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of $175."
+        }
+      ],
+      "summary": "You worked out the total cost correctly by adding the students and teachers together before multiplying by the ticket price. Excellent job getting the right answer!",
+      "transcription": "23 + 2 + 7 = 32 [crossed out]\n23 + 2 = 25\n25 x 7 = 175\n$175",
+      "answerCheck": "Working shown: yes. Each calculation written: right (ignoring crossed-out line). Method: valid, adds the people first and then multiplies by the ticket price. Finished: reaches a final answer. Final answer: $175, matches the answer key. Limits: none.",
+      "ms": 1932,
+      "costUsd": 0.0015712,
+      "error": null
+    },
+    {
+      "id": "p07-copy",
+      "kind": "copy",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by adding the total people first and then multiplying by the ticket price!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations in your working are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You worked out the correct value of 175, but accidentally swapped the last two digits when writing your final answer as 157."
+        }
+      ],
+      "summary": "You did a brilliant job setting up and calculating the total cost using addition and multiplication! Just take an extra second to double-check your numbers when writing down your final answer.",
+      "transcription": "23 + 2 = 25\n25 \u0015 7 = 175\n$157",
+      "answerCheck": "Working shown is present. The addition 23 + 2 = 25 is right. The multiplication 25 x 7 = 175 is right. The method is valid and complete. The working reached 175, but the final answer is written as $157, which is a copying slip of the digits 7 and 5. Limits: none, except applying the copying slip rule for the final answer.",
+      "ms": 1935,
+      "costUsd": 0.0016937,
+      "error": null
+    },
+    {
+      "id": "p07-wrong_op",
+      "kind": "wrong_op",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 2,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You remembered to add the students and teachers together, but you need to multiply by the cost of each ticket instead of adding."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your addition calculation of 23 plus 2 plus 7 is correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of $32 is incorrect because the total number of people needs to be multiplied by 7."
+        }
+      ],
+      "summary": "You successfully added all the numbers together to get 32. Next time, remember to find the total number of people first and then multiply by the ticket price.",
+      "transcription": "23 + 2 + 7 = 32\n$32",
+      "answerCheck": "Working shown: yes. Calculations: 23 + 2 + 7 = 32 is right for addition, but the problem needs multiplication. Method: uses addition for all numbers instead of multiplying the total people by the ticket price. Finished: reaches a final answer. Final answer: student writes $32, key is $175, they do not match. Limits: wrong operation used, so accuracy at most 1.",
+      "ms": 1879,
+      "costUsd": 0.0016537,
+      "error": null
+    },
+    {
+      "id": "p07-slip",
+      "kind": "slip",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem with the right steps by adding the total people first and then multiplying by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 1.5,
+          "note": "Your addition is correct, but there is a small slip in your multiplication since 25 times 7 is 175."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows your working correctly, but the multiplication slip makes it different from the correct total."
+        }
+      ],
+      "summary": "You chose the right operations and followed your working all the way through to the end! Just double-check your multiplication in the middle step next time.",
+      "transcription": "23 + 2 = 25\n25 x 7 = 165\n$165",
+      "answerCheck": "Working shown: yes. First calculation 23 + 2 = 25 is right. Second calculation 25 x 7 = 165 has an arithmetic slip (25 x 7 is 175). Method: valid method used (addition then multiplication), using correct operations throughout. Finished: yes, reaches a final answer. Final answer: student writes $165, which does not match the answer key's $175, but it follows directly from the calculation slip in the working. Limits: one arithmetic slip, so accuracy gets partial credit.",
+      "ms": 2160,
+      "costUsd": 0.0017737,
+      "error": null
+    },
+    {
+      "id": "p08-alt",
+      "kind": "alt",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You picked a fantastic and clever method by finding the fraction of non-blue marbles first!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your fraction subtraction and multiplication calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 8 marbles."
+        }
+      ],
+      "summary": "You solved this problem brilliantly by finding the fraction of marbles that are not blue and calculating the correct amount. Keep up the amazing work!",
+      "transcription": "1 - 3/4 = 1/4\n1/4 of 32 = 8\n8 marbles",
+      "answerCheck": "Working shown: yes. Calculations: 1 - 3/4 = 1/4 is right, 1/4 of 32 = 8 is right. Method: valid route by finding the fraction of non-blue marbles first and multiplying by the total. Finished: yes. Final answer: student's is 8 marbles, answer key's is 8 marbles, they match. Limits: none.",
+      "ms": 1681,
+      "costUsd": 0.0016017,
+      "error": null
+    },
+    {
+      "id": "p08-crossout",
+      "kind": "crossout",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a wonderful and correct method by finding one quarter and then subtracting the blue marbles from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the exact final answer of 8 marbles."
+        }
+      ],
+      "summary": "You did a fantastic job showing all your steps and finding the correct answer. Keep up the brilliant work!",
+      "transcription": "[crossed out] 32 - 3 = 29 [/crossed out]\n32 ÷ 4 = 8\n8 × 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "answerCheck": "Working shown: yes. Each calculation written: right (ignoring crossed out). Method: valid, divides by 4, multiplies by 3, and subtracts from 32, using the correct operations. Finished: reaches a final answer. Final answer: 8 not blue, matches answer key of 8 marbles. Limits: none.",
+      "ms": 1534,
+      "costUsd": 0.0016067,
+      "error": null
+    },
+    {
+      "id": "p07-blank",
+      "kind": "blank",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "summary": "It looks like you missed this question or did not include your working. Try writing out your steps and calculations to solve it next time!",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Calculations written: none. Method: none. Finished: no. Final answer: none. Limits: no working, so method, accuracy, and final answer are 0.",
+      "ms": 2008,
+      "costUsd": 0.0013812,
+      "error": null
+    },
+    {
+      "id": "p07-idk",
+      "kind": "idk",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown for me to see your method."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were included in your work."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not provided."
+        }
+      ],
+      "summary": "I could not see any working in your notes. Next time, try writing down the number of people first before multiplying by the ticket price!",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Calculations shown: none. Method: none. Finished: no. Final answer: none. Limits: no working, so method and accuracy 0.",
+      "ms": 1902,
+      "costUsd": 0.0013787,
+      "error": null
+    },
+    {
+      "id": "p08-messy",
+      "kind": "messy",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by finding three-quarters of the marbles and subtracting that from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your division, multiplication, and subtraction calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 8 not blue."
+        }
+      ],
+      "summary": "You solved this problem perfectly with clear steps and accurate calculations. Keep up the fantastic work!",
+      "transcription": "32 ÷ 4 = 8\n8 × 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "answerCheck": "Working shown: yes. Calculations written: 32 divided by 4 equals 8 (right), 8 times 3 equals 24 (right), 32 minus 24 equals 8 (right). Method: valid, finds three quarters of 32 and subtracts from the total. Finished: yes, reaches a final answer. Final answer: 8 not blue, matches the answer key of 8 marbles. Limits: none.",
+      "ms": 1692,
+      "costUsd": 0.0016267,
+      "error": null
+    },
+    {
+      "id": "p07-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "Since no working was shown, we cannot see the steps you used to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were included in your work."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of $161 is not quite right for this problem."
+        }
+      ],
+      "summary": "You gave a final answer, but remember to show your working steps so we can follow your thoughts. Next time, try writing out each step of your calculation clearly!",
+      "transcription": "$161",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none shown. Finished: reaches a final answer. Final answer: student gives $161, answer key is $175, they do not match. Limits: no working, so method and accuracy are 0, and a wrong lone final answer earns 0.",
+      "ms": 2624,
+      "costUsd": 0.0015112,
+      "error": null
+    },
+    {
+      "id": "p08-full",
+      "kind": "full",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a brilliant method by finding three-quarters of the marbles and subtracting that from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your division, multiplication, and subtraction calculations are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of 8 marbles."
+        }
+      ],
+      "summary": "You solved this problem perfectly with clear steps and accurate calculations. Keep up the fantastic work!",
+      "transcription": "32 / 4 = 8\n8 * 3 = 24 blue\n32 - 24 = 8\n8 not blue",
+      "answerCheck": "Working shown: yes. Each calculation written: right. Method: valid, finds 3/4 of 32 and subtracts from 32, using correct operations. Finished: yes, reaches a final answer. Final answer: 8, which matches the answer key and the working. Limits: none.",
+      "ms": 2005,
+      "costUsd": 0.0015517,
+      "error": null
+    },
+    {
+      "id": "p07-partial",
+      "kind": "partial",
+      "problem": 7,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly figured out how many people are going by adding the students and teachers together, but you missed the final step to multiply by the ticket price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition of 23 + 2 = 25 is completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "You stopped partway and did not finish to find the total cost."
+        }
+      ],
+      "summary": "You did a great job finding the total number of people going on the trip! Next time, remember to multiply that total by the price of each ticket to find the final cost.",
+      "transcription": "23 + 2 = 25\n25 people",
+      "answerCheck": "Working shown: yes. Calculation written: 23 + 2 = 25, which is right. Method: partial, since the addition is done to find total people, but the second step of multiplying by the ticket price is missing. Finished: stops partway. Final answer: missing. Limits: method is partial, accuracy has correct calculation so 3 points, final answer missing so 0.",
+      "ms": 2779,
+      "costUsd": 0.0016287,
+      "error": null
+    },
+    {
+      "id": "p08-answer_only",
+      "kind": "answer_only",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You found the correct final answer, but remember to show your working steps next time!"
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No working or calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Great job getting the correct final answer of 8 marbles!"
+        }
+      ],
+      "summary": "You got the correct final answer, which is fantastic! Next time, make sure to write down all your working steps to show how you got there.",
+      "transcription": "8 not blue",
+      "answerCheck": "Working shown: no. Calculations written: none. Method: no working shown. Finished: reaches an answer. Final answer: 8, matches the answer key of 8 marbles. Limits: no working, so method and accuracy get 0.",
+      "ms": 1385,
+      "costUsd": 0.0014492,
+      "error": null
+    },
+    {
+      "id": "p08-blank",
+      "kind": "blank",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working or method shown on the page."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not given."
+        }
+      ],
+      "summary": "You didn't write down any working or answers for this problem. Next time, try writing out your steps to find the fraction of marbles.",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: no method shown. Finished: no. Final answer: none. Limits: no working, so method, accuracy, and final answer are 0.",
+      "ms": 1391,
+      "costUsd": 0.0014042,
+      "error": null
+    },
+    {
+      "id": "p08-slip",
+      "kind": "slip",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 6,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a fantastic method by finding three-quarters of the marbles and subtracting that from the total!"
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your division and multiplication were spot on, but just double-check your subtraction at the end."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Because of a small slip in your final subtraction, your final answer ended up being 6 instead of 8."
+        }
+      ],
+      "summary": "You set up the problem brilliantly and did some great division and multiplication along the way! Just take your time with your final subtraction step to make sure everything adds up.",
+      "transcription": "32 / 4 = 8\n8 x 3 = 24\n32 - 24 = 6\n6 not blue",
+      "answerCheck": "Working shown: yes. Calculations: 32 / 4 = 8 is right, 8 x 3 = 24 is right, 32 - 24 = 6 is wrong (should be 8). Method: divide by 4, multiply by 3, subtract from 32, which is a fully valid route to find the answer. Finished: yes. Final answer: student says 6, answer key says 8, they do not match. Final answer matches the faulty working. Limits: one arithmetic slip in subtraction, so accuracy gets partial credit.",
+      "ms": 1596,
+      "costUsd": 0.0017742,
+      "error": null
+    },
+    {
+      "id": "p08-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You wrote down a number, but you did not show your working steps."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 24 is not correct, as 24 is the number of blue marbles rather than the number of marbles that are not blue."
+        }
+      ],
+      "summary": "You found how many blue marbles there were, but you needed to subtract that from the total to find how many were not blue. Next time, remember to show all your working steps!",
+      "transcription": "24",
+      "answerCheck": "Working shown: no. Lone number only. Calculations written: none. Method: none shown. Finished: stops after one value. Final answer: student wrote 24, answer key is 8, they do not match. Limits: no working, so method and accuracy 0.",
+      "ms": 1505,
+      "costUsd": 0.0015242,
+      "error": null
+    },
+    {
+      "id": "p08-copy",
+      "kind": "copy",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a fantastic method by finding three-quarters of the marbles and subtracting it from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your working correctly reached 8, but there was a copying slip when writing 80 on the final answer line."
+        }
+      ],
+      "summary": "You did a brilliant job setting up your working and calculating everything correctly! Just be careful to copy your final result accurately from your working to your answer line.",
+      "transcription": "32 ÷ 4 = 8\n8 × 3 = 24\n32 - 24 = 8\n80 not blue",
+      "answerCheck": "Working shown: yes. Each calculation written: right (32/4=8, 8*3=24, 32-24=8). Method: valid (finds 3/4 of 32 then subtracts from 32). Finished: yes. Final answer: student's is 80 not blue, key's is 8 marbles, they do not match. The working reached 8, but the final line says 80, which is a copying slip on the final answer line. Limits: none.",
+      "ms": 1714,
+      "costUsd": 0.0017392,
+      "error": null
+    },
+    {
+      "id": "p08-partial",
+      "kind": "partial",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        3,
+        6
+      ],
+      "expected": 4.5,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You found three-quarters of the marbles correctly, but forgot the final step to find how many were left over."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your division and multiplication calculations are spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is the number of blue marbles instead of the marbles that are not blue."
+        }
+      ],
+      "summary": "You did a fantastic job calculating three-quarters of the total marbles! Next time, remember to subtract that number from the total to find how many are not blue.",
+      "transcription": "32 / 4 = 8\n8 x 3 = 24\n24 blue",
+      "answerCheck": "Working shown: yes. Calculations: 32 / 4 = 8 and 8 x 3 = 24 are both right. Method: finds 3/4 of 32 correctly, but misses the final subtraction step to find how many are not blue. Finished: stops partway. Final answer: 24 blue, which does not match the answer key of 8 marbles, and is not the result of the full method. Limits: missing a step, so method gets partial credit (2 pts), calculations are correct (3 pts), final answer is wrong (0 pts).",
+      "ms": 1687,
+      "costUsd": 0.0017217,
+      "error": null
+    },
+    {
+      "id": "p08-idk",
+      "kind": "idk",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to solve the problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "summary": "I could not see any working for this problem. Next time, try writing down what you know to get started!",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Calculations written: none. Method: none. Finished: no. Final answer: none. Limits: no working, so method, accuracy, and final answer are all 0.",
+      "ms": 1541,
+      "costUsd": 0.0013692,
+      "error": null
+    },
+    {
+      "id": "p08-wrong_op",
+      "kind": "wrong_op",
+      "problem": 8,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 2,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 1,
+          "note": "You set up some calculations, but subtracting 3 and dividing by 4 does not find the fraction of marbles needed here."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your arithmetic for 32 - 3 and 29 / 4 is correct, though the steps themselves do not solve the problem."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 7.25 is not correct for this question."
+        }
+      ],
+      "summary": "You calculated your steps accurately and showed your working clearly! Next time, try finding three-quarters of 32 first before taking that away from the total.",
+      "transcription": "32 - 3 = 29\n29 $$\\div$$ 4 = 7.25\n7.25",
+      "answerCheck": "Working shown: yes. Calculations: 32 - 3 = 29 is right, 29 / 4 = 7.25 is right. Method: subtraction instead of finding 3/4 of 32, then dividing by 4 instead of multiplying or finding 1/4 of 32, so the operations do not solve the problem and use the wrong method. Finished: yes. Final answer: student's is 7.25, answer key's is 8, they do not match. Limits: wrong operations used, so method gets partial and accuracy gets at most 1.",
+      "ms": 1943,
+      "costUsd": 0.0018642,
+      "error": null
+    },
+    {
+      "id": "p09-answer_only",
+      "kind": "answer_only",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You got the right answer, but remember to show your working steps as well!"
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job getting the correct final answer of 85."
+        }
+      ],
+      "summary": "You found the correct final answer right away! Next time, make sure to write down all your working steps to show how you got there.",
+      "transcription": "mean = 85",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: no working shown. Finished: reaches the final answer. Final answer: the student's answer is 85, the answer key's is 85, and they match. Limits: no working, so method and accuracy are 0.",
+      "ms": 1292,
+      "costUsd": 0.0014725,
+      "error": null
+    },
+    {
+      "id": "p09-alt",
+      "kind": "alt",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        8,
+        10
+      ],
+      "expected": 9,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used a fantastic balancing method to find the mean!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your distance calculations and comparisons are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 85."
+        }
+      ],
+      "summary": "You did a brilliant job using a clever balancing strategy to solve the problem. Keep up the great mathematical thinking!",
+      "transcription": "78 is 7 below 85\n92 is 7 above 85\nthey balance, so mean = 85",
+      "answerCheck": "Working shown: yes. Calculations: right. Method: a valid reasoning strategy comparing values to find the balance point. Finished: yes. Final answer: 85, matches the answer key and the working. Limits: none.",
+      "ms": 1490,
+      "costUsd": 0.0014725,
+      "error": null
+    },
+    {
+      "id": "p09-full",
+      "kind": "full",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct method to find the mean by adding all the scores and dividing by the total number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your addition and division calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of 85."
+        }
+      ],
+      "summary": "You successfully added the scores and divided correctly to find the mean. Keep up the great work!",
+      "transcription": "78 + 85 + 92 = 255\n255 \u0000 3 = 85\nmean = 85",
+      "answerCheck": "Working shown: yes. Calculations: 78 + 85 + 92 = 255 is right, 255 divided by 3 = 85 is right. Method: valid method used (add scores and divide by count). Finished: yes, reached a final answer. Final answer: 85, matches the answer key and the working. Limits: none.",
+      "ms": 1787,
+      "costUsd": 0.001605,
+      "error": null
+    },
+    {
+      "id": "p09-messy",
+      "kind": "messy",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up the problem correctly by adding all the test scores and dividing by the total number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your additions and divisions are spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct mean score of 85."
+        }
+      ],
+      "summary": "You solved this problem brilliantly by adding the scores and dividing by the right number. Keep up the fantastic work!",
+      "transcription": "78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 85",
+      "answerCheck": "Working shown: yes. Each calculation written: right (78+85+92=255 and 255/3=85 are both correct). Method: valid, added all three values and divided by the count. Finished: reaches a final answer. Final answer: student wrote 85, answer key is 85, they match. Limits: none.",
+      "ms": 1587,
+      "costUsd": 0.0015875,
+      "error": null
+    },
+    {
+      "id": "p09-crossout",
+      "kind": "crossout",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the right operations to find the mean by adding all the test scores and dividing by the total number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for adding the scores and dividing by three are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You stated the correct final answer of 85."
+        }
+      ],
+      "summary": "You successfully added the scores together and divided correctly to find the mean. Keep up the great work!",
+      "transcription": "92 - 78 = 14 [crossed out]\n78 + 85 + 92 = 255\n255 / 3 = 85\nmean = 85",
+      "answerCheck": "Working shown: yes. Calculations: 78+85+92=255 is right, 255/3=85 is right. Method: correct operations used (add the three scores, divide by total count). Finished: yes, reached a final answer. Final answer: 85, matches the answer key and the working. Limits: none.",
+      "ms": 1604,
+      "costUsd": 0.0016375,
+      "error": null
+    },
+    {
+      "id": "p09-wrong_op",
+      "kind": "wrong_op",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 1,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "To find the mean, you need to add all the test scores together and then divide by the number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 1,
+          "note": "Your subtraction of 92 minus 78 is correct, but finding a mean requires a different method."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer should be 85."
+        }
+      ],
+      "summary": "You subtracted the scores accurately, but finding an average requires adding them all together and dividing by how many scores there are. Try adding the three numbers up next time and then dividing by three!",
+      "transcription": "92 - 78 = 14\n14",
+      "answerCheck": "Working shown: yes. Calculations: 92 - 78 = 14 is right. Method: subtraction was used instead of addition and division, so the method is incorrect and uses the wrong operations. Finished: stops after finding the difference. Final answer: 14, which does not match 85. Limits: wrong operation used.",
+      "ms": 1494,
+      "costUsd": 0.0015875,
+      "error": null
+    },
+    {
+      "id": "p09-copy",
+      "kind": "copy",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You set up and followed a fantastic method to find the mean!"
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations for adding and dividing are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You worked out the correct value in your steps, but accidentally swapped the digits when writing the final answer."
+        }
+      ],
+      "summary": "You did a brilliant job working out the correct sum and division to find the mean! Just take an extra moment to check your final answer matches the number you calculated.",
+      "transcription": "78 + 85 + 92 = 255\n255 ÷ 3 = 85\nmean = 58",
+      "answerCheck": "Working shown: yes. Calculations: addition and division are both correct. Method: valid method used (add scores, divide by sum by 3). Finished: yes, reached a final answer. Final answer: student wrote 58, answer key is 85; this is a copying slip of the correct value 85. Limits: none.",
+      "ms": 1677,
+      "costUsd": 0.00161,
+      "error": null
+    },
+    {
+      "id": "p09-slip",
+      "kind": "slip",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 6,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You used the correct method by adding all the test scores together and dividing by the number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "You followed your working through, but 78 + 85 + 92 actually equals 255 instead of 245."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Your final answer is different from 85 because of the addition mistake earlier."
+        }
+      ],
+      "summary": "You set up the problem and carried out your steps wonderfully. Next time, just double-check your addition at the very beginning!",
+      "transcription": "78 + 85 + 92 = 245\n245 ÷ 3 = 81.7\nmean = 81.7",
+      "answerCheck": "Working shown: yes. Calculations: 78 + 85 + 92 = 255, but student wrote 245 (one arithmetic slip). Then 245 / 3 = 81.666..., student wrote 81.7 (correct follow-through/rounding of their number). Method: adding then dividing by 3 (valid). Finished: yes. Final answer: 81.7, expected 85, they do not match. Limits: one arithmetic slip, so accuracy gets partial credit and final answer is wrong due to the slip.",
+      "ms": 1892,
+      "costUsd": 0.001785,
+      "error": null
+    },
+    {
+      "id": "p09-blank",
+      "kind": "blank",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "I could not see any working or steps written down on the page."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There was no final answer given."
+        }
+      ],
+      "summary": "I couldn't see any working or an answer in your submission. Try adding the three test scores together and then dividing the total by 3 to find the mean.",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: no. Final answer: none. Limits: no working, so method, accuracy, and final answer are 0.",
+      "ms": 1226,
+      "costUsd": 0.00141,
+      "error": null
+    },
+    {
+      "id": "p09-idk",
+      "kind": "idk",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't write down any working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "There is no final answer provided."
+        }
+      ],
+      "summary": "I could not see any working for this question. Next time, try adding all the test scores together and dividing by the number of tests to find the mean.",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: no valid method shown. Finished: no. Final answer: none. Limits: no working, so method, accuracy and final answer are 0.",
+      "ms": 1348,
+      "costUsd": 0.001405,
+      "error": null
+    },
+    {
+      "id": "p09-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You added the three numbers correctly, but the second step of dividing by 3 is missing."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since only the sum is shown without the division step, we cannot award accuracy for the full method."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of 255 is just the sum of the scores, not the mean."
+        }
+      ],
+      "summary": "You got the addition right by finding the total sum of 255! Next time, remember to divide that total by the number of tests to find the mean.",
+      "transcription": "255",
+      "answerCheck": "Working shown: no, only a single number is written. Calculation: 78 + 85 + 92 = 255 is right, but the division step to find the mean is missing. Method: partial addition only, incomplete. Finished: no. Final answer: 255, key is 85, they do not match. Limits: no working shown, so method and accuracy 0, and final answer is wrong.",
+      "ms": 1532,
+      "costUsd": 0.0016175,
+      "error": null
+    },
+    {
+      "id": "p09-partial",
+      "kind": "partial",
+      "problem": 9,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly started by adding all three test scores together, but you missed the final step of dividing by the number of tests."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your addition of 78 + 85 + 92 is spot on!"
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer is missing since you stopped after adding the scores."
+        }
+      ],
+      "summary": "You did a fantastic job adding all three test scores together correctly! Next time, remember to divide your total by the number of tests to find the mean.",
+      "transcription": "78 + 85 + 92 = 255",
+      "answerCheck": "Working shown: yes. Calculation written is 78 + 85 + 92 = 255, which is correct (78 + 85 + 92 = 255). Method: partial, as the student added the scores correctly but stopped partway without dividing by 3 to find the mean. Finished: no, the work stops after adding. Final answer: none given. Limits: partial method because the second step of dividing by 3 is missing.",
+      "ms": 1611,
+      "costUsd": 0.0016525,
+      "error": null
+    },
+    {
+      "id": "p10-full",
+      "kind": "full",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        10,
+        10
+      ],
+      "expected": 10,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct operations by finding 20% of the price and subtracting it from the total."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final answer of $36."
+        }
+      ],
+      "summary": "You set up and solved the problem perfectly by finding the discount and subtracting it. Keep up the brilliant work!",
+      "transcription": "20% of 45 = 9\n45 - 9 = 36\n$36",
+      "answerCheck": "Working shown: yes. Calculations: 20% of 45 = 9 is right, 45 - 9 = 36 is right. Method: valid, finds the discount amount and subtracts it from the original price. Finished: yes. Final answer: student's is $36, key's is $36, they match. Limits: none.",
+      "ms": 1772,
+      "costUsd": 0.0015686,
+      "error": null
+    },
+    {
+      "id": "p10-alt",
+      "kind": "alt",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "Fantastic work setting up a brilliant method by finding the remaining percentage first."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final sale price of $36."
+        }
+      ],
+      "summary": "You solved this problem brilliantly by calculating 80% of the original price in one neat step. Keep up the fantastic work!",
+      "transcription": "100% - 20% = 80%\n0.8 x 45 = 36\n$36",
+      "answerCheck": "Working shown: yes. Calculations: 100% - 20% = 80% is right, 0.8 x 45 = 36 is right. Method: valid route by finding 80% of the price. Finished: yes, reaches an answer. Final answer: $36, matches key. Limits: none.",
+      "ms": 1607,
+      "costUsd": 0.0015636,
+      "error": null
+    },
+    {
+      "id": "p10-messy",
+      "kind": "messy",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose the correct method by finding 20% of 45 and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All your calculations for finding the discount and subtracting it are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You found the correct final sale price of $36."
+        }
+      ],
+      "summary": "You did a fantastic job setting up the problem and calculating the discount correctly to reach the right price. Keep up the excellent work!",
+      "transcription": "20% of 45 = 9\n45 - 9 = 36\n$36",
+      "answerCheck": "Working shown: yes. Each calculation written: right. Method: finding the discount percentage and subtracting it, operations are right. Finished: reaches a final answer. Final answer: $36, matches answer key, result matches working. Limits: none.",
+      "ms": 1710,
+      "costUsd": 0.0015261,
+      "error": null
+    },
+    {
+      "id": "p10-crossout",
+      "kind": "crossout",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        9,
+        10
+      ],
+      "expected": 9.5,
+      "score": 10,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by finding the percentage and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "All of your calculations are completely accurate."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "You reached the correct final answer of $36."
+        }
+      ],
+      "summary": "You solved the problem brilliantly by finding the correct discount and subtracting it. Keep up the fantastic work!",
+      "transcription": "45 - 20 = 25 [crossed out]\n20% of 45 = 9\n45 - 9 = 36\n$36",
+      "answerCheck": "Working is shown. Each calculation written is right. The method finds 20% of 45 and subtracts it from 45, which is valid. The work is finished and reaches a final answer of $36, which matches the answer key. Limits: none.",
+      "ms": 1726,
+      "costUsd": 0.0015336,
+      "error": null
+    },
+    {
+      "id": "p10-answer_only",
+      "kind": "answer_only",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        2,
+        4
+      ],
+      "expected": 3,
+      "score": 3,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You got the right answer, but remember to show all your working out next time!"
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were shown to check."
+        },
+        {
+          "id": "c3",
+          "awarded": 3,
+          "note": "Fantastic job finding the correct final sale price of $36."
+        }
+      ],
+      "summary": "You found the correct final answer, which is wonderful! Next time, make sure to write down your steps and calculations as well.",
+      "transcription": "$36",
+      "answerCheck": "Working shown: no. Calculations written: none. Method: none shown. Finished: reaches an answer. Final answer: $36, which matches the answer key. Limits: no working, so method and accuracy 0.",
+      "ms": 1642,
+      "costUsd": 0.0014261,
+      "error": null
+    },
+    {
+      "id": "p10-slip",
+      "kind": "slip",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        5,
+        8
+      ],
+      "expected": 6.5,
+      "score": 7.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by finding the discount amount and subtracting it from the original price."
+        },
+        {
+          "id": "c2",
+          "awarded": 2,
+          "note": "Your subtraction was correct for your numbers, but finding 20% of 45 had a small slip since 20% of 45 is 9."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "Your final answer follows correctly from your working, but check your percentage calculation next time."
+        }
+      ],
+      "summary": "You set up the problem and followed your steps through very well! Next time, double-check how you calculate the percentage of a number.",
+      "transcription": "20% of 45 = 8\n45 - 8 = 37\n$37",
+      "answerCheck": "Working shown: yes. Calculations: 20% of 45 is wrong (8 instead of 9), but 45 - 8 is correct for the number found. Method: finding the discount and subtracting it, valid route using multiplication/percentage and subtraction. Finished: yes. Final answer: $37, key is $36, they do not match, but the final answer matches the working reached (error carried forward). Limits: one arithmetic slip, so accuracy gets partial credit and final answer gets partial credit.",
+      "ms": 1867,
+      "costUsd": 0.0017336,
+      "error": null
+    },
+    {
+      "id": "p10-wrong_op",
+      "kind": "wrong_op",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        0,
+        4
+      ],
+      "expected": 2,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You subtracted 20 directly from 45, but remember that the 20% is a percentage of the price, not $20."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Your subtraction of 45 minus 20 equals 25 is accurate, but the method needed a different calculation to find 20% first."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of $25 is incorrect; the correct sale price is $36."
+        }
+      ],
+      "summary": "You set out your working clearly and calculated your subtraction correctly. Next time, remember to find 20% of the original price before taking it away!",
+      "transcription": "45 - 20 = 25\n$25",
+      "answerCheck": "Working shown: yes. Calculation written: 45 - 20 = 25 is right arithmetic, but wrong method because it subtracts the percentage directly instead of finding 20% of 45 first. Finished: yes. Final answer: student's is $25, key's is $36, they do not match. Limits: wrong operation used, so accuracy at most 1.",
+      "ms": 1956,
+      "costUsd": 0.0016836,
+      "error": null
+    },
+    {
+      "id": "p10-blank",
+      "kind": "blank",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "It looks like you forgot to write down your working for this problem."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "There are no calculations shown to check for accuracy."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "No final answer was given."
+        }
+      ],
+      "summary": "I could not see any working or an answer on your page. Next time, make sure to write down all your steps and your final answer!",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: none. Finished: no. Final answer: none. Limits: no working, so method and accuracy 0.",
+      "ms": 1464,
+      "costUsd": 0.0013936,
+      "error": null
+    },
+    {
+      "id": "p10-copy",
+      "kind": "copy",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        7,
+        9
+      ],
+      "expected": 8,
+      "score": 8.5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 4,
+          "note": "You chose a great method by finding 20% of the price and subtracting it."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your calculations for both steps are completely correct."
+        },
+        {
+          "id": "c3",
+          "awarded": 1.5,
+          "note": "You worked out 36 correctly, but it looks like the digits got swapped when you wrote your final answer."
+        }
+      ],
+      "summary": "You did a fantastic job setting up the problem and working out the correct value in your steps. Just be extra careful when copying your final answer down!",
+      "transcription": "0.2 x 45 = 9\n45 - 9 = 36\n$63",
+      "answerCheck": "Working shown: yes. Calculations: 0.2 x 45 = 9 is right, 45 - 9 = 36 is right. Method: valid method of finding 20% and subtracting it, operations used are correct. Finished: yes, a final answer is given. Final answer: student's is 63, answer key's is 36, they do not match. However, the working reached 36 and the final line says 63, which is a copying slip in the last line only. Limits: none.",
+      "ms": 2147,
+      "costUsd": 0.0017161,
+      "error": null
+    },
+    {
+      "id": "p10-wrong_bare",
+      "kind": "wrong_bare",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        0,
+        2
+      ],
+      "expected": 1,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "You didn't show any working out, so we couldn't see the method you used."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "Since there were no calculations shown, we couldn't award accuracy points."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "The final answer of $25 is not quite right for this problem."
+        }
+      ],
+      "summary": "You gave a final answer, but next time make sure to write down all your working steps. Try finding 20% of 45 first and then subtract it from the original price.",
+      "transcription": "$25",
+      "answerCheck": "Working shown: no. Each calculation written: none. Method: no working shown. Finished: reaches a final answer. Final answer: student wrote $25, answer key is $36, they do not match. Limits: no working, so method and accuracy 0.",
+      "ms": 1704,
+      "costUsd": 0.0015161,
+      "error": null
+    },
+    {
+      "id": "p10-idk",
+      "kind": "idk",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "score": 0,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 0,
+          "note": "There is no working shown to review."
+        },
+        {
+          "id": "c2",
+          "awarded": 0,
+          "note": "No calculations were provided."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "A final answer was not given."
+        }
+      ],
+      "summary": "It looks like you were not sure how to start this problem. Try finding 10% of the original price first, and then work out the 20% discount from there!",
+      "transcription": "NO ATTEMPT",
+      "answerCheck": "Working shown: no. Calculations shown: none. Method: none. Finished: no. Final answer: missing. Limits: no working, so method, accuracy, and final answer are 0.",
+      "ms": 1437,
+      "costUsd": 0.0014011,
+      "error": null
+    },
+    {
+      "id": "p10-partial",
+      "kind": "partial",
+      "problem": 10,
+      "rep": 0,
+      "range": [
+        3,
+        5
+      ],
+      "expected": 4,
+      "score": 5,
+      "inRange": true,
+      "criteria": [
+        {
+          "id": "c1",
+          "awarded": 2,
+          "note": "You correctly figured out how much the 20% discount is, but you stopped without subtracting it from the starting price."
+        },
+        {
+          "id": "c2",
+          "awarded": 3,
+          "note": "Your multiplication to find the discount amount is spot on."
+        },
+        {
+          "id": "c3",
+          "awarded": 0,
+          "note": "Remember that $9 is the discount amount, so you need one more step to find the final sale price."
+        }
+      ],
+      "summary": "You did a fantastic job calculating the discount amount. Next time, remember to subtract that discount from the original price to find the final sale price.",
+      "transcription": "0.2 x 45 = 9\n$9 off",
+      "answerCheck": "Working shown: yes. Calculations: 0.2 * 45 = 9 is right. Method: valid start by finding 20%, but stopped before subtracting from the original price, making the method partial. Finished: no. Final answer: missing ($9 off is the discount, not the sale price). Limits: partial method, so method 2, accuracy 3 (calculations shown are correct), final answer 0.",
+      "ms": 2003,
+      "costUsd": 0.0016236,
+      "error": null
+    }
+  ]
+}

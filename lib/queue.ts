@@ -131,6 +131,7 @@ export async function completeJob(
     model: string;
     mode: string;
     transcription?: string;
+    answerCheck?: string;
     costUsd?: number;
     appliedCorrection?: number;
     correctionCheck?: string;
@@ -162,6 +163,9 @@ export async function completeJob(
         summary: result.summary,
         criteria: result.criteria,
         transcription: result.transcription ?? null,
+        // answerCheck: the facts the grader established before marking (prompt
+        // v3), shown to the teacher next to what it read. Never to students.
+        answerCheck: result.answerCheck ?? null,
         costUsd: result.costUsd ?? null,
         // Which of the teacher's corrections this grade saw and followed.
         learning: corrections.length

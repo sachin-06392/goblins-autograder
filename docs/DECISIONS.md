@@ -207,11 +207,20 @@ disagreement; the cheap step was to use it.
   to later grades in the same class. It works from the first correction, costs
   ~120 tokens each, and is undone by unticking a box. Fine-tuning per teacher
   would need hundreds of examples, a training pipeline, and a model per class.
-- **The model classifies; code does the arithmetic.** The grader must name the
-  correction that matches before it grades. Measured on the dev split, the
-  model named the right correction and then gave its habitual total about a
-  third of the time, so when it names one, code sets the teacher's total. Same
-  principle as clamping (§1): never trust the model's arithmetic.
+- **The model classifies; code does the arithmetic.** The model only decides
+  whether a correction applies. Measured on the dev split, a model that named
+  the right correction then gave its habitual total about a third of the time,
+  so when one applies, code sets the teacher's total. Same principle as
+  clamping (§1): never trust the model's arithmetic.
+- **Grading and matching are separate calls.** With the corrections in the
+  grading prompt, answers no correction was about still drifted (work that
+  stopped partway scored 6–7, not 4–5). Now the grade never sees the
+  corrections, and three independent matcher calls run beside it, with their
+  own short instructions (the grading conventions made the matcher read a
+  teacher's rule through them) and one question: would this teacher give this
+  answer the same mark? A correction applies only if two of three say so. No
+  slower (parallel); about $0.006 a grade instead of $0.0016, only in classes
+  with corrections.
 - **Scoped to one assignment**, because there is no teacher identity to scope it
   further, and a rule for one class is not necessarily a rule for every class.
 - **Re-marking is explicit and low-priority.** Grades already given stay until
@@ -221,8 +230,9 @@ disagreement; the cheap step was to use it.
 - **Students never see whose correction applied** (the feedback they receive is
   filtered), only that the grade followed their teacher's marking.
 
-Measured: 1% → 100% graded the teacher's way on held-out problems, other answers
-97% → 98% ([`ACCURACY.md`](ACCURACY.md#learning-a-teachers-style-added-2026-12-17)).
+Measured on problems never used for tuning: 3% → 100% graded the teacher's way,
+100% from a single correction, other answers unaffected (99%, the same as with no
+corrections) ([`ACCURACY.md`](ACCURACY.md#learning-a-teachers-style-added-2026-12-17)).
 
 ---
 
@@ -237,12 +247,12 @@ bear on decisions.
   Neon, real model) and load-tested there with real grading; see the load
   bullet below.
 - **Accuracy is measured on synthetic work, not yet on real children's.** The
-  harness in [`ACCURACY.md`](ACCURACY.md) grades 240 rendered whiteboard answers
-  (20 problems × 12 kinds of mistake), labelled with the range of scores a teacher
-  would accept, split into tuning and held-out halves. It changed the model
-  (`gpt-4o-mini` → `gemini-3.5-flash-lite`: 84% → 95–97% within range on held-out
-  answers, at a fifth of the cost) and the instructions (read the work before
-  judging it, which stopped two models awarding marks to blank boards). What it
+  harness in [`ACCURACY.md`](ACCURACY.md) grades 360 rendered whiteboard answers
+  (30 problems × 12 kinds of mistake), labelled with the range of scores a teacher
+  would accept: 20 problems for tuning, 10 written afterwards for the final score.
+  It changed the model (`gpt-4o-mini` → `gemini-3.5-flash-lite`, at a fifth of
+  the cost) and the instructions (read the work first; then write down the
+  checks before awarding marks): 84% → 99% within range on the unseen problems. What it
   cannot show is how the grader does on real trackpad handwriting, against real
   teachers' marks. That needs a set of scanned, teacher-scored answers, and is
   still the first thing to build next. The teacher override (§1) is what makes
