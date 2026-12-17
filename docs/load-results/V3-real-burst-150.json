@@ -1,0 +1,169 @@
+{
+  "label": "V3-real-burst-150",
+  "verdict": "NO-SHIP",
+  "ranAt": "2026-12-17T13:05:50.002Z",
+  "target": "https://goblins-autograder-beige.vercel.app",
+  "graderMode": "real",
+  "config": {
+    "shape": "burst",
+    "students": 50,
+    "problems": 3,
+    "windowSec": 300,
+    "submissions": 150,
+    "peak": {
+      "peakPerBucket": 150,
+      "bucketMs": 10000,
+      "peakPerSec": 15
+    },
+    "serverConfig": {
+      "workerConcurrency": 16,
+      "maxGlobalInFlight": 32,
+      "maxAttempts": 3,
+      "poolMax": 8
+    }
+  },
+  "results": {
+    "submitElapsedMs": 11240,
+    "accepted": 150,
+    "rejected": 0,
+    "rejectedSample": [],
+    "outcomes": {
+      "graded": 150,
+      "failed": 0,
+      "stuck": 0
+    },
+    "drained": true,
+    "acceptLatencyMs": {
+      "n": 150,
+      "min": 176,
+      "p50": 493,
+      "p95": 3270,
+      "p99": 3699,
+      "max": 6019,
+      "mean": 927
+    },
+    "endToEndMs": {
+      "n": 150,
+      "min": 2971,
+      "p50": 8291,
+      "p95": 11749,
+      "p99": 13264,
+      "max": 13373,
+      "mean": 7686
+    },
+    "endToEndServerSideMs": {
+      "n": 150,
+      "min": 2375,
+      "p50": 7059,
+      "p95": 10669,
+      "p99": 11757,
+      "max": 12793,
+      "mean": 6653
+    },
+    "statusPolls": 561,
+    "serverLatencyMs": {
+      "queueWait": {
+        "p50": 3424,
+        "p95": 6501,
+        "p99": 6728,
+        "max": 6932
+      },
+      "grade": {
+        "p50": 1477,
+        "p95": 3274,
+        "p99": 3403,
+        "max": 3445
+      },
+      "endToEnd": {
+        "p50": 5546,
+        "p95": 8157,
+        "p99": 9214
+      }
+    },
+    "serverWindow": {
+      "graded": 150,
+      "failed": 0,
+      "retried": 0,
+      "exhausted": 0,
+      "avgAttempts": 1,
+      "failureRate": 0
+    },
+    "cost": {
+      "totalUsd": 0.17775,
+      "costedGrades": 150,
+      "perGradeUsd": 0.0011849999999999999
+    },
+    "accuracyUnderLoad": {
+      "graded": 150,
+      "inRange": 0.987,
+      "misses": [
+        {
+          "id": "p02-wrong_op",
+          "score": 5,
+          "range": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "p02-wrong_op",
+          "score": 5,
+          "range": [
+            0,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "accept p95 under budget",
+      "detail": "a student pressing Submit must get an immediate ack",
+      "actual": 3270,
+      "budget": 800,
+      "pass": false,
+      "unit": "ms"
+    },
+    {
+      "name": "end-to-end p95 under budget",
+      "detail": "submit -> the student's own poll sees a score; what they actually feel",
+      "actual": 11749,
+      "budget": 20000,
+      "pass": true,
+      "unit": "ms"
+    },
+    {
+      "name": "end-to-end p99 under budget",
+      "detail": "the unluckiest student in the class",
+      "actual": 13264,
+      "budget": 45000,
+      "pass": true,
+      "unit": "ms"
+    },
+    {
+      "name": "no submissions dropped",
+      "detail": "every accepted submission must reach a terminal state",
+      "actual": 0,
+      "budget": 0,
+      "pass": true,
+      "unit": "stuck"
+    },
+    {
+      "name": "submission accept errors under budget",
+      "detail": "HTTP-level rejections during the spike",
+      "actual": 0,
+      "budget": 1,
+      "pass": true,
+      "unit": "requests"
+    },
+    {
+      "name": "grading failure rate under budget",
+      "detail": "submissions that exhausted retries and need manual review",
+      "actual": 0,
+      "budget": 2,
+      "pass": true,
+      "unit": "%"
+    }
+  ]
+}

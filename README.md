@@ -17,7 +17,7 @@ Two parts, matching the brief:
 | --- | --- |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | what was built, what was cut, and why |
 | [`docs/ACCURACY.md`](docs/ACCURACY.md) | how accurate the grader is, measured on 240 answers, and what that changed |
-| [`docs/LOAD-RESULTS.md`](docs/LOAD-RESULTS.md) | ten development load-test runs plus one on Vercel: where it holds, where it breaks, what the dial does |
+| [`docs/LOAD-RESULTS.md`](docs/LOAD-RESULTS.md) | load tests on the live deployment grading with the real model, plus ten development runs: where it holds, where it breaks, what the dial does |
 | [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | exactly what has been tested, how — and what has not |
 | [`load/README.md`](load/README.md) | running the load test and reading a NO-SHIP |
 
@@ -94,8 +94,8 @@ mock replays from then on.
 npm test              # everything below except e2e
 npm run test:load     # arrival model + statistics                      (10 tests)
 npm run test:unit     # graders (stand-in gateway), learning, CSV export   (35 tests)
-npm run test:db       # the queue and re-marking, against a real Postgres  (11 tests)
-npm run test:e2e      # the whole product loop in a real browser (needs `npm run dev`)
+npm run test:db       # the queue and re-marking, against a real Postgres  (12 tests)
+npm run test:e2e      # who may submit (13 checks), then the whole product loop in a real browser (needs `npm run dev`)
 ```
 
 `test:db` is the one that matters most: it proves, against real row locks, that
@@ -151,8 +151,17 @@ node load/run.mjs --url ... --secret ... --shape burst --students 150
 Exits `0` on SHIP, `1` on NO-SHIP, `3` if the target is in `real` mode — it
 refuses, on purpose. Each run writes a JSON report to `load/results/`.
 
-**Deploy with `GRADER_MODE=mock` to load-test; flip to `real` to use it.** The
-pipeline is the same code either way. That is the point of the switch.
+**Deploy with `GRADER_MODE=mock` to load-test freely; flip to `real` to use it.**
+The pipeline is the same code either way. That is the point of the switch.
+
+To measure the real model under load on purpose, add `--real --max-spend <usd>`:
+it refuses unless its estimate is under the ceiling, submits real student work,
+and reports what the run cost and how many grades a teacher would accept.
+**Measured on the live deployment, with real grading:** a class on testing day,
+and a class submitting all at once, both pass every budget (accept p95 ≤ 0.46s,
+graded p95 ≤ 4.9s, 97–99% of grades in range, $0.0012 a grade). Five classes in
+the same ten seconds grade everything but accept p95 is 1.1s, over the 0.8s
+budget ([`docs/LOAD-RESULTS.md`](docs/LOAD-RESULTS.md)).
 
 ---
 

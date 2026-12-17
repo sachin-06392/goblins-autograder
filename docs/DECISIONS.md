@@ -174,7 +174,14 @@ What replaced it is four layers, each covering the one before:
 A job can now only sit un-nudged while nobody at all is looking at it. Load run D1
 turns layer 1 off completely: everything is still graded, about four seconds
 slower. Over-triggering is safe by construction — an extra drain finds nothing to
-claim, and the global ceiling means more drains never means more model calls.
+claim, and the global ceiling means more drains never means more model calls. A drain
+that finds the ceiling already full leaves at once, without starting a
+successor (the drains at the ceiling hand off themselves); it used to poll for
+its whole budget, holding an instance and a database connection to do nothing.
+The nudge does wait for its drain to finish, on purpose: that wait is what
+limits each instance to two drains. A version that answered at once started
+311 drains for 150 submissions and tripled the wait for a grade
+([`LOAD-RESULTS.md`](LOAD-RESULTS.md)).
 
 **The always-on alternative.** `npm run worker` is the same `drain()` in a loop: no
 cold starts, a warm pool, no nudging at all. It is strictly better for grading and
@@ -225,10 +232,10 @@ Stated plainly, because a take-home that overclaims is worse than one with gaps.
 [`VERIFICATION.md`](VERIFICATION.md) has the full list; these are the ones that
 bear on decisions.
 
-- **It has not yet run on Vercel.** The sandbox it was built in could reach
-  neither npm nor the gateway. All logic was exercised on a harness against real
-  Postgres and a real browser. Since then, `npm run build` has passed on a real
-  machine and `npm run calibrate` has made 20 successful real model calls.
+- **It was built where it could not run.** The sandbox it was written in could
+  reach neither npm nor the gateway. It has since been deployed (Vercel Hobby,
+  Neon, real model) and load-tested there with real grading; see the load
+  bullet below.
 - **Accuracy is measured on synthetic work, not yet on real children's.** The
   harness in [`ACCURACY.md`](ACCURACY.md) grades 240 rendered whiteboard answers
   (20 problems × 12 kinds of mistake), labelled with the range of scores a teacher
@@ -240,14 +247,15 @@ bear on decisions.
   teachers' marks. That needs a set of scanned, teacher-scored answers, and is
   still the first thing to build next. The teacher override (§1) is what makes
   shipping before then defensible, and its records are the start of that dataset.
-- **The recorded load results describe a guess.** The ten runs in
-  `LOAD-RESULTS.md` replayed the default profile; calibration has since measured
-  the real model as considerably faster (p50 1.85s vs 2.4s, max 3.3s vs 20s). Those
-  results are right about behaviour and capacity scaling, not about seconds.
-- **Token cost is recorded but not modelled.** Each real grade now stores the
-  cost the gateway reported (`feedback.costUsd`), and the accuracy harness
-  measured it per model ($0.0012 a grade for the shipped model). The mock still
-  replays time and failures, not spend, and `/api/metrics` does not yet sum cost.
+- **Load beyond one class is not inside budget on Vercel Hobby.** With the real
+  model on the live deployment, one class passes everything (a testing day,
+  and every student submitting at once: accept p95 0.25–0.46s, graded p95 under
+  5s, 97–99% of grades in range). Five classes in the same ten seconds grade
+  everything (p95 7s) but accept p95 is 1.1s against 0.8s: the platform starting
+  instances while grading runs ([`LOAD-RESULTS.md`](LOAD-RESULTS.md)).
+- **Cost is measured, not capped.** Each real grade stores the gateway-reported
+  cost, `/api/metrics` sums it ($0.00118 a grade under load), and the load test
+  reports it per run. Nothing yet stops a class spending more than planned (§7).
 - **Images live in Postgres.** A 150KB PNG per submission is fine for a class and
   wrong for a district — it bloats the table the queue reads from. Blob storage with
   a URL in the row is the fix; the grader already takes any image URL.
@@ -275,7 +283,7 @@ In order:
 2. Teacher auth and proper student identity, with data handling reviewed against
    FERPA/COPPA.
 3. Images to blob storage.
-4. Per-submission cost (already stored on each grade) summed next to latency in
-   `/api/metrics`.
-5. Rate limiting and a per-assignment grading budget cap.
+4. Rate limiting and a per-assignment grading budget cap (cost is already
+   summed in `/api/metrics`).
+5. Pre-warmed or always-on compute, if several classes will submit at once.
 6. Always-on worker once sustained volume justifies it.

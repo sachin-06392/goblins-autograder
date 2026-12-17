@@ -237,9 +237,9 @@ the current labels. "signed" is mean (grade − expected): positive is lenient.
 (Rows with fewer grades than items had calls fail three times; they are left out
 rather than counted as zero. The Haiku test row is two runs of the same 120.)
 
-**Total spent on all of this:** $4.91 of gateway credit across 2,876 calls
-(accuracy runs $3.78; teacher-style learning $1.09; smoke tests outside the
-harness, estimated, $0.04),
+**Total spent on all of this:** $5.69 of gateway credit across 3,536 calls
+(accuracy runs $3.78; teacher-style learning $1.09; real-model load tests on
+production $0.78; smoke tests outside the harness, estimated, $0.04),
 tallied per call from the gateway's own cost report in
 [`results/ledger.json`](../scripts/accuracy/results/ledger.json).
 
@@ -255,5 +255,5 @@ npm run accuracy:learn -- --split test                     # teacher-style learn
 ```
 
 Needs `AI_GATEWAY_API_KEY`. Every call is charged to the ledger, and a run
-refuses to start a call that would take the ledger past `--cap` (default $5).
+refuses to start a call that would take the ledger past `--cap` (default $13, the budget set for the project).
 Re-run it whenever the model, the instructions or the whiteboard export change.

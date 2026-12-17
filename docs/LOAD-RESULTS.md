@@ -1,9 +1,66 @@
 # Load-test results
 
-Ten development runs (2,040 submissions) plus one run against the live Vercel
-deployment. The raw report for each is in [`docs/load-results/`](load-results/).
+Ten development runs (2,040 submissions), one run against the live Vercel
+deployment replaying calibrated timings, and five runs against the live
+deployment **grading with the real model** (660 real grades). The raw report for
+each is in [`docs/load-results/`](load-results/).
 
-## On Vercel (2026-12-16)
+## On Vercel, real model (2026-12-17)
+
+`node load/run.mjs --real --max-spend <usd>` against production
+(`GRADER_MODE=real`, `google/gemini-3.5-flash-lite`). A real run submits real
+work: problems and rubrics from the accuracy set, and for each submission a
+rendered student answer to that problem, so every grade can also be checked
+against the range of scores a teacher would accept (`accuracy` below; the ranges
+are from [`ACCURACY.md`](ACCURACY.md)). Spend is what the gateway reported per
+call, summed by `/api/metrics`.
+
+| Run | Load | Accept p95 | End-to-end p50 / p95 / p99 | Graded | In range | Spend | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **V2** one class, testing day | 150 over ~6 min, peak 9 / 10s | 253 ms | 2.7s / 2.9s / 4.0s | 150 / 150 | 99% | $0.18 | **SHIP** |
+| **V6** one class at the bell | 60 at once (30 students × 2) | 461 ms | 4.8s / 4.9s / 4.9s | 60 / 60 | 97% | $0.07 | **SHIP** |
+| V3 five classes at once | 150 in 11s | 3,270 ms | 8.3s / 11.7s / 13.3s | 150 / 150 | 99% | $0.18 | NO-SHIP |
+| V4 … after two fixes (below) | 150 in 11s | 1,104 ms | 5.4s / 7.3s / 7.6s | 150 / 150 | 98% | $0.18 | NO-SHIP |
+| V5 … and a third | 150 in 11s | 1,135 ms | 5.5s / 7.0s / 7.5s | 150 / 150 | 97% | $0.18 | NO-SHIP |
+
+- **A class, graded for real, is comfortably inside every budget.** A testing
+  day (V2) and a whole class submitting two problems in the same instant (V6)
+  both pass, with every answer graded in under 5s at p95. No grade failed in
+  any run; no retry was needed.
+- **Accuracy holds under load:** 97–99% of grades inside the teacher-accepted
+  range, the same as the accuracy harness measured with no load (95–97%). Every
+  miss in all five runs is one kind of answer — a wrong operation scored 5 where
+  the range is 0–4 — the base grader's known weak spot, not a load effect.
+- **Cost: $0.00118 a grade**, as the gateway reported it, in every run.
+- **Five classes in the same ten seconds (V3–V5) is the one NO-SHIP**, on accept
+  latency alone: everything was graded, p95 7.0s. It found two real problems,
+  fixed before V4:
+  - *Functions ran in Virginia, the database in Ohio.* Functions are now pinned
+    to `cle1`, the database's region (`vercel.json`).
+  - *Accepting a submission took three sequential queries.* It is now one
+    statement (`app/api/submissions/route.ts`, checked by `e2e/accept.mjs`).
+  Together: accept p95 3.3s → 1.1s, end-to-end p95 11.7s → 7.3s.
+- **What is left is cold starts, measured, not guessed.** The accept response
+  now carries `Server-Timing` (handler, database, first request on this
+  instance), and the load test reports it. In V5 the handler's own p95 is 130ms;
+  the rest is 56 requests that landed on a newly started instance (p95 1.16s)
+  while the platform scaled out — warm requests were p95 585ms. A burst of the
+  same 150 submissions *without* grading running (refused submissions; free,
+  so it was run four ways) started only 0–15 instances and passed at p95
+  124–769ms, so the scale-out comes from grading running alongside.
+- **Tried and rejected:** making the worker answer at once and drain in the
+  background, so a nudge never holds a submission request open. In development
+  it started 311 drains for 150 submissions (nothing was left to throttle the
+  nudges) and end-to-end p95 went from 9.6s to 30.9s. Reverted; the
+  nudge waiting for its drain is the backpressure that keeps one instance to two
+  drains. Kept: a drain that finds the global ceiling full now leaves at once
+  instead of polling for its whole budget (V5; it did not change the cold
+  starts, but it removes idle database load, and has a test).
+- Five classes at once on the Hobby plan would want pre-warmed or always-on
+  compute; for one class it is not needed.
+
+
+## On Vercel, calibrated mock (2026-12-16)
 
 Run **V1**: `node load/run.mjs` with defaults against the production deployment
 (Vercel Hobby, Neon Postgres via its pooled connection, `GRADER_MODE=mock`
